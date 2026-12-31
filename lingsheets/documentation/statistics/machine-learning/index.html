@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine learning · LingSheets · Linguist Neo</title><meta name="description" content="Compare 17 learners, validation splits, training controls and prediction tables."><meta name="theme-color" content="#0a473a">
+<link rel="icon" href="/assets/icons/LingSheets.png"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap mainnav"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><nav id="primary" aria-label="Main"><a href="/">Home</a><a href="/lingsheets/" aria-current="page">LingSheets</a><a href="/lingwrite/">LingWrite</a><a href="/acousticslab/">AcousticsLab</a></nav><a class="github" href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a><button aria-label="Menu" aria-expanded="false" aria-controls="primary" class="nav-trigger"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#menu"/></svg></button></div></header><div class="sub"><div class="wrap"><a href="/lingsheets/" class="product"><img class="appicon" alt="" width="56" height="56" src="/assets/icons/LingSheets.png">LingSheets</a><nav aria-label="LingSheets"><a href="/lingsheets/">Overview</a><a href="/lingsheets/documentation/" aria-current="page">Documentation</a><a href="/lingsheets/performance/">Performance</a></nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox"><form method="dialog"><label><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><input type="search" autofocus autocomplete="off" aria-label="Search LingSheets" placeholder="Search LingSheets…"></label><button aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#x"/></svg></button></form><div id="matches"></div></dialog><main id="main"><div class="docs-layout"><button class="show-nav" aria-controls="chapters" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#panel-left"/></svg> Browse chapters <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></button><aside id="chapters"><nav aria-label="Chapters"><a href="/lingsheets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>LingSheets overview</a><div class="navheading">Documentation</div><a href="/lingsheets/documentation/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#book-open"/></svg>Documentation</a><details ><summary><a  href="/lingsheets/documentation/basic-operations/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#table-2"/></svg>Basic operations</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/basic-operations/open-a-practice-workbook/">Open a practice workbook</a><a  href="/lingsheets/documentation/basic-operations/duplicate-a-sheet-or-workbook/">Duplicate a sheet or workbook</a><a  href="/lingsheets/documentation/basic-operations/select-edit-and-move-cells/">Select, edit and move cells</a><a  href="/lingsheets/documentation/basic-operations/change-fonts-and-colors/">Change fonts and colors</a><a  href="/lingsheets/documentation/basic-operations/copy-paste-and-fill/">Copy, paste and fill</a><a  href="/lingsheets/documentation/basic-operations/rows-columns-and-frozen-headers/">Rows, columns and frozen headers</a><a  href="/lingsheets/documentation/basic-operations/write-a-formula/">Write a formula</a><a  href="/lingsheets/documentation/basic-operations/find-and-replace/">Find and replace</a><a  href="/lingsheets/documentation/basic-operations/ipa-comments-and-images/">IPA, comments and images</a><a  href="/lingsheets/documentation/basic-operations/save-and-recover/">Save, undo and recover</a><a  href="/lingsheets/documentation/basic-operations/shortcuts/">Grid and keyboard reference</a><a  href="/lingsheets/documentation/basic-operations/formulas/">Formula reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/data-and-filtering/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#filter"/></svg>Data and filtering</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/data-and-filtering/column-filters/">Filter from a heading</a><a  href="/lingsheets/documentation/data-and-filtering/advanced-filters/">Combine and save filters</a><a  href="/lingsheets/documentation/data-and-filtering/regex/">Regular expressions</a><a  href="/lingsheets/documentation/data-and-filtering/variables/">Inspect variables</a><a  href="/lingsheets/documentation/data-and-filtering/dropdowns/">Category dropdowns</a><a  href="/lingsheets/documentation/data-and-filtering/recode/">Create and recode columns</a><a  href="/lingsheets/documentation/data-and-filtering/join/">Join two tables</a><a  href="/lingsheets/documentation/data-and-filtering/reshape/">Reshape formant tracks</a><a  href="/lingsheets/documentation/data-and-filtering/parquet/">Import a Parquet slice</a><a  href="/lingsheets/documentation/data-and-filtering/what-if/">What-if analysis</a><a  href="/lingsheets/documentation/data-and-filtering/reference/">Data and workflow reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/lingblocks/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#workflow"/></svg>LingBlocks</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/lingblocks/first-workflow/">Build your first workflow</a><a  href="/lingsheets/documentation/lingblocks/inspect/">Inspect before and after</a><a  href="/lingsheets/documentation/lingblocks/export-rust/">Export reproducible Rust</a><a  href="/lingsheets/documentation/lingblocks/replay/">Apply to another workbook</a><a  href="/lingsheets/documentation/lingblocks/history/">History and backups</a><a  href="/lingsheets/documentation/lingblocks/study/">Reproduce a vowel study</a></div></details><details ><summary><a  href="/lingsheets/documentation/sharing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#share-2"/></svg>Sharing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/sharing/host-and-join/">Host or join a sheet</a><a  href="/lingsheets/documentation/sharing/cursors/">Cursors and connections</a><a  href="/lingsheets/documentation/sharing/permissions/">Permissions and protected ranges</a><a  href="/lingsheets/documentation/sharing/exports/">Share an extract or figure</a></div></details><details ><summary><a  href="/lingsheets/documentation/graphing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chart-scatter"/></svg>Graphing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/graphing/#catalog">Graph gallery</a><a href="/lingsheets/documentation/graphing/#statistical-layers">Statistical layers</a><a href="/lingsheets/documentation/graphing/#marks-guides">Marks &amp; guides</a><a  href="/lingsheets/documentation/graphing/editor/">Make a graph</a><a  href="/lingsheets/documentation/graphing/vowels/">Vowel plots</a><a  href="/lingsheets/documentation/graphing/style/">Colors and axes</a><a  href="/lingsheets/documentation/graphing/maps/">Maps and projections</a><a  href="/lingsheets/documentation/graphing/sampling/">Rows and sampling</a><a  href="/lingsheets/documentation/graphing/export/">Animation and export</a><a  href="/lingsheets/documentation/graphing/templates/">Templates and reports</a><a  href="/lingsheets/documentation/graphing/reference/">Graph editor reference</a></div></details><details open><summary><a  href="/lingsheets/documentation/statistics/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#sigma"/></svg>Statistics</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/statistics/#catalog">Method finder</a><a  href="/lingsheets/documentation/statistics/worked-example/">Fit and check a model</a><a  href="/lingsheets/documentation/statistics/settings/">Test settings and result tables</a><a  href="/lingsheets/documentation/statistics/comparisons/">Comparisons and effect sizes</a><a  href="/lingsheets/documentation/statistics/equations/">Diagnostics and equations</a><a  href="/lingsheets/documentation/statistics/table-notes/">How the tables are calculated</a><a  href="/lingsheets/documentation/statistics/reference/">Statistical methods reference</a><a  href="/lingsheets/documentation/statistics/classical/">Classical tests and tables</a><a  href="/lingsheets/documentation/statistics/procedures/">Mixed models and trajectories</a><a  href="/lingsheets/documentation/statistics/inference/">Estimation and inference</a><a  href="/lingsheets/documentation/statistics/projects/">Results and analysis projects</a><a aria-current="page" href="/lingsheets/documentation/statistics/machine-learning/">Machine learning</a><a  href="/lingsheets/documentation/statistics/validation/">Validation record</a></div></details><details ><summary><a  href="/lingsheets/documentation/configuration/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#settings-2"/></svg>Configuration</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/configuration/appearance/">Appearance and layout</a><a  href="/lingsheets/documentation/configuration/files/">Files and recovery</a><a  href="/lingsheets/documentation/configuration/working-directories/">Projects and working directories</a><a  href="/lingsheets/documentation/configuration/global-options/">Shortcuts and global options</a><a  href="/lingsheets/documentation/configuration/hardware/">CPU, GPU and NPU settings</a><a  href="/lingsheets/documentation/configuration/user-guide/">Desktop user guide</a></div></details><div class="navheading">Performance</div><a href="/lingsheets/performance/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#gauge"/></svg>Performance</a><a class="indent" href="/lingsheets/performance/benchmarks/" >Benchmark methods and trials</a><a class="indent" href="/lingsheets/performance/filtering/" >Filtering internals</a><a class="indent" href="/lingsheets/performance/training/" >Training benchmarks</a><a class="indent" href="/lingsheets/performance/hardware/" >Memory and processor settings</a><div class="version">LingSheets 1.21.0</div></nav></aside><article><div class="crumbs"><a href="/lingsheets/">LingSheets</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/documentation/">Documentation</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/documentation/statistics/">Statistics</a></div><h1>Machine learning</h1><p class="lede">Compare 17 learners, validation splits, training controls and prediction tables.</p><details class="toc"><summary>On this page</summary><a href="#first-prediction">First prediction</a><a href="#nasalance-by-speaker">Nasalance by speaker</a><a href="#choosing-a-booster">Choosing a booster</a><a href="#other-trees-and-ensembles">Other trees and ensembles</a><a href="#inspecting-a-fit">Inspecting a fit</a><a href="#methods-and-validation">Methods and validation</a><a href="#validation-and-timing">Validation and timing</a></details><div class="prose"><p>Open <strong>Statistics → Machine learning</strong> on a sheet with unique headings in the first visible row. Only visible, loaded observations participate. When opening a Parquet extract, include the speakers and frames you intend to analyze.</p>
+<h2 id="first-prediction">First prediction</h2>
+<ol type="1">
+<li>On <strong>Variables</strong>, choose <strong>Predict a number</strong> or <strong>Predict a class</strong>. Select one response and one or more predictors. Use <strong>Identify categorical predictors</strong> and check the resulting list. For numbered categories, include the column in both the predictor and categorical lists.</li>
+<li>On <strong>Models</strong>, select one or several algorithms. <strong>Validation</strong> controls how observations are held out. The selected models share the same outer splits.</li>
+<li>Choose <strong>Train and evaluate</strong>. The worker can be cancelled. Results go into new sheets only after the run succeeds.</li>
+<li>Click a sheet name to inspect it or a graph link to open an editable figure. Reopen <strong>Statistics → Machine learning → Last results</strong> to return. Choose <strong>Save model</strong> to retain a fitted model as a separate <code>.lsmodel</code> file before another fit or closing the app. Save the workbook as <code>.lsheet</code> for the tables and any charts you insert.</li>
+<li>On another sheet, use <strong>Load model and predict on active sheet</strong>. Predictor headings must match, including case. Column order can change and the response can be absent. Use the same units and feature definitions. Check that measurement columns parse as numbers. Missing values follow the saved recipe.</li>
+</ol>
+<p><strong>Basic</strong> covers variable assignments, methods and outer validation. <strong>Advanced</strong> adds preprocessing, weights, tree settings, tuning and time intervals. The <strong>Compute</strong> tab offers <a href="/lingsheets/documentation/configuration/hardware/">hardware selection</a> at every level. <strong>Expert</strong> exposes bin counts, feature sampling and compute budgets. Changing the level hides controls while retaining their settings. <strong>Reset</strong> restores defaults.</p>
+<h2 id="nasalance-by-speaker">Nasalance by speaker</h2>
+<p>Start with one row per acoustic frame, a measured continuous response, acoustic predictors, and a speaker ID. The preset uses prepared measurements. Audio processing, channel alignment, session normalization and silence detection happen upstream.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Example</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Response</td>
+<td><code>observed_session_p999</code></td>
+<td>Use the measured response. Never train on an earlier model's predictions as ground truth.</td>
+</tr>
+<tr class="even">
+<td>Speaker</td>
+<td><code>speaker_id</code>, <code>speaker</code> or <code>file_name</code></td>
+<td>With the file-name fallback, <code>s07_session2.wav</code> and <code>s07_session3.wav</code> both map to <code>s07</code>. Use an explicit speaker column if this naming convention does not hold.</td>
+</tr>
+<tr class="odd">
+<td>Recording and time</td>
+<td><code>file_name</code>, <code>time_s</code></td>
+<td>Use consistent units, unique recording names and ordered times.</td>
+</tr>
+<tr class="even">
+<td>Exclusion</td>
+<td><code>is_silent</code></td>
+<td>True, yes or 1 excludes the frame. Missing flags do not exclude it.</td>
+</tr>
+<tr class="odd">
+<td>Measurements</td>
+<td><code>mfcc1</code>, <code>f0</code>, <code>cog</code>, <code>intensity</code>, <code>a1</code>, <code>ha1</code></td>
+<td>Review the suggested columns. The preset derives 45 pairwise differences if all of A1–A5 and HA1–HA5 are available.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose <strong>Nasalance preset</strong> on Variables. This sets XGBoost-style leave-one-speaker-out regression with four grouped inner folds, a seed of 2026, up to 8,000 tuning rows per speaker and a 200-tree ceiling. The outer training pool needs at least four speakers for that inner split. With fewer speakers, reduce the inner count or choose fixed settings. Set the cap to zero for uncapped tuning. Adjust the tree ceiling under <strong>Models</strong>. The cap never limits outer fits or the final refit.</p>
+<p>The preset rejects several likely leakage names, including channel-derived columns, nasalance, nasality and p999. Inspect the remaining features for speaker identifiers, label proxies and measurements computed from the target. Externally prepared transformations can also leak information.</p>
+<p>To evaluate a separate passage from a familiar speaker, enable <strong>Reserve a recording excerpt</strong>. Enter a recording stem, start, end and buffer. For example, choosing 19 to 23 seconds with a 0.5 second buffer removes the entire interval [18.5, 23.5) from fitting and tuning. Only labeled, eligible frames in [19, 23) receive the excerpt evaluation. Check that other observations from that speaker remain in training. Select the passage before inspecting results.</p>
+<h3 id="reading-the-output">Reading the output</h3>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Output</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ML comparison</td>
+<td>Pooled validation, individual groups and recordings, equal-group means, and a separate excerpt score when requested. By-group graph shortcuts use the first model.</td>
+</tr>
+<tr class="even">
+<td>ML folds</td>
+<td>Training and test counts, held-out speaker for leave-one-group-out, chosen tree count, inner loss and model settings.</td>
+</tr>
+<tr class="odd">
+<td>Predictions</td>
+<td>Physical source row, group, recording, time, role, test count, observed response, held-out and final predictions. Enable <strong>Include source values</strong> to carry other columns into this sheet as values.</td>
+</tr>
+<tr class="even">
+<td>Excerpt</td>
+<td>Observed and final-model predictions in time order for the reserved recording interval.</td>
+</tr>
+<tr class="odd">
+<td>Importance</td>
+<td>Share of total split gain, split frequency for Bayesian trees, or weighted importance for combinations. Use as a descriptive ranking. Correlated features can share gain, and high importance does not establish causality.</td>
+</tr>
+<tr class="even">
+<td>Cue and excerpt GAMs</td>
+<td>Optional native Gaussian P-splines. Compare curves in a single plot or view facets with pointwise 95% intervals.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <strong>nasalance_oof</strong> to evaluate performance on unseen speakers. Each eligible row gets its prediction from a model that excluded that speaker. <strong>nasalance</strong> is the final model prediction after refitting on eligible data. Its predictions for training rows are in-sample. Blanks in the held-out column identify observations without a validation prediction. Repeated tests average predictions per row and leave the single fold ID blank.</p>
+<p>Predictive R² equals one minus squared prediction error divided by the response sum of squares about its evaluation mean. It can be negative. Pearson r² measures association and can stay high even with severe bias. Regression results also include Spearman correlation, RMSE, MSE, MAE, median absolute error, prediction bias, Lin's concordance and the training-mean baseline RMSE. Undefined statistics are blank.</p>
+<p>With grouped validation, each group supplies a line regressing the observation on the out-of-fold prediction. LingSheets averages the intercepts and slopes equally and uses their between-group covariance divided by group count with a t critical value. <strong>Mean CI</strong> describes uncertainty in the calibrated mean. It requires at least two groups with estimable lines in every group. <strong>Error band</strong> uses the empirical 95th percentile of absolute held-out residuals around the final prediction. It is descriptive and carries no guarantee of future coverage.</p>
+<p>The cue graphs use up to ten positive-gain numeric features, standardized over evaluated frames. The horizontal axis shows measured response. Excerpt GAMs smooth observed and predicted series separately. The smooths use GCV and can bridge gaps. Check the underlying frame times for silence or missing measurements. These are descriptive curves fitted after evaluation.</p>
+<h2 id="choosing-a-booster">Choosing a booster</h2>
+<p>LingSheets fits all three boosters in Rust. For large training nodes, <strong>Compute</strong> can dispatch gradient and Hessian histograms to the <a href="/lingsheets/documentation/configuration/hardware/#boosted-tree-training">GPU or NPU</a>. Split decisions and leaf updates use double precision on the CPU. They share the LingSheets binning, validation, search, saved-model format and chart tools. The training algorithms are independent of upstream packages. Eligible predictor screening and scoring can use <a href="/lingsheets/documentation/configuration/hardware/">accelerated kernels</a>. Expect different models from the upstream packages even when parameters have similar names. Native upstream model files, distributed training, ranking and exact package parity are outside this version.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Where to start</th>
+<th>What changes during fitting</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Histogram boosting</td>
+<td>A fast baseline on numeric frames</td>
+<td>Depth-limited trees use the 1.18 regression sampling sequence.</td>
+</tr>
+<tr class="even">
+<td>XGBoost-style</td>
+<td>Acoustic measurements, nonlinear effects and missing values</td>
+<td>Regularized second-order gain with per-tree and optional per-node column sampling. Optional DART drops whole rounds, then rescales previous and new trees.</td>
+</tr>
+<tr class="odd">
+<td>LightGBM-style</td>
+<td>Wide sheets, sparse indicators or unordered categorical predictors</td>
+<td>Split the leaf with the greatest remaining gain. Stop at the requested leaf limit or depth. Optional gradient-based one-side sampling (GOSS) and automatic exclusive feature bundling.</td>
+</tr>
+<tr class="even">
+<td>CatBoost-style</td>
+<td>Repeated categorical levels such as phone and context</td>
+<td>Symmetric trees choose one condition across each level. Ordered target statistics, optional category pairs, Bayesian bootstrap and online residuals.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an acoustic comparison, apply <strong>Nasalance preset</strong>, then select <strong>LightGBM-style</strong> and <strong>CatBoost-style</strong> alongside <strong>XGBoost-style</strong>. Keep the speaker as a group. Start with fixed settings and a small tree count to check alignment before turning on nested tuning. Compare equal-speaker errors and held-out trajectories. Use the final-fit column when applying the model to new data.</p>
+<h3 id="controls-and-implementation">Controls and implementation</h3>
+<ul>
+<li><strong>Advanced</strong> exposes depth, minimum rows, learning rate, L2, row fraction, and settings for the selected algorithm. <strong>Expert</strong> adds bins, feature fraction, L1, split cost, minimum child Hessian, maximum leaf step and pseudo-Huber regression. Zero disables the step cap. A zero pseudo-Huber delta selects squared error. Positive deltas use the response units. The shared Newton solver applies these settings to all four boosters.</li>
+<li>With negated gradient sum G and curvature sum H, a leaf uses the signed amount by which |G| exceeds L1, divided by H + L2, subject to the step cap. A split must improve the penalized objective after its cost and meet both child limits. Missing assignments are evaluated on both sides, including a missing-only split. A binary response uses a single log-odds update. Multiclass fitting freezes probabilities at each round. Histogram, XGBoost-style and LightGBM-style fits build one tree per class using diagonal curvature. LightGBM-style scales curvature by K/(K − 1) for K classes. CatBoost-style builds one symmetric tree for all classes and solves a joint softmax Newton step in each leaf. The tree setting counts boosting rounds.</li>
+<li><strong>XGBoost-style</strong> samples columns per node from the tree's sampled subset. A dropout probability above zero enables uniform DART with at least one previous round dropped whenever possible. Set zero for the faster ordinary fit. Weight normalization is folded into the saved leaves.</li>
+<li><strong>LightGBM-style</strong> uses a priority queue and sorts categories by regularized gradient statistics within each node. It stores actual category subsets with the tree. Up to 254 levels have their own bins. Beyond that, the 253 most frequent training levels have separate bins and the rest share one. Unseen levels follow the missing branch. GOSS overrides row fraction, uses all rows during warmup, then keeps the largest absolute gradients and samples the remainder with inverse inclusion weights. Both fractions refer to the full pool and must sum to at most one. Sparse columns are bundled only when their nondefault bins never coincide on the training rows. Bundling speeds histogram construction and leaves the input columns available for scoring.</li>
+<li><strong>CatBoost-style</strong> smooths each category using earlier training observations in one seeded permutation. Repeated bootstrap copies enter together after encoding the observation. The prior is zero for regression and uniform for classes. Held-out and newly scored rows use frozen training mappings, with the prior for unknown categories. Online residuals use prior observations reaching the same leaf. The final leaf estimates use ordinary gradients on training cases. The implementation uses a single ordering and a depth cap of 16. Set temperature to zero to disable Bayesian weights. Pair statistics can increase model size substantially. Never use participant IDs as predictors to evaluate unseen speakers.</li>
+<li>Boosting uses byte columns, ordered row scans and reusable histogram buffers. When both children need evaluation and the parent histogram is available, only the smaller child is scanned. The sibling is computed by subtraction. The leaf-wise queue bounds retained histograms. Independent columns and dense margin updates can use multiple workers. Sequential boosting rounds still depend on the preceding fit.</li>
+</ul>
+<p>Algorithm references include the <a href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html">XGBoost tree objective</a>, <a href="https://lightgbm.readthedocs.io/en/stable/Features.html">LightGBM features</a>, and <a href="https://arxiv.org/abs/1706.09516">CatBoost ordered boosting</a>.</p>
+<h2 id="other-trees-and-ensembles">Other trees and ensembles</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Choice</th>
+<th>Output and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bagging</td>
+<td>Bootstrap trees with all features available at every node.</td>
+</tr>
+<tr class="even">
+<td>AdaBoost</td>
+<td>SAMME weighted class votes or AdaBoost.R2 with weighted bootstrap samples, linear loss and weighted median prediction. Votes are uncalibrated.</td>
+</tr>
+<tr class="odd">
+<td>Conditional inference tree or forest</td>
+<td>Asymptotic linear association tests on binned predictors, Bonferroni adjustment over candidate features, then a CART split on the selected variable. Forests bootstrap rows. Nonlinear associations can escape the linear test.</td>
+</tr>
+<tr class="even">
+<td>Quantile forest</td>
+<td>Choose a conditional quantile from the weighted empirical distribution of training outcomes in matching leaves. The default is the median. The general validation table still reports the standard regression metrics. Saved models contain training responses.</td>
+</tr>
+<tr class="odd">
+<td>Bayesian additive trees</td>
+<td>Gaussian BART with a depth-decaying tree prior, independence proposals, Gaussian leaf updates and inverse-gamma residual variance updates. Prediction averages retained sums of trees. The short default chain is exploratory. Check sensitivity to seed, burn-in and retained draws before scientific use.</td>
+</tr>
+<tr class="even">
+<td>Stacking</td>
+<td>Choose at least two base models. Learn nonnegative weights summing to one on inner out-of-fold predictions, minimizing squared error or multiclass Brier score. Refit each base on the outer training pool.</td>
+</tr>
+<tr class="odd">
+<td>Blending</td>
+<td>Learn the same weights using the last inner validation fold. Retain the models trained without that fold.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The combination methods use fixed base settings, even when separate model comparisons are tuned. Grouped and time-ordered splits stay grouped and time-ordered inside combinations. Each saved combination contains the member models and weights. Fitting them independently adds training cost.</p>
+<h3 id="run-separately">Run separately</h3>
+<p>Select <strong>Predict a number</strong> and choose one of these methods under <strong>Models</strong>. Use fixed settings, unweighted rows and single imputation. Leave excerpt reservation off.</p>
+<ul>
+<li><strong>Isolation forest</strong> needs predictors only. It samples without replacement, isolates cases with random binned splits and converts mean corrected path length to a score. Higher scores are more unusual. It fits all eligible rows without a supervised validation score.</li>
+<li><strong>Survival forest</strong> needs nonnegative follow-up time as the response, an event flag (1 event, 0 censored) and a positive horizon in the same units as follow-up. It uses bootstrapped trees, log-rank score splits and Kaplan–Meier terminal estimates. Output is event risk at that horizon. Validation reports Brier error among cases whose outcome at the horizon is known. Early censoring can bias this descriptive score. There is no inverse censoring correction.</li>
+</ul>
+<h2 id="inspecting-a-fit">Inspecting a fit</h2>
+<p>Use <strong>Inspect trees</strong> next to a fitted model. Select a tree, follow the two branches and use <strong>Parent</strong> or <strong>Root</strong> to move back. Cover is the training mass, curvature or case count used by the tree. Boosted leaf values are raw updates before the learning rate. Misclassified held-out rows are highlighted in prediction sheets.</p>
+<p>Open <strong>Models → Advanced → Explain predictions and evaluate learning</strong> for optional analyses. Turn these on selectively for large data. The graph links open the regular editable graph builder.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Result</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Permutation</td>
+<td>Increase in held-out RMSE or log loss after shuffling each original input, recomputing derived features. One shuffle per fold. Fold losses are weighted by tested case count.</td>
+</tr>
+<tr class="even">
+<td>Learning</td>
+<td>Held-out loss at up to 20 prefixes of the fitted booster per fold. With DART, earlier trees have their final rescaled weights.</td>
+</tr>
+<tr class="odd">
+<td>Effects</td>
+<td>Partial dependence and centered first-order accumulated local effects on up to five numeric inputs and 17 grid values.</td>
+</tr>
+<tr class="even">
+<td>ICE</td>
+<td>Individual conditional expectations for up to 20 observations per input. For classifiers the effects and ICE sheets name the last response class, whose probability is plotted.</td>
+</tr>
+<tr class="odd">
+<td>SHAP</td>
+<td>Tree-path-dependent contributions for one physical source row, defaulting to the first tested case. The baseline plus contributions reconstruct the final score. Boosted classifiers explain the predicted class margin before softmax. Multiple imputations average the explanations on the indicated scale.</td>
+</tr>
+<tr class="even">
+<td>Interactions</td>
+<td>Off-diagonal local SHAP interaction values for pairs among the 12 highest-gain transformed inputs per fit. A pair is shown once. Its value represents one half of the pair's combined contribution.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Permutation and learning curves sample up to 1,024 held-out cases per fold. Effects use up to 256 training cases, changing the original variable and recomputing derived features. They describe the fitted model and can evaluate unlikely combinations of correlated measurements. SHAP covers ordinary trees, bagging, conditional trees, random forests, Extra Trees and boosters. It integrates the leaf paths over feature inclusion probability, merging repeated splits on the same variable. Explanations refer to transformed features and the final model, including on training rows.</p>
+<h2 id="methods-and-validation">Methods and validation</h2>
+<ul>
+<li>Standard CART fits reduce weighted variance or Gini impurity. Random forests bootstrap rows and resample predictors at each node. Extra Trees uses random split thresholds.</li>
+<li>Choose random or stratified holdout, ordinary or stratified K-fold, grouped K-fold, leave-one-group-out, leave-one-row-out, expanding forward time blocks or bootstrap out-of-bag evaluation. K-fold options support repetitions. Equal timestamps stay together. Time splits order the entire sheet by the chosen time column. Use grouped splits to keep speakers separate.</li>
+<li>Hyperparameter searches use inner folds only. Tree-count tuning compares forest sizes or uses boosting checkpoints and patience. Boosting selects the lowest mean validation loss among checkpoints reached by all inner folds. Grid, random, successive halving and Gaussian-process search vary depth, minimum leaf count and, for boosting, learning rate. Halving increases the number of inner folds for surviving candidates. Grouped searches average per-group RMSE or log loss equally. Refit on all eligible rows uses a fresh inner search. For an independent estimate after comparing several algorithms, reserve additional untouched data.</li>
+<li>Training-only transformations include category levels, one-hot or alphabetical ordinal encoding, clipping, standardization or min–max scaling, squares, products, constant removal, and optional correlation screening on binned features. Unknown one-hot categories have all indicators off. Unknown ordinal levels follow the missing-value rule. For ordered labels, explicitly encode the intended order upstream.</li>
+<li>Missing numeric values can follow a learned branch or use a training mean, median or multiple stochastic chained linear imputations. The latter uses three sweeps, at most 64 inputs and up to 4,096 observed training examples per equation. It averages predictions across draws. Boosting checkpoint tuning uses one draw. This is a prediction procedure and does not pool inference across imputations.</li>
+<li>Classification supports 2–32 classes, optional training-fold class balancing, per-class probabilities, confusion counts, calibration bins, ROC and precision–recall plots. Metrics include accuracy, balanced accuracy, macro precision, recall and F1, log loss, MCC, macro one-vs-rest ROC AUC and average precision, and multiclass Brier score. Each training fold must contain every class. Observation weights affect fitting. Evaluation uses unweighted observations.</li>
+<li>Fit and apply operations are recorded in workbook history. Applying a model embeds its fitted data in the recorded operation so replay does not depend on the original model path. Treat model files and exported histories as potentially sensitive.</li>
+</ul>
+<h2 id="validation-and-timing">Validation and timing</h2>
+<p>Training keeps the selected numeric data in memory and stores a byte per transformed observation and feature for split evaluation. Above 65,536 training values a seeded sketch can propose bin thresholds. The tree learner still draws from the full eligible training pool. Scoring a saved model reads up to 32,768 rows per batch and writes to a disk-backed result sheet. The workspace setting estimates major arrays. It is not a process memory limit. Reduce the selection or model size when estimates exceed available memory.</p>
+<p><a href="/lingsheets/documentation/statistics/validation/">Independent Python checks</a> compare predictions, class probabilities, metrics, TreeSHAP and individual leaf calculations. <a href="/lingsheets/documentation/statistics/validation/#boosted-tree-training">Device checks</a> compare fitted splits, validation margins at each round and final predictions with CPU training. Focused tests use synthetic speakers and cover grouped isolation, a buffered holdout, split modes, nested searches, class probabilities, model reload with reordered headers, deterministic fitting and SVG rendering. To run those tests and the optional timing check from the repository root, use</p>
+<pre class="bash"><code>cargo test --locked -- learning:: ml::tests:: ml::boost:: journal::tests::recorded_export --skip benchmark
+cargo test --locked --config &#39;profile.dev.package.lingsheets.opt-level=3&#39; ml::tests::learning_benchmark -- --exact --ignored --nocapture</code></pre>
+<h3 id="measurements">1.19 measurements</h3>
+<p>Medians of three runs per version on a shared Linux x86-64 Xeon Platinum 8573C. The 1.18 control used the preceding test binary on the same machine. Only the application crate was optimized in the test profile. Of 30,000 synthetic rows, 500 were excluded, 24,000 used for training and 5,500 for scoring. All inputs were numeric. The fits used 16 inputs, 128 bins, 32 rounds, depth six, a 0.12 learning rate, 75% column sampling and 80% row sampling. LightGBM-style used up to 31 leaves. GOSS and DART were off. The CatBoost-style fit included online residuals and Bayesian weights.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Learner</th>
+<th style="text-align: right;">Fit, 1 worker</th>
+<th style="text-align: right;">Fit, 4 workers</th>
+<th style="text-align: right;">Score 5,500, 4 workers</th>
+<th style="text-align: right;">Test RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Histogram boosting, 1.18</td>
+<td style="text-align: right;">177.0 ms</td>
+<td style="text-align: right;">171.5 ms</td>
+<td style="text-align: right;">3.19 ms</td>
+<td style="text-align: right;">0.0608</td>
+</tr>
+<tr class="even">
+<td>Histogram boosting, 1.19</td>
+<td style="text-align: right;">107.4 ms</td>
+<td style="text-align: right;">100.4 ms</td>
+<td style="text-align: right;">3.71 ms</td>
+<td style="text-align: right;">0.0608</td>
+</tr>
+<tr class="odd">
+<td>XGBoost-style</td>
+<td style="text-align: right;">103.0 ms</td>
+<td style="text-align: right;">95.6 ms</td>
+<td style="text-align: right;">3.97 ms</td>
+<td style="text-align: right;">0.0719</td>
+</tr>
+<tr class="even">
+<td>LightGBM-style</td>
+<td style="text-align: right;">104.1 ms</td>
+<td style="text-align: right;">92.3 ms</td>
+<td style="text-align: right;">3.18 ms</td>
+<td style="text-align: right;">0.0735</td>
+</tr>
+<tr class="odd">
+<td>CatBoost-style</td>
+<td style="text-align: right;">194.1 ms</td>
+<td style="text-align: right;">162.2 ms</td>
+<td style="text-align: right;">3.48 ms</td>
+<td style="text-align: right;">0.0691</td>
+</tr>
+</tbody>
+</table></div>
+<p>With four workers the existing histogram trainer used 41% less time, with matching RMSE to four decimals. Scoring that fit took about 0.5 ms longer. Timings varied on the shared host. Different learners sample differently and these settings were not tuned for accuracy. This small check does not compare against external packages or establish performance on ARM64, categorical data or full research recordings.</p>
+<p>The 1.19 binned matrix took a median 63.0 ms to prepare with four workers. Its byte columns occupied 480,000 bytes, excluding source data and working memory. Fit and score times exclude preparation, spreadsheet I/O, tuning, outer validation and reporting.</p>
+</div><nav class="neighbors"><a href="/lingsheets/documentation/statistics/projects/"><small>Previous</small><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-left"/></svg> Results and analysis projects</a><a href="/lingsheets/documentation/statistics/validation/"><small>Next</small>Validation record <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-right"/></svg></a></nav></article></div></main>
+<footer><div class="wrap"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><a href="/lingsheets/documentation/">Documentation</a><a href="/lingsheets/performance/">Performance</a><a href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg> GitHub</a></div></footer></body></html>

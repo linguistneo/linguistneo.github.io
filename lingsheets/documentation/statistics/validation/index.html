@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation record · LingSheets · Linguist Neo</title><meta name="description" content="Inspect independent R, SciPy, statsmodels and certified reference comparisons."><meta name="theme-color" content="#0a473a">
+<link rel="icon" href="/assets/icons/LingSheets.png"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap mainnav"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><nav id="primary" aria-label="Main"><a href="/">Home</a><a href="/lingsheets/" aria-current="page">LingSheets</a><a href="/lingwrite/">LingWrite</a><a href="/acousticslab/">AcousticsLab</a></nav><a class="github" href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a><button aria-label="Menu" aria-expanded="false" aria-controls="primary" class="nav-trigger"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#menu"/></svg></button></div></header><div class="sub"><div class="wrap"><a href="/lingsheets/" class="product"><img class="appicon" alt="" width="56" height="56" src="/assets/icons/LingSheets.png">LingSheets</a><nav aria-label="LingSheets"><a href="/lingsheets/">Overview</a><a href="/lingsheets/documentation/" aria-current="page">Documentation</a><a href="/lingsheets/performance/">Performance</a></nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox"><form method="dialog"><label><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><input type="search" autofocus autocomplete="off" aria-label="Search LingSheets" placeholder="Search LingSheets…"></label><button aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#x"/></svg></button></form><div id="matches"></div></dialog><main id="main"><div class="docs-layout"><button class="show-nav" aria-controls="chapters" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#panel-left"/></svg> Browse chapters <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></button><aside id="chapters"><nav aria-label="Chapters"><a href="/lingsheets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>LingSheets overview</a><div class="navheading">Documentation</div><a href="/lingsheets/documentation/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#book-open"/></svg>Documentation</a><details ><summary><a  href="/lingsheets/documentation/basic-operations/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#table-2"/></svg>Basic operations</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/basic-operations/open-a-practice-workbook/">Open a practice workbook</a><a  href="/lingsheets/documentation/basic-operations/duplicate-a-sheet-or-workbook/">Duplicate a sheet or workbook</a><a  href="/lingsheets/documentation/basic-operations/select-edit-and-move-cells/">Select, edit and move cells</a><a  href="/lingsheets/documentation/basic-operations/change-fonts-and-colors/">Change fonts and colors</a><a  href="/lingsheets/documentation/basic-operations/copy-paste-and-fill/">Copy, paste and fill</a><a  href="/lingsheets/documentation/basic-operations/rows-columns-and-frozen-headers/">Rows, columns and frozen headers</a><a  href="/lingsheets/documentation/basic-operations/write-a-formula/">Write a formula</a><a  href="/lingsheets/documentation/basic-operations/find-and-replace/">Find and replace</a><a  href="/lingsheets/documentation/basic-operations/ipa-comments-and-images/">IPA, comments and images</a><a  href="/lingsheets/documentation/basic-operations/save-and-recover/">Save, undo and recover</a><a  href="/lingsheets/documentation/basic-operations/shortcuts/">Grid and keyboard reference</a><a  href="/lingsheets/documentation/basic-operations/formulas/">Formula reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/data-and-filtering/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#filter"/></svg>Data and filtering</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/data-and-filtering/column-filters/">Filter from a heading</a><a  href="/lingsheets/documentation/data-and-filtering/advanced-filters/">Combine and save filters</a><a  href="/lingsheets/documentation/data-and-filtering/regex/">Regular expressions</a><a  href="/lingsheets/documentation/data-and-filtering/variables/">Inspect variables</a><a  href="/lingsheets/documentation/data-and-filtering/dropdowns/">Category dropdowns</a><a  href="/lingsheets/documentation/data-and-filtering/recode/">Create and recode columns</a><a  href="/lingsheets/documentation/data-and-filtering/join/">Join two tables</a><a  href="/lingsheets/documentation/data-and-filtering/reshape/">Reshape formant tracks</a><a  href="/lingsheets/documentation/data-and-filtering/parquet/">Import a Parquet slice</a><a  href="/lingsheets/documentation/data-and-filtering/what-if/">What-if analysis</a><a  href="/lingsheets/documentation/data-and-filtering/reference/">Data and workflow reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/lingblocks/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#workflow"/></svg>LingBlocks</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/lingblocks/first-workflow/">Build your first workflow</a><a  href="/lingsheets/documentation/lingblocks/inspect/">Inspect before and after</a><a  href="/lingsheets/documentation/lingblocks/export-rust/">Export reproducible Rust</a><a  href="/lingsheets/documentation/lingblocks/replay/">Apply to another workbook</a><a  href="/lingsheets/documentation/lingblocks/history/">History and backups</a><a  href="/lingsheets/documentation/lingblocks/study/">Reproduce a vowel study</a></div></details><details ><summary><a  href="/lingsheets/documentation/sharing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#share-2"/></svg>Sharing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/sharing/host-and-join/">Host or join a sheet</a><a  href="/lingsheets/documentation/sharing/cursors/">Cursors and connections</a><a  href="/lingsheets/documentation/sharing/permissions/">Permissions and protected ranges</a><a  href="/lingsheets/documentation/sharing/exports/">Share an extract or figure</a></div></details><details ><summary><a  href="/lingsheets/documentation/graphing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chart-scatter"/></svg>Graphing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/graphing/#catalog">Graph gallery</a><a href="/lingsheets/documentation/graphing/#statistical-layers">Statistical layers</a><a href="/lingsheets/documentation/graphing/#marks-guides">Marks &amp; guides</a><a  href="/lingsheets/documentation/graphing/editor/">Make a graph</a><a  href="/lingsheets/documentation/graphing/vowels/">Vowel plots</a><a  href="/lingsheets/documentation/graphing/style/">Colors and axes</a><a  href="/lingsheets/documentation/graphing/maps/">Maps and projections</a><a  href="/lingsheets/documentation/graphing/sampling/">Rows and sampling</a><a  href="/lingsheets/documentation/graphing/export/">Animation and export</a><a  href="/lingsheets/documentation/graphing/templates/">Templates and reports</a><a  href="/lingsheets/documentation/graphing/reference/">Graph editor reference</a></div></details><details open><summary><a  href="/lingsheets/documentation/statistics/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#sigma"/></svg>Statistics</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/statistics/#catalog">Method finder</a><a  href="/lingsheets/documentation/statistics/worked-example/">Fit and check a model</a><a  href="/lingsheets/documentation/statistics/settings/">Test settings and result tables</a><a  href="/lingsheets/documentation/statistics/comparisons/">Comparisons and effect sizes</a><a  href="/lingsheets/documentation/statistics/equations/">Diagnostics and equations</a><a  href="/lingsheets/documentation/statistics/table-notes/">How the tables are calculated</a><a  href="/lingsheets/documentation/statistics/reference/">Statistical methods reference</a><a  href="/lingsheets/documentation/statistics/classical/">Classical tests and tables</a><a  href="/lingsheets/documentation/statistics/procedures/">Mixed models and trajectories</a><a  href="/lingsheets/documentation/statistics/inference/">Estimation and inference</a><a  href="/lingsheets/documentation/statistics/projects/">Results and analysis projects</a><a  href="/lingsheets/documentation/statistics/machine-learning/">Machine learning</a><a aria-current="page" href="/lingsheets/documentation/statistics/validation/">Validation record</a></div></details><details ><summary><a  href="/lingsheets/documentation/configuration/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#settings-2"/></svg>Configuration</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/configuration/appearance/">Appearance and layout</a><a  href="/lingsheets/documentation/configuration/files/">Files and recovery</a><a  href="/lingsheets/documentation/configuration/working-directories/">Projects and working directories</a><a  href="/lingsheets/documentation/configuration/global-options/">Shortcuts and global options</a><a  href="/lingsheets/documentation/configuration/hardware/">CPU, GPU and NPU settings</a><a  href="/lingsheets/documentation/configuration/user-guide/">Desktop user guide</a></div></details><div class="navheading">Performance</div><a href="/lingsheets/performance/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#gauge"/></svg>Performance</a><a class="indent" href="/lingsheets/performance/benchmarks/" >Benchmark methods and trials</a><a class="indent" href="/lingsheets/performance/filtering/" >Filtering internals</a><a class="indent" href="/lingsheets/performance/training/" >Training benchmarks</a><a class="indent" href="/lingsheets/performance/hardware/" >Memory and processor settings</a><div class="version">LingSheets 1.21.0</div></nav></aside><article><div class="crumbs"><a href="/lingsheets/">LingSheets</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/documentation/">Documentation</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/documentation/statistics/">Statistics</a></div><h1>Validation record</h1><p class="lede">Inspect independent R, SciPy, statsmodels and certified reference comparisons.</p><details class="toc"><summary>On this page</summary><a href="#model-comparisons-with-r">Model comparisons with R</a><a href="#scientific-validation">1.21.0 · Scientific validation</a><a href="#lingsheets-1.20.0">LingSheets 1.20.0</a><a href="#lingsheets-1.19.0">LingSheets 1.19.0</a><a href="#lingsheets-1.17.0">LingSheets 1.17.0</a><a href="#lingsheets-1.6.2-dev">LingSheets 1.6.2-dev</a><a href="#lingsheets-1.6.1">LingSheets 1.6.1</a><a href="#lingsheets-1.6">LingSheets 1.6</a><a href="#checks">1.5 checks</a><a href="#checks-1">1.4 checks</a><a href="#checks-2">1.3 checks</a><a href="#checks-3">1.2 checks</a><a href="#checks-4">1.1 checks</a><a href="#checks-5">1.0 checks</a><a href="#file-exchange">File exchange</a><a href="#numerical-checks">Numerical checks</a><a href="#speaker-and-mixed-model-checks">Speaker and mixed-model checks</a><a href="#run-the-project-checks">Run the project checks</a></details><div class="prose"><h2 id="model-comparisons-with-r">Model comparisons with R</h2>
+<p>On 31 December 2026 we fit <a href="https://github.com/linguistneo/LingSheets/blob/main/src/workflow_tests.rs">the same synthetic observations</a> in LingSheets and R 4.5.0. The <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/reference_models.R">reference program</a> reads the raw CSV and builds its own model matrices. The table shows the largest absolute difference over the listed outputs, rounded up. For the first four rows, 9,840 observations span 80 speakers. The booster checks use 96 rows and eight distinct predictor values.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Analysis</th>
+<th>R reference</th>
+<th>Outputs checked</th>
+<th style="text-align: right;">Max absolute difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Logistic regression</td>
+<td>binomial <code>glm</code></td>
+<td>Three coefficients on both paths, three editor standard errors</td>
+<td style="text-align: right;">8.01 × 10⁻¹⁰</td>
+</tr>
+<tr class="even">
+<td>Gaussian mixed model</td>
+<td><code>lme4::lmer</code> 1.1-37, maximum likelihood</td>
+<td>Fixed estimates and SEs, residual variance, random intercept and slope variances and covariance, log likelihood, RMSE, Pearson r, R²</td>
+<td style="text-align: right;">1.46 × 10⁻⁷</td>
+</tr>
+<tr class="odd">
+<td>Gaussian GAM</td>
+<td><code>mgcv::gam</code> 1.9-3</td>
+<td>Three population estimates, effective degrees of freedom, residual scale</td>
+<td style="text-align: right;">2.94 × 10⁻¹¹</td>
+</tr>
+<tr class="even">
+<td>Gaussian GAMM</td>
+<td>Full penalized system solved with R and Matrix</td>
+<td>The same five outputs, selected random penalty and GCV</td>
+<td style="text-align: right;">7.32 × 10⁻¹¹</td>
+</tr>
+<tr class="odd">
+<td>Three native boosters</td>
+<td>Four rounds of <code>rpart</code> 4.1-24 regression stumps</td>
+<td>Eight predictions per booster</td>
+<td style="text-align: right;">2.23 × 10⁻¹⁶</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Gaussian mixed model uses <code>signal ~ x + z + (1 + x | speaker)</code>. We checked both the streaming fit and the row-retaining fit used for ranks. The spline comparisons use eight cubic basis functions per predictor, a shared intercept, the same second-difference penalty and λ = 1.75. The GAMM reference includes speaker intercepts and slopes. The independent dense solve is only for this small reference dataset.</p>
+<p>The three boosting engines share a controlled least-squares case with depth one, learning rate 0.25, all rows and features, no regularization, no bootstrap weights and plain boosting. This checks the common calculation against R. It does not establish that the full training methods or their defaults are identical to other packages. The separate <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/ml_reference.json">package fixtures</a> also passed. The largest held-out prediction gaps against those stored values were 2.44 × 10⁻⁷ for XGBoost, 1.13 × 10⁻⁸ for LightGBM and 1.54 × 10⁻⁸ for CatBoost.</p>
+<p>To repeat these two checks with R, install lme4, Matrix, mgcv and rpart, then run this in Bash from the repository root. Omitting <code>LS_R_BIN</code> uses the stored reference values. The desktop app requires no R installation.</p>
+<pre class="bash"><code>LS_R_BIN=&quot;$(command -v R)&quot; RAYON_NUM_THREADS=4 cargo test --release --locked --bin lingsheets -- r_reference_model_batches r_reference_boosting --nocapture</code></pre>
+<p><a href="/lingsheets/performance/benchmarks/#model-fitting-and-training">Timings and peak memory</a></p>
+<h2 id="scientific-validation">1.21.0 · Scientific validation</h2>
+<p>Choose <strong>Help → Scientific checks</strong> or run <code>cargo run --release --locked --bin lingsheets -- --validate</code>. The app fits the models locally using the same analysis and result-sheet code as the UI. It works offline without R, Python or Stata. The CLI also saves, reopens and updates a linked analysis. <a href="/lingsheets/documentation/lingblocks/study/">Try the example</a>.</p>
+<h3 id="what-changed">What changed</h3>
+<p>Both ordinary least squares paths now accumulate a triangular factor by Givens rotations after translating predictor and response origins. Forming and inverting the normal equations lost significant digits for strongly correlated predictors. The solver retains a scratch row and a matrix proportional to the square of the number of coefficients. The separate analysis data store can still page to disk. Reduced-model sums of squares use the triangular factor. Leverage and residual diagnostics use the same translated coordinates.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th><a href="https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat">NIST Longley</a> · max absolute difference</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">1.21</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ordinary fit, 7 coefficients</td>
+<td style="text-align: right;">1.70 × 10⁻⁴</td>
+<td style="text-align: right;">1.40 × 10⁻⁹</td>
+</tr>
+<tr class="even">
+<td>Diagnostic fit, 7 coefficients</td>
+<td style="text-align: right;">7.32 × 10⁻²</td>
+<td style="text-align: right;">1.40 × 10⁻⁹</td>
+</tr>
+<tr class="odd">
+<td>Diagnostic fit, 7 standard errors</td>
+<td style="text-align: right;">9.22 × 10⁻³</td>
+<td style="text-align: right;">6.98 × 10⁻¹⁰</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/longley.csv">16-row input</a> uses the certified column order. A separate 32-row test shifts X by one billion. Both fit paths recover slope 2 and intercept −1,999,999,997 within absolute tolerances of 10⁻¹¹ and 10⁻⁴. This test failed before the change.</p>
+<h3 id="independent-results">Independent results</h3>
+<p>Measured on Linux x86-64 on 30 December 2026. All 31 focused tests passed. Maximum absolute differences refer to the cells in each row. They are scale dependent. Passing these cases does not establish equivalence of every model, estimator, missing-data policy or hardware backend.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Data and reference</th>
+<th>Quantities</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">Largest absolute difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/research-sample.csv">Research sample</a> · R 4.5.0</td>
+<td>Live subset of the regression, descriptive, multivariate and hypothesis checks</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">1.55 × 10⁻⁹</td>
+</tr>
+<tr class="even">
+<td>Same sample · stored R output</td>
+<td>Full fixture including the 34 mixed-model comparisons</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">7.45 × 10⁻⁷</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/linguistneo/LingSheets/blob/main/src/workflow_tests.rs">Filtered sample</a> · R</td>
+<td>Weighted linear model, interactions, confidence bounds, diagnostics, logistic model, ROC AUC</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">7.11 × 10⁻¹⁴</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/vowels.csv">Vowels</a> · R <code>lm</code></td>
+<td>Cases, residual df, duration and F1 slopes and SEs, speaker and word factors</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8.33 × 10⁻¹⁷</td>
+</tr>
+<tr class="odd">
+<td>Vowels · R <code>glm</code></td>
+<td>Logistic intercept, slopes and SEs</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7.06 × 10⁻⁸</td>
+</tr>
+<tr class="even">
+<td>Vowels · lavaan 0.6-19</td>
+<td>Three paths, indirect and total effects and their SEs</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5.26 × 10⁻¹²</td>
+</tr>
+<tr class="odd">
+<td>Vowels · statsmodels 0.15.0</td>
+<td>Explicit-factor OLS, cases, residual df, slopes and SEs</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4.30 × 10⁻¹⁶</td>
+</tr>
+<tr class="even">
+<td>Vowels · statsmodels 0.15.0</td>
+<td>Logistic intercept, slopes and SEs</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7.38 × 10⁻¹³</td>
+</tr>
+<tr class="odd">
+<td>Vowels · SciPy 1.17.0</td>
+<td>Two-sided Welch t, df and p, oral minus nasal</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.14 × 10⁻¹³</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.stata-press.com/data/r19/auto.dta">Stata Press auto data</a> · <a href="https://www.stata.com/manuals/rregress.pdf#page=6">regress example 1</a></td>
+<td>Weight, foreign and intercept coefficients and SEs, 74 observations</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2.33 × 10⁻⁶ from rounded printout</td>
+</tr>
+</tbody>
+</table></div>
+<p>R and Python fitted their own models from the raw data. The R logistic comparison uses <code>summary(glm(...))</code>, whose covariance uses the last working weights. The largest difference is in the intercept SE. The independent statsmodels fit is shown separately. The stored 174 and live 140 comparisons overlap. Stata was unavailable on this host. The Stata check reads the original DTA file and compares the Rust fit to the six published numbers, allowing half a unit of the last printed place for each. The downloaded DTA is kept out of the repository.</p>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/science.rs">46 offline checks</a> comprise the 21 Longley cells, 22 R and lavaan cells and 3 SciPy cells. A cell passes if its absolute difference is at most <code>a + r × abs(reference)</code>. Counts and residual df must match exactly. The following are the offline limits.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th style="text-align: right;">a</th>
+<th style="text-align: right;">r</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed-effect slopes and SEs</td>
+<td style="text-align: right;">1e-9</td>
+<td style="text-align: right;">1e-8</td>
+</tr>
+<tr class="even">
+<td>Logistic regression</td>
+<td style="text-align: right;">1e-7</td>
+<td style="text-align: right;">1e-7</td>
+</tr>
+<tr class="odd">
+<td>Path analysis</td>
+<td style="text-align: right;">1e-7</td>
+<td style="text-align: right;">1e-6</td>
+</tr>
+<tr class="even">
+<td>Welch</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1e-8</td>
+</tr>
+<tr class="odd">
+<td>Longley</td>
+<td style="text-align: right;">1e-10</td>
+<td style="text-align: right;">1e-9</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="repeat-the-live-comparisons">Repeat the live comparisons</h3>
+<p>Run from the repository root. Use an R installation with lavaan and a Python environment with pandas, NumPy, SciPy and statsmodels. The external programs are development references. Omit the environment variables to use only the bundled targets. The optional final command checks a locally downloaded <a href="https://www.stata-press.com/data/r19/auto.dta">auto.dta</a>.</p>
+<pre class="sh"><code>export LS_R_121=R LS_BASE_R_BIN=R LS_PYTHON_121=python OPENBLAS_NUM_THREADS=1
+cargo test --locked --bin lingsheets -- scientific_references shifted_predictor r_reference_research_sample r_reference_filtered_models --nocapture
+LS_STATA_AUTO=/path/to/auto.dta cargo test --locked --bin lingsheets -- science::tests::stata_press_auto --exact --ignored --nocapture</code></pre>
+<p><a href="https://github.com/linguistneo/LingSheets/blob/main/tests/reference_121.R">Reference R script</a> · <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/reference_121.py">Reference Python script</a> · <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/rcheck.rs">R comparisons</a> · <a href="/lingsheets/performance/benchmarks/">Large CSV timings</a></p>
+<h3 id="file-and-interface-checks">File and interface checks</h3>
+<ul>
+<li>New native workbooks record the active sheet, logical row counts and SHA-256 of the metadata and each row stream. Readers check the hashes, sizes and indexes before returning the workbook. The checks detect accidental damage. They are unsigned. Legacy files have no manifest and retain their previous checks.</li>
+<li>Tests include a workbook whose formula was changed inside a valid recompressed ZIP, cancellation during save, legacy project loading, Unicode with combining marks, multiple sheets, formulas and saved column widths.</li>
+<li>Arrow tests exercise selected row groups with mixed codecs, null versus empty text, literal equals signs and apostrophes, long IDs, Decimal128, UTC timestamps at nanosecond precision and rejection of excess decimal precision before replacement. See <a href="/lingsheets/documentation/configuration/user-guide/#file-support">format limits</a>.</li>
+<li>Headless UI events exercise the Help entry, reference results, creation of the example sheet, the preset model and draggable panes.</li>
+</ul>
+<h2 id="lingsheets-1.20.0">LingSheets 1.20.0</h2>
+<p>The Rust tests cover two-column Mahalanobis grouping, missing and singular groups, the order of retained rows, combined category and range filters, native filter persistence, command search, graph draft restoration and saved control order. The headless workspace test sends pointer and wheel events to the grid, moves a floating window and cancels an Appearance preview.</p>
+<p>The LingBlocks fixture edits a mutation, moves it before a filter, skips a deletion, generates a graph and runs statistics. It exports, reloads and rebuilds the workbook and verifies that the recorded graph destination remains untouched. Invalid workflow sections are rejected.</p>
+<p>The Windows workflow checks native compiler and PE architecture, numerical and file tests, four standalone Rust replays, GUI launch and per-user installation on both architectures. Publication requires both jobs and verifies the staged checksums.</p>
+<h2 id="lingsheets-1.19.0">LingSheets 1.19.0</h2>
+<h3 id="graphing-and-offline-exports">Graphing and offline exports</h3>
+<p>The focused Linux run passed 28 checks covering graph construction, the editor and media output. The offline WebAssembly viewer rendered all 117 layouts and three additional vowel plots using synthetic measurements. The vowel examples also exercised hiding and restoring a group. The <a href="/lingsheets/documentation/graphing/reference/#vowel-ellipses-and-text">graph guide</a> describes sampling and the ellipse calculation.</p>
+<h3 id="standalone-rust-exports">Standalone Rust exports</h3>
+<p>The analysis and edit-history generators share the portable CPU implementation for integer cross-products. The graph export includes its styling and palette code. On Linux, all four generated programs compiled and reproduced the analysis CSV, graph SVG, filtered cluster assignments and edited table byte for byte. The release workflow repeats these checks on Windows ARM64 before publication.</p>
+<h3 id="standalone-training-benchmark">Standalone training benchmark</h3>
+<p>The <a href="/lingsheets/performance/training/">benchmark</a> passed six focused checks on Linux x86-64. They cover the bounded DirectX-to-Vulkan retry, sweep sizes, argument limits, rejection of speedups for partial work or divergent results, local package integrity, timed device histogram counts, and the existing booster comparison. On a 4,096-row, two-round fixture, all three trainers produced matching splits and held-out predictions within <code>1e-10</code> through both software test adapters. The independent device counter recorded twice as many accepted jobs as the timed counter, as expected for a warm-up plus one measured fit.</p>
+<p>The offline sweep stopped after 8,192 training rows on a host without eligible hardware and produced nine summary rows, three CPU fits and 3,072 CPU holdout predictions. Physical GPU and NPU rows were unavailable on that host and had no speedup. A two-repeat CPU check reproduced all 1,024 predictions. A separate optional package check used the pinned ARM64 NuGet files and detected a modified extracted library. Set <code>LS_TEST_QNN_PACKAGES</code> to their directory to repeat that check.</p>
+<p>The Windows ARM64 setup uses pinned NuGet packages. Both package downloads matched the expected SHA-256 digests. Extraction and the tamper check ran on Linux. The Windows HTTPS path still needs an on-device test.</p>
+<p>The optimized Windows console binary was cross-built and inspected for ARM64 machine type and imports. Physical Snapdragon, Adreno and Hexagon timings and driver compatibility remain unverified.</p>
+<h3 id="boosted-tree-training">Boosted tree training</h3>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/ml/tests.rs">device training test</a> fits three rounds on 1,387 synthetic observations, holding out every seventh row. It compares each split, category mask, missing-value direction, validation margin at every round and final prediction or probability. It also counts accepted histograms so a silent CPU fallback cannot pass the comparison. The test forces device eligibility on small nodes to keep it inexpensive. Inputs include missing values, row and feature sampling, nonuniform weights, XGBoost-style dropout, LightGBM-style gradient sampling and CatBoost-style ordered residuals.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Learner</th>
+<th style="text-align: right;">Regression</th>
+<th style="text-align: right;">Binary</th>
+<th style="text-align: right;">Three classes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>XGBoost-style</td>
+<td style="text-align: right;">8.89 × 10⁻¹⁶</td>
+<td style="text-align: right;">4.45 × 10⁻¹⁶</td>
+<td style="text-align: right;">2.23 × 10⁻¹⁶</td>
+</tr>
+<tr class="even">
+<td>LightGBM-style</td>
+<td style="text-align: right;">8.89 × 10⁻¹⁶</td>
+<td style="text-align: right;">8.89 × 10⁻¹⁶</td>
+<td style="text-align: right;">4.45 × 10⁻¹⁶</td>
+</tr>
+<tr class="odd">
+<td>CatBoost-style</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Entries are upper bounds on the largest absolute difference from the CPU, rounded upward. Both test backends used 105 histograms each across nine fits and matched every split. <a href="https://github.com/linguistneo/LingSheets/blob/main/src/compute/training.rs">Additional checks</a> exercised 32,779 rows and 35 columns, repeated observations, a short final block, memory limits, cancellation and a derivative range that requires CPU fallback. A separate provider test covers the four-bit path.</p>
+<p>The focused Linux x86-64 run passed 24 tests. Mesa llvmpipe executed the GPU shader through Vulkan. ONNX Runtime 1.23.2 executed the NPU graph with its CPU test provider. These measurements establish agreement on the fixtures. They do not measure physical accelerator speed or establish that a particular NPU can execute the graph.</p>
+<p>To require both test backends, set <code>LS_TEST_VULKAN=1</code> and <code>LS_TEST_ORT</code> to an absolute ONNX Runtime library path, then run <code>cargo test --locked -- device_training compute::backend::training bridge_reference --nocapture</code>. Ordinary test runs do not require accelerator drivers or a runtime library.</p>
+<h3 id="december-27-independent-numerical-checks">December 27 · Independent numerical checks</h3>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/reference_ml.py">reference generator</a> fits fresh models in Python without reading any LingSheets predictions. The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/ml/tests.rs">Rust comparison</a> fits the corresponding data independently. A <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/ml_reference.json">frozen fixture</a> keeps these checks available without Python. The live comparison used NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, XGBoost 3.1.2, LightGBM 4.6.0 and CatBoost 1.2.8.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Check</th>
+<th style="text-align: right;">Largest absolute difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>XGBoost-style regression, binary, multiclass and held-out predictions</td>
+<td style="text-align: right;">3.59 × 10⁻⁷ or less</td>
+</tr>
+<tr class="even">
+<td>LightGBM-style predictions across the same tasks</td>
+<td style="text-align: right;">1.13 × 10⁻⁸ or less</td>
+</tr>
+<tr class="odd">
+<td>CatBoost-style predictions across the same tasks</td>
+<td style="text-align: right;">1.54 × 10⁻⁸ or less</td>
+</tr>
+<tr class="even">
+<td>XGBoost TreeSHAP contributions including baseline</td>
+<td style="text-align: right;">1.19 × 10⁻⁷ or less</td>
+</tr>
+<tr class="odd">
+<td>CART, random forest, bagging, Extra Trees and adaptive boosting on a noiseless split</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Histogram boosting on the noiseless split</td>
+<td style="text-align: right;">2.02 × 10⁻⁹ or less</td>
+</tr>
+<tr class="odd">
+<td>11 regression and 10 classification metrics with ties</td>
+<td style="text-align: right;">1.12 × 10⁻¹⁶ or less</td>
+</tr>
+<tr class="even">
+<td>Kaplan–Meier event risks, weighted quantiles, isolation path corrections and BART Gaussian leaf evidence, mean and variance</td>
+<td style="text-align: right;">3.56 × 10⁻¹⁵ or less</td>
+</tr>
+</tbody>
+</table></div>
+<p>The boosted fits use 96 training observations, four rounds, depth two and controlled sampling. The regression holdout uses three predictors and 12 new rows. The checks caught two multiclass differences. LightGBM-style fits now use the <a href="https://github.com/lightgbm-org/LightGBM/blob/master/src/objective/multiclass_objective.hpp">class-count curvature factor</a>. CatBoost-style fits now use a shared symmetric tree and coupled softmax leaf updates.</p>
+<p>The tolerances are 10⁻⁶ for predictions and SHAP and 10⁻¹² for metrics and leaf calculations. The component checks isolate formulas from random sampling. The CatBoost comparison uses plain boosting, numeric inputs and no bootstrap. Ordered categorical encodings, stochastic procedures, convergence, survival calibration, stacking and arbitrary user datasets need separate validation. Package defaults differ. These comparisons do not establish general numerical identity.</p>
+<p>To run the live comparison from the repository root with the listed packages installed, use</p>
+<pre class="bash"><code>python tests/reference_ml.py &gt; ml-live.json
+LS_ML_REFERENCE=&quot;$PWD/ml-live.json&quot; cargo test --locked ml::tests::external_reference -- --exact --nocapture</code></pre>
+<p>Omit the environment variable to run the frozen comparison.</p>
+<h3 id="compute-checks">Compute checks</h3>
+<p>The <a href="/lingsheets/documentation/configuration/hardware/#what-setup-checks">setup checker</a> passed 15 focused tests on Linux x86-64 with Mesa software Vulkan and an ONNX Runtime CPU reference. The cases cover the seven device selections, selection between two simulated GPUs, rejecting incorrect values, separate matrix and training eligibility, CPU-only operation and booster training. The normal executable's <code>--check-hardware</code> run accepted the host CPU and excluded software Vulkan. With a CPU-only runtime supplied, the NPU probe also correctly reported no compatible NPU. The desktop binary passed <code>cargo check --locked</code> for Windows ARM64, Windows x64 and both Mac architectures. The Windows ARM64 benchmark also passed its build check. These checks establish functional behavior on the reference backends. Physical driver compatibility, timing and energy use still need measurements on the target systems.</p>
+<p>To repeat the focused checks, set the reference variables below and run <code>cargo test --locked --bin lingsheets -- compute:: prefs:: device_training device_layout --test-threads=1</code>. Without the variables, tests that require the optional providers skip those paths.</p>
+<p>A focused Linux x86-64 run passed 23 tests, including the existing frozen R regression comparison and the nasalance preset. Mesa llvmpipe executed the Vulkan kernels. The tests checked non-multiple batch sizes, missing and categorical branches, scalar and vector leaves, repeated dispatch, an occupied GPU queue, and integer products. ONNX Runtime 1.23.2's CPU provider exercised the in-memory graph with direct and split-digit inputs. The production path requires an eligible provider. The exported CPU replay passed a separate Cargo check.</p>
+<p>To require kernel execution, set <code>LS_TEST_VULKAN=1</code> on a machine with a suitable compute adapter and <code>LS_TEST_ORT</code> to the absolute path of a test runtime before running <code>cargo test --locked -- compute:: device_layout --nocapture</code>. The test-only CPU provider and software graphics adapter are permitted for these checks.</p>
+<p>Cargo type-checked tests for Windows ARM64, Windows x64, Apple silicon and Intel macOS. No desktop installer, physical GPU, NPU or target laptop was exercised. Hardware timing, energy use and utilization remain unmeasured. The macOS Metal dependency tree includes <code>block 0.1.6</code>, which Cargo flags for future Rust compatibility.</p>
+<h2 id="lingsheets-1.17.0">LingSheets 1.17.0</h2>
+<h3 id="december-25-parquet-selections">December 25 · Parquet selections</h3>
+<p>A local Linux x86-64 debug test read the last 1,000 observations of an <strong>8,606,807,998-byte Zstandard file</strong> written by PyArrow 25.0.1. It contained 64 groups of 131,072 rows. Each row had a zero-based integer ID, a 1,024-byte binary field and a double equal to half the ID. The test selected only the ID and double. It verified 1,001 sheet rows including headings, first ID 8,387,608 and last value 4,194,303.5. The test process peaked at 40,052 KiB RSS in a separate run. This measurement excludes the desktop, file generation and operating system file cache. It covers one synthetic layout. To time a similar selection set <code>LS_BENCH_PARQUET</code> to a file with at least three columns and 1,000 observations and run <code>cargo test --locked parquet_window_benchmark -- --nocapture</code>.</p>
+<p>Separate PyArrow files contained 10,000 rows, 997-row groups, Unicode text, nulls and numeric values. Full reads and 2,010-row extracts across group boundaries passed for uncompressed, Snappy, LZ4, Gzip levels 1 and 9, Brotli levels 1 and 11 and Zstandard levels −3, 1, 3, 9, 19 and 22. A full Zstandard Feather V2 read also passed. The Zstandard crate marks its Rust backend experimental. The <a href="https://github.com/linguistneo/LingSheets/blob/main/Cargo.lock">locked dependencies</a> select it for both readers.</p>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/files/columnar/tests.rs">reader tests</a> use <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/columns.parquet">a small independent PyArrow fixture</a> with Zstandard, Gzip and Brotli in the same file. One test damages every column chunk except the one selected in the final row group. The extract succeeds and the complete read fails. Other cases cover empty files, cancellation, invalid selections and Snappy round trips. The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/ui/parquet_import.rs">desktop test</a> checks the picker, history, overwrite guard and backup. <a href="https://github.com/linguistneo/LingSheets/blob/main/src/recovery.rs">Recovery</a> checks the original range after an interrupted edit.</p>
+<p>The locked Linux debug suite passed 142 tests with the console, standalone export fixtures and stress checks enabled. Five opt-in benchmarks and two tests that need the full offline font packs were excluded. A compiled workbook replay from the Parquet backup reproduced the edited extract CSV byte for byte. The native Windows workflow checks the packaged fonts and both executables.</p>
+<h2 id="lingsheets-1.6.2-dev">LingSheets 1.6.2-dev</h2>
+<h3 id="december-25-regression-and-integration-preview">December 25 · Regression and integration preview</h3>
+<p><a href="/lingsheets/documentation/statistics/inference/">Start here</a> for model choices and limits. The executable runs Rust code. R is an optional test oracle. Set the environment variable <strong>LS_R_BIN</strong> to the R executable and run <strong>cargo test --locked r_reference -- --nocapture</strong>. Without it, the new tests use the stored R values. The checks generate deterministic CSV inputs in temporary files and fit the same observations independently. Additional checks use the test filters <strong>curved_trajectories</strong> and <strong>crossed_ml_reference</strong>.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>New fixture</th>
+<th>Checks</th>
+<th>Reference implementations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/validation16.rs">r_reference_extensions</a></td>
+<td>74 checks on 420 observations</td>
+<td>HC0–HC3 and CR1, Huber coefficients and scale-based uncertainty, ML and REML coefficients, standard errors, log likelihood, slope variance, Satterthwaite and Kenward–Roger degrees of freedom, Laplace and nine-node logistic fits, NB2 and four two-part count likelihoods including component coefficients and errors</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/validation16.rs">r_reference_hierarchies</a></td>
+<td>19 checks on 360 observations</td>
+<td>Nested child labels and independent random slopes against lme4, Poisson and NB2 Laplace fits against glmmTMB, and logistic HC0, HC2, HC3 and CR1 comparisons against sandwich</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/rcheck.rs">r_reference_research_sample</a></td>
+<td>174 checks on <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/research-sample.csv">192 synthetic observations</a></td>
+<td>Linear, logistic and Poisson fits, ANOVA, four MANOVA statistics, t and rank tests, scale and variance tests, descriptive statistics, reliability, correlations, correlated slopes with both small-sample corrections and 13-node Poisson and binary mixed models</td>
+</tr>
+</tbody>
+</table></div>
+<p>The local comparison used R 4.5.0, MASS 7.3-65, pscl 1.5.9, lme4 1.1-37, lmerTest 3.1-3, pbkrtest 0.5.4, sandwich 3.1-1 and glmmTMB 1.1.10. The installed TMB 1.9.17 reported a build-version warning for glmmTMB, which had been built against 1.9.16. The glmmTMB fixture uses optim with BFGS, checks the convergence code and requires positive-definite curvature. The original nlminb fit reported singular convergence and was excluded. For ungrouped NB2, estimates and likelihood come from MASS. The error comparison uses an independent R optimHess calculation on the joint dnbinom log likelihood, including log size as a nuisance parameter.</p>
+<p>All 267 comparisons passed. The largest absolute differences in table order were 0.00000238, 0.00000207 and 0.000000745, rounded upward. Absolute tolerances are 0.00001 or tighter, with 0.0000001 for linear robust checks. The existing crossed random-slope fixture also reproduced its independent optimum, including after shifting the response by one billion. These tests do not exhaust the full procedure catalog, factor codings, extreme values, or alternative settings.</p>
+<p>The third fixture also checks the <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/research-reference.csv">stored R output</a> offline, including a relative tolerance of 0.000001 for very small probabilities below 0.000001. The Wilcoxon comparisons use asymptotic tests without continuity correction. The two-predictor logistic fit initially missed the 0.0000001 coefficient tolerance. Tightening the standardized score criterion brought its largest absolute coefficient difference below 0.000000002.</p>
+<p>An independent workbook check used XlsxWriter input, LingSheets import, an added IPA dropdown, XLSX and ODS exports and openpyxl verification of XLSX. The first export omitted a base style and openpyxl could not load the conditional formatting. After adding that style, the local name, AVERAGE formula, leading-zero speaker IDs, IPA text, frozen panes, dropdown and comparison fill survived the XLSX round trip. The expanded ODS formula evaluated to the same mean of 470 in LingSheets.</p>
+<p>The Linux debug suite exercised 128 tests with the console, replay output and 1.2-million-observation stress fixture enabled. The two packaged-font tests run on the full checkout in the Windows job. Benchmarks were excluded. Regression tests include mixed-order sorting, grouped means and percentages, difference colors, scoped replacement rollback, named formulas and dropdowns across native and XLSX files, session locks and recovery, subnormal probability display, SVG, PNG, LaTeX and LingWrite archive structure.</p>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/.github/workflows/release.yml">native workflow</a> builds with a Windows ARM64 compiler, checks the executable architecture, opens the installed program and portable workbook, checks font packaging and exercises four standalone Rust replays. A preview is published only after those checks. A successful workflow is a startup and functional smoke test. It does not demonstrate manual usability at every display scaling or interoperability with every external editor.</p>
+<p>The first four-program Windows run detected an incorrect cluster copy. With a shared Cargo target directory and preserved modification times, the old wrapper could run a previously compiled analysis for another source. A local reproduction produced ANOVA rows for both graph and cluster exports. The new wrapper streams each source to a fresh file and uses a separate Cargo package name derived from its contents. The Windows check gives all four programs the same old timestamp and requires byte-identical model, graph, workbook and cluster results.</p>
+<h3 id="december-24-statistics-and-vowel-spaces">December 24 · <a href="/lingsheets/documentation/statistics/procedures/">Statistics and vowel spaces</a></h3>
+<p>On Linux x86-64 the locked test suite passed 120 tests with the console enabled. Four opt-in benchmarks and two tests that require the packaged Noto archives were excluded. The optimized build passed the built-in validation. Standalone Rust replays matched the edit CSV, model CSV, chart SVG and clustered copy of a filtered and reordered source byte for byte. The clustered copy includes hidden rows with empty assignments.</p>
+<p>The optional LS_R_BIN checks compare against base R. In addition to the existing filtered regression cases, a symmetric binomial random-intercept fixture uses a scalar root for the penalized quasi-likelihood fixed point. The slope and intercept variance match to relative tolerance 0.000002. A two-curve Gaussian SSANOVA fixture uses an unwhitened kernel and the full smoother matrix in R. GCV, effective degrees of freedom, both penalties and the approximate interaction F statistic match within relative tolerance 0.0000001. The reference calculations live in the <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/procedure_tests.rs">development tests</a>.</p>
+<p>Rust tests cover ordinal and multinomial probability sums, mixed slopes, crossed binary fits, Poisson and beta outcomes, cluster selection and assignments, a reference-grid diamond, exact spatial counts against a direct scan, duplicate vertices, hypercubes and page heights across five analysis dialogs. These checks do not establish equivalence to other packages across all datasets. Native Windows ARM64 and macOS interaction, setup with a missing compiler and broader generalized mixed-model accuracy checks are still pending. No benchmark results were collected for this change.</p>
+<h3 id="december-24-shared-columns-and-statistical-workflows">December 24 · Shared columns and statistical workflows</h3>
+<p>On Linux x86-64, the <a href="/lingsheets/documentation/lingblocks/study/#check-numerical-agreement">independent numerical check</a> passed all 24 comparisons against a live base R 4.5.0 process. Both programs read the raw CSV and independently selected 845 observations. The linear interaction model used 1,398 complete observations after frequency expansion. The logistic fit used the 845 selected rows. The test also retains fixed reference results for machines without R.</p>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/workflow_tests.rs">workflow checks</a> compare model CSV and chart SVG output with different execution orders. They cover zero-padded IDs, mixed label and numeric conditions, Unicode, formula cells, repeated and reversed IDs, missing ranges, high-cardinality fallback and edit invalidation. <a href="https://github.com/linguistneo/LingSheets/blob/main/src/csv_tests.rs">Delimited reader tests</a> check that subsequent filters still produce the correct ordered row IDs after a consumer seeks within the cached numeric pages.</p>
+<p>The optimized Linux build passed <code>--validate</code>. Standalone Rust exports compiled and reproduced the edited workbook CSV, analysis CSV and graph SVG byte for byte. The development suite passed 107 untimed checks. Four benchmark entry points were excluded. The two offline Noto font tests require archives unavailable on this test machine. No new performance comparison was run.</p>
+<h3 id="december-24-repeated-numeric-filtering">December 24 · Repeated numeric filtering</h3>
+<p>The <a href="/lingsheets/performance/filtering/">comparison with data.table</a> covers repeated changes to one cutoff on integer data and simultaneous changes to three cutoffs on unsorted decimal data. Every measured call checks the complete ordered list of physical row IDs after timing. <a href="https://github.com/linguistneo/LingSheets/blob/main/src/csv_tests.rs">The regression tests</a> include fractional thresholds on integer data, out-of-range integers, signed zero, input ending partway through a 64-row block, multiline quoted TSV, blanks, formulas, nonfinite values hidden by short-circuit evaluation, reordered terms, switching header modes, a reversed view, edited cells, cancellation and fallback after truncating the scratch file.</p>
+<p>On Linux x86-64, the locked release build, formatting check and native validation command passed. <strong>106 tests passed</strong>, including the 1.2-million-row grouped summaries. The two offline font tests were excluded because the ten font archives could not be loaded locally. The exported Rust workbook, model and graph programs compiled and reproduced the expected edit CSV, analysis CSV and chart SVG byte for byte. These results apply to the development code. The earlier Windows run below predates the new projection.</p>
+<h3 id="december-23-csv-and-filtering-baseline">December 23 · CSV and filtering baseline</h3>
+<p>The <a href="/lingsheets/performance/benchmarks/">performance report</a> includes importing and exporting files, changing filters on open data and filtering a 1.23 GB CSV. Measurements were made on Linux x86-64 with Rust 1.100.1 before the test workspace disconnected. The source was recovered from the recorded edits.</p>
+<p>The <a href="https://github.com/linguistneo/LingSheets/actions/runs/51493035449">Windows ARM64 job</a> verified the <a href="https://github.com/linguistneo/LingSheets/commit/d4bd00bcdbb5a9401e58fe00225204264db15d3da89091d961355089e5a06d28">committed source</a> on a native Windows 11 ARM64 runner. <strong>All 105 tests passed, with zero failures and zero skipped.</strong> This includes all six new CSV tests and both offline font checks. The runner compared all three standalone Rust exports with the expected files, built and tested the installer, and opened both the 1.5 fixture and the updated workbook. Publishing was disabled for this development build. The performance measurements below are from Linux.</p>
+<ul>
+<li><strong>103 optimized tests passed on Linux.</strong> The run enabled <code>LS_STRESS</code>, <code>LS_CHECK_CONSOLE</code>, <code>LS_SESSION</code> and <code>LS_REPLAY_TEST</code>. The two font checks, <code>noto_pack</code> and <code>decode_catalogue</code>, were excluded locally because the offline font archives were unavailable.</li>
+<li>The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/csv_tests.rs">delimited file tests</a> compare parallel loading and saving against a sequential CSV reader, including files with more than 70,000 observations, LF and CRLF, embedded newlines, escaped quotes, Unicode, a byte order mark, a final unterminated line, blank lines, trailing empty fields, ragged rows and records larger than an input window. They also check UTF-8 rejection, cancellation, edited cells, in-place saves, reordered views and CSV to TSV conversion.</li>
+<li>The Rust tests compare the vector path against spreadsheet evaluation for six comparisons, four arithmetic operations, nested conditions and formula cells. Changing thresholds across the same data exercises the minimum and maximum index. An edit to a formula must invalidate the index and force that row through the formula engine.</li>
+<li><code>cargo fmt --all -- --check</code>, the locked release build and <code>lingsheets --validate</code> passed on Linux. The grouped summary stress test checked 1.2 million observations. The exported Rust analysis, graph and workbook scripts compiled and produced byte-identical model CSV, graph SVG and edit CSV files.</li>
+</ul>
+<h3 id="memory-pressure">Memory pressure</h3>
+<p>Each Linux command below used a fresh optimized process with a <strong>256 MiB virtual address-space limit</strong>. Peak RSS excludes temporary disk files and cached pages outside the process. Each result is a single observation, including startup, indexing and selection. All six row counts matched the expected counts. Counts exclude the header.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>CSV</th>
+<th>Filter</th>
+<th style="text-align: right;">Rows retained</th>
+<th style="text-align: right;">Elapsed (s)</th>
+<th style="text-align: right;">CPU (s)</th>
+<th style="text-align: right;">Peak RSS (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Narrow</td>
+<td>Numeric and regex</td>
+<td style="text-align: right;">302,000</td>
+<td style="text-align: right;">0.161</td>
+<td style="text-align: right;">0.161</td>
+<td style="text-align: right;">10.3</td>
+</tr>
+<tr class="even">
+<td>Narrow</td>
+<td>Nonnegative</td>
+<td style="text-align: right;">1,000,000</td>
+<td style="text-align: right;">0.092</td>
+<td style="text-align: right;">0.091</td>
+<td style="text-align: right;">9.4</td>
+</tr>
+<tr class="odd">
+<td>Narrow</td>
+<td>Ratio</td>
+<td style="text-align: right;">634,000</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">0.133</td>
+<td style="text-align: right;">10.3</td>
+</tr>
+<tr class="even">
+<td>Wide</td>
+<td>Numeric and regex</td>
+<td style="text-align: right;">362,400</td>
+<td style="text-align: right;">0.927</td>
+<td style="text-align: right;">0.921</td>
+<td style="text-align: right;">10.2</td>
+</tr>
+<tr class="odd">
+<td>Wide</td>
+<td>Nonnegative</td>
+<td style="text-align: right;">1,200,000</td>
+<td style="text-align: right;">0.506</td>
+<td style="text-align: right;">0.504</td>
+<td style="text-align: right;">9.0</td>
+</tr>
+<tr class="even">
+<td>Wide</td>
+<td>Ratio</td>
+<td style="text-align: right;">760,800</td>
+<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">0.516</td>
+<td style="text-align: right;">10.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/fixtures.rs">fixture generator</a> with <code>narrow</code> (1,000,000 data rows, 24,755,576 bytes) or <code>wide</code> (1,200,000 data rows, 1,226,108,037 bytes). Run the following in a Bash subshell after building the release binary. Set <code>file</code> to the generated CSV path.</p>
+<pre class="bash"><code>(
+  ulimit -v 262144
+  target/release/lingsheets --benchmark &quot;$file&quot; &#39;AND(ISNUMBER(B);B&gt;=500;B&lt;=800;REGEXMATCH(D;&quot;^ʃ$&quot;))&#39;
+  target/release/lingsheets --benchmark &quot;$file&quot; &#39;B&gt;=0&#39;
+  target/release/lingsheets --benchmark &quot;$file&quot; &#39;AND(B&gt;=500;C/B&gt;2.5)&#39;
+)</code></pre>
+<h2 id="lingsheets-1.6.1">LingSheets 1.6.1</h2>
+<p>The <a href="https://github.com/linguistneo/LingSheets/actions/runs/51460737999">native Windows 11 ARM64 release job</a> passed <strong>98 tests, zero failures and zero skipped</strong> on <a href="https://github.com/linguistneo/LingSheets/commit/164b093504b16be7b5bfa1501f84c368c24f6b772e369c8f269f7c189b5e4e3d">the release commit</a>. It checked the compiler host and binary machine type, calculations, file replacement, grouped summaries, offline fonts, and the analysis UI. The exported analysis CSV, chart SVG and edit CSV matched byte for byte. The installer window, per-user installation, shortcuts, file associations, installed binary hash and both application launches passed. This was an automated runner test. Physical device interaction and multi-monitor scaling remain untested.</p>
+<p>Both unsigned builds had SHA-256 digests matching the <a href="https://github.com/linguistneo/LingSheets/blob/main/markdowns/RELEASE.md">archived release notes</a>.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Windows ARM64 file</th>
+<th style="text-align: right;">Bytes</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Installer</td>
+<td style="text-align: right;">144,933,682</td>
+<td><code>2aae64c80e96c298f3fd4d5b524a397d8fd48c60ebf255f7461969922a467d85</code></td>
+</tr>
+<tr class="even">
+<td>Portable executable</td>
+<td style="text-align: right;">144,933,670</td>
+<td><code>f98ca6471173cd36e9299694312138b61cdc020096fa5d95e0c1775e1cb4db7d</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/validation16.rs">crossed-model test</a> generates 180 observations with seven speakers, six items and five possible time points, with some cells omitted. It checks two maximum-likelihood models, first with crossed random intercepts and then with correlated intercepts and time slopes for both grouping variables. Each fit is repeated with one billion added to the response. LingSheets now subtracts the first response before computing mixed-model sums and restores its offset on the reported intercept and fitted values.</p>
+<p>An independent SciPy 1.17.0 calculation formed the full 180 by 180 observation covariance, profiled the fixed coefficients by generalized least squares and solved the Gaussian likelihood score equations. The slope model used a positive-definite covariance parameterization for initialization. All absolute score components were below 2e-12. This calculation uses neither the LingSheets EM updates nor its random-effect matrix reduction.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th style="text-align: right;">Intercepts</th>
+<th style="text-align: right;">Intercepts and slopes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed intercept</td>
+<td style="text-align: right;">12.0069775393</td>
+<td style="text-align: right;">12.0134023863</td>
+</tr>
+<tr class="even">
+<td>Fixed time coefficient</td>
+<td style="text-align: right;">2.9714492888</td>
+<td style="text-align: right;">3.0034991632</td>
+</tr>
+<tr class="odd">
+<td>Residual variance</td>
+<td style="text-align: right;">9.3025943983</td>
+<td style="text-align: right;">0.2103749855</td>
+</tr>
+<tr class="even">
+<td>Speaker intercept variance</td>
+<td style="text-align: right;">3.5348321605</td>
+<td style="text-align: right;">4.0600687198</td>
+</tr>
+<tr class="odd">
+<td>Item intercept variance</td>
+<td style="text-align: right;">3.4181153852</td>
+<td style="text-align: right;">3.6334573461</td>
+</tr>
+<tr class="even">
+<td>Speaker slope variance</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1.8781570917</td>
+</tr>
+<tr class="odd">
+<td>Item slope variance</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2.7541319915</td>
+</tr>
+<tr class="even">
+<td>Speaker intercept–slope covariance</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">−1.8976735541</td>
+</tr>
+<tr class="odd">
+<td>Item intercept–slope covariance</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1.8941369218</td>
+</tr>
+<tr class="even">
+<td>AIC</td>
+<td style="text-align: right;">952.0377249759</td>
+<td style="text-align: right;">394.7523110265</td>
+</tr>
+<tr class="odd">
+<td>BIC</td>
+<td style="text-align: right;">968.0025092303</td>
+<td style="text-align: right;">423.4889226845</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 36 comparisons must have absolute error below 0.000002 after removing the known offset from the intercept. The test also rejects iteration-limit warnings. This covers selected well-identified designs. Boundary estimates and arbitrary designs still need individual convergence checks.</p>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/ui/panels.rs">regression panel test</a> sends pointer events to the Rust UI at 490 logical pixels wide. It checks labeled inputs, expands Advanced options, opens the contrast picker and selects Polynomial. The older-workbook test checks that editing a source value leaves the result unchanged through the former automatic refresh interval, then verifies explicit refresh and persistence. The <a href="https://github.com/linguistneo/LingSheets/blob/main/.github/workflows/release.yml">Windows workflow</a> runs these tests on ARM64 and checks the packaged application and installer before publishing.</p>
+<p>On Linux x86-64, 96 optimized tests passed, with two bundled font tests excluded. In a separate <code>LS_STRESS=1</code> run, grouped summaries for 1,200,000 rows passed the exact count, mean and median checks. Summaries took 2.61 seconds after loading. End-to-end process time including generation and indexing was 3.05 seconds, with 3.00 CPU seconds and 27.8 MiB peak RSS. This single stress run is separate from the repeated <a href="/lingsheets/performance/benchmarks/">application benchmarks</a>.</p>
+<h2 id="lingsheets-1.6">LingSheets 1.6</h2>
+<h3 id="numerical-comparisons">Numerical comparisons</h3>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/stable16.rs">release tests</a> and <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/validation16.rs">earlier regression cases</a> contain fixed inputs and reference values. They exercise the same Rust calculations used by the spreadsheet. Independent calculations used SciPy 1.17, NumPy 2.3, statsmodels 0.15 and high-precision quadrature. None of these reference tools is needed to build or run LingSheets.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Reference and convention</th>
+<th>Tolerance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Summaries</td>
+<td>Twelve observations with ties, missing rows, unequal weights, grouped summaries and exact medians. MAD in the comparison is unscaled</td>
+<td>2 × 10⁻⁷ on the selected small-sample statistics</td>
+</tr>
+<tr class="even">
+<td>Independent groups</td>
+<td>Welch statistic and degrees of freedom, directional p, TOST with margin 4, pooled Cohen d and gamma-corrected Hedges g</td>
+<td>2 × 10⁻¹¹</td>
+</tr>
+<tr class="odd">
+<td>Factorial ANOVA</td>
+<td>statsmodels ordinary least squares with sum coding on a 3 × 2 design with 41 complete cases and one missing outcome. Type I enters g first. Type II omits higher-order terms containing the tested term. Type III retains the interaction</td>
+<td>10⁻⁸ on each term’s sum of squares</td>
+</tr>
+<tr class="even">
+<td>Multivariate and repeated measurements</td>
+<td>NumPy eigenvalues of the hypothesis and residual matrices for Pillai, Wilks, Hotelling–Lawley and Roy. Independent covariance calculation for Mauchly W and Greenhouse–Geisser ε</td>
+<td>2 × 10⁻¹⁰ for the four statistics and 10⁻¹⁰ for W and ε</td>
+</tr>
+<tr class="odd">
+<td>Comparisons</td>
+<td>All 14 post-hoc choices across balanced, unequal, tied and paired data. Reference calculations use SciPy t, F, normal and studentized range tails and exact rank enumeration. For the unequal design, group sizes are 7, 9 and 11</td>
+<td>10⁻⁷ for the selected unequal and paired p-values, except 0.0002 for randomized Dunnett. The earlier rounded balanced Dunnett reference uses 0.001</td>
+</tr>
+<tr class="even">
+<td>Multiplicity</td>
+<td>statsmodels <code>multipletests</code> for all eight corrections. Six indexed results out of 257 unordered probabilities per method, plus tied cases that distinguish Hommel and Hochberg</td>
+<td>10⁻¹²</td>
+</tr>
+<tr class="odd">
+<td>Cluster bootstrap</td>
+<td>Independent NumPy resampling and SciPy normal quantiles with 64 clusters of sizes 1 through 7, 8,191 draws, seed 617, half credit for ties and delete-one-cluster acceleration. The mean’s 95% BCa interval is 478.152215 to 534.388287</td>
+<td>10⁻⁷ for both endpoints of the mean, median and SD</td>
+</tr>
+<tr class="even">
+<td>Noncentral limits</td>
+<td>SciPy survival-function inversion for positive, negative and near-zero t and noncentral F. Partial η² uses λ/(N + λ) with lower truncation at zero</td>
+<td>2 × 10⁻⁸ for d and 2 × 10⁻⁹ for partial η²</td>
+</tr>
+<tr class="odd">
+<td>Bayesian t</td>
+<td>Eight reference integrals with 55-decimal arithmetic on log(g), Cauchy scales 0.001 through 100. Both signs of t must give the same two-sided BF₁₀</td>
+<td>10⁻¹¹ relative</td>
+</tr>
+<tr class="even">
+<td>Tables</td>
+<td>Exact integer enumeration of a sparse 2 × 4 table gives p = 0.00197043912214. statsmodels gives a pooled odds ratio of 13.857143 across three strata without continuity correction. Three κ calculations use the same ordered categories</td>
+<td>10⁻¹² for Fisher and κ, 10⁻⁸ for the odds ratio and its interval</td>
+</tr>
+<tr class="odd">
+<td>Planning</td>
+<td>Independent SciPy probabilities for all eight designs with N = 132, α = 0.01, effect magnitude 0.19 on each design’s own scale, 44 and 88 participants for two groups. χ² and ANOVA use upper tails. The other designs check one and two tails</td>
+<td>2 × 10⁻⁹</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tolerances are absolute unless marked relative. Rank comparisons use midranks and omit zero paired differences. The simulated fixed-margin test has a separate absolute tolerance of 0.025 with 4,095 draws. The tests check selected estimates and probabilities. They do not establish equivalence for every dataset or every jamovi option.</p>
+<h3 id="fixes-found-during-validation">Fixes found during validation</h3>
+<ul>
+<li>At t = 75, df = 2, effective sample size 6 and 99% confidence, a fixed integration grid gave an upper standardized limit of 69.244661. Splitting the integral around the normal transition recovers <strong>70.489517</strong>. The lower bound is 2.129374. The inversion evaluates each tail directly.</li>
+<li>At t = 15, df = 25, effective sample size 26 and a Cauchy scale of 0.01, the old midpoint integral overestimated BF₁₀ by about 8%. Log-scale integration recovers <strong>1,912,873,419.63</strong>. Extremely large finite log Bayes factors are displayed in scientific notation.</li>
+<li>A cancellation request during the last simulation batch could previously be lost. Workers now check between replicates and before returning results. A separate test verifies 65,539 seeded draws in order with one and four worker threads.</li>
+</ul>
+<h3 id="memory-and-temporary-storage">Memory and temporary storage</h3>
+<p>In an optimized Linux x86-64 test of the 1.6.0 release commit, the Rust stress test generated 1,200,000 five-column observations, indexed them, grouped two measurements by phone, and checked the exact counts, means and medians. Each response exceeded the in-memory sort run size. The two groups had 600,000 rows each. Plots were disabled.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Run</th>
+<th style="text-align: right;">Address-space limit</th>
+<th style="text-align: right;">Peak resident memory</th>
+<th style="text-align: right;">Sampled peak scratch space</th>
+<th style="text-align: right;">Time for grouped summaries</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Summaries alone</td>
+<td style="text-align: right;">256 MiB</td>
+<td style="text-align: right;">18.0 MiB</td>
+<td style="text-align: right;">54.6 MiB</td>
+<td style="text-align: right;">2.68 s</td>
+</tr>
+<tr class="even">
+<td>Summaries alongside three resampling tests</td>
+<td style="text-align: right;">1 GiB</td>
+<td style="text-align: right;">31.2 MiB</td>
+<td style="text-align: right;">54.7 MiB</td>
+<td style="text-align: right;">2.36 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are individual observations from a single process. The timing difference between runs is within the variation seen on repeated passes. Peak RSS comes from the operating system. Temporary file lengths were sampled every 5 ms in an isolated directory, excluding the generated input CSV. The directory was empty after both runs. Timings exclude file generation and indexing. Machine load, disk cache, data shape and plots can change these measurements.</p>
+<p>To reproduce the workload, set <code>LS_STRESS=1</code> and run <code>cargo test --release --locked large_csv_if_supplied -- --nocapture</code>. To use an existing file instead, set <code>LS_SERIES</code> to a CSV with headings <code>speaker,F1,F2,phone,token</code> and two distinct phone labels. For the parallel pass, also select <code>unequal_cluster_bca</code>, <code>reproducible_parallel_batches</code> and <code>seeded_resampling</code> with <code>--test-threads=4</code>. Address-space limits and resource monitoring are external to the Rust tests.</p>
+<h3 id="native-windows-arm64-checks">Native Windows ARM64 checks</h3>
+<p>The optimized Linux suite passed <strong>89 tests</strong> with the optional Rust console and large-sheet workload enabled. The <a href="https://github.com/linguistneo/LingSheets/actions/runs/51397215135">ARM64 preflight</a> tested the native Windows 11 build, including the two font checks that require all ten packs. The <a href="https://github.com/linguistneo/LingSheets/actions/runs/51403261726">final Windows 11 ARM64 run</a> passed <strong>91 tests</strong> with zero failures or skips on <a href="https://github.com/linguistneo/LingSheets/commit/66ee81791b6214ca57f75653942db126468b26dba46eed0ed4abf8357b741f06">1.6.0</a>. The operating system, Rust host and executable all reported ARM64. Both font checks passed for the 218-entry catalogue across 10 archives.</p>
+<p>The runner opened the setup window, installed the application, launched the installed copy with a 1.5 workbook and launched the portable copy with a newly saved 1.6 workbook. Each window responded and closed cleanly. Both app copies passed the formula, file replacement and model refit checks. GitHub’s SHA-256 digests for the published files matched the build checksums in the release notes.</p>
+<p>The <a href="https://github.com/linguistneo/LingSheets/blob/main/tests/fixtures/analysis-1.5.lsheet">compatibility fixture</a> is a synthetic two-group workbook saved by the <a href="https://github.com/linguistneo/LingSheets/tree/v1.5.0">1.5.0 source</a> using the original Tukey option. In 1.6.0 the UI test renders the dock, edits F1 from 410 to 440, waits for automatic recalculation and checks the difference changes from −90 to −80. It opens the saved model editor, switches to Tukey–Kramer with Holm adjustment, saves a new workbook and verifies the result and settings after reopening.</p>
+<p>On both Linux and Windows ARM64, the independently compiled Rust programs reproduced the full analysis CSV, graph SVG and edited CSV byte for byte. The unattended installation check also verified the desktop and Start menu shortcuts, file type registration and installed image hash. These automated checks do not cover physical touchpad feel, display scaling across monitors, Windows SmartScreen prompts or every system font.</p>
+<h2 id="checks">1.5 checks</h2>
+<p>The optimized Linux suite passed 63 tests in the development workspace. Two font archive checks require the complete font packs and run in the Windows release workflow. The Rust Windows ARM64 target passed <code>cargo check --locked --target aarch64-pc-windows-msvc</code>. The release job builds the native binaries, checks the machine type, runs the application self-check and test suite, installs the app in a user profile and compares the installed executable with the portable one.</p>
+<h3 id="numerical-and-project-checks">Numerical and project checks</h3>
+<ul>
+<li>Compared fixed-effects fits on a small dataset with independent numerical calculations. The <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/design.rs">regression test</a> checks the linear slope (1.34265734), SE (0.14045329), Durbin–Watson statistic (2.28822318), studentized Breusch–Pagan statistic (0.05463173), Shapiro–Wilk W (0.83648080), logit slope (0.28633111), AUC (0.75) and Kendall τ-b (0.83971912).</li>
+<li>Checked exact U and signed-rank probabilities on small cases. Exercised factorial and mixed designs, grouped descriptives, latent-variable fits and post-hoc output. Tested both GAM and GAMM for each of the six new response families. Checked fitted scale, interval ordering and invalid inputs. Those checks do not establish agreement with mgcv for coefficient estimates, coverage or penalty selection.</li>
+<li>Edited a dependent and an unrelated column, refitted a model, exercised manual refresh and verified saved definitions, filters and computed formulas after reopening. Verified diagnostic columns preserve source row alignment across skipped observations. Generated each of the four report formats and checked their structure.</li>
+<li>Used an actual Linux desktop build with synthetic data to check reshape instructions, transparent hints, a long-form reshape and regression with a docked panel. Replayed an export to identical CSV bytes, compared native workbook records and metadata, and ran both standalone Rust model and graph scripts.</li>
+</ul>
+<h3 id="additional-independent-comparisons">Additional independent comparisons</h3>
+<p>These checks exercised the calculation code embedded in the standalone analysis export. SciPy and NumPy were used separately as references. They are not dependencies of LingSheets.</p>
+<ul>
+<li>Tested each of six non-Gaussian response families with and without group intercepts and slopes. The synthetic sample had 264 observations in eight groups. Compared the Rust block solver at the same penalties to a dense matrix calculation with a SciPy cubic B-spline design and independently iterated working weights. Across 29 prediction points per fit, the largest absolute deviations were below <code>2.1e-8</code> for fitted means, <code>4.3e-8</code> for both confidence bounds and <code>3.3e-8</code> for effective degrees of freedom. The comparison holds penalties fixed. It does not validate smoothing parameter selection or interval coverage.</li>
+<li>On a separate 83-row dataset, checked one-way ANOVA, Games–Howell p values, factorial Type III sums of squares, the two-by-two repeated-measures interaction with a between-subject factor, four MANOVA statistics, Kruskal–Wallis, Friedman, the three t tests, descriptive moments, normality tests and Kendall’s tau with ties. The largest difference among the selected numerical results was below <code>2e-9</code>. A two-factor simulation also exercised ML, ULS and GLS with additional loadings and a correlated residual pair.</li>
+<li>Reopened a native project containing a linear regression, grouped summaries and a Gamma GAMM. A separate document reader accessed the exported Word file’s seven table sections and five graphics. Parsed the twelve-page PDF and inspected HTML tables and inline figures. Compiled the generated LaTeX twice with XeLaTeX and checked all five figure references. The eight-page result produced no overflow or missing-glyph warnings on this dataset.</li>
+</ul>
+<h3 id="exchange-checks">Exchange checks</h3>
+<p>Tested three-row SAV, ZSAV, POR, DTA, XPT, RDS and RData files generated independently using pyreadstat and pyreadr. Checked the row count and selected string and numeric fields. Checked five rows from the <a href="https://github.com/tkragholm/sas7bdat-parser-rs/blob/main/crates/sas7bdat/tests/fixtures/people.sas7bdat">SAS7BDAT people fixture</a>. These external files are optional inputs to <code>LS_FIXTURES</code>. The <code>.omv</code> and <code>.omt</code> tests use LingSheets’ own reader and writer. They do not verify opening those files in jamovi or importing foreign analyses.</p>
+<h3 id="million-row-filter-check">Million-row filter check</h3>
+<p>An optimized Linux command-line process ran with an address-space limit of 256 MiB on a synthetic UTF-8 CSV containing one million observations and five columns. Each run built a fresh disk index. Counts below exclude the header. Peak resident memory across these three processes was 15,616 KiB. The measurement excludes the graphical interface and is specific to this test machine and data.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th style="text-align: right;">Matches</th>
+<th style="text-align: right;">Index</th>
+<th style="text-align: right;">Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AND(ISNUMBER(B);B&gt;=500;B&lt;=800;REGEXMATCH(D;"^ʃ$"))</code></td>
+<td style="text-align: right;">302,000</td>
+<td style="text-align: right;">78 ms</td>
+<td style="text-align: right;">410 ms</td>
+</tr>
+<tr class="even">
+<td><code>B&gt;=0</code></td>
+<td style="text-align: right;">1,000,000</td>
+<td style="text-align: right;">88 ms</td>
+<td style="text-align: right;">359 ms</td>
+</tr>
+<tr class="odd">
+<td><code>AND(B&gt;=500;C/B&gt;2.5)</code></td>
+<td style="text-align: right;">634,000</td>
+<td style="text-align: right;">85 ms</td>
+<td style="text-align: right;">399 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>To repeat, create headings <code>speaker,F1,F2,phone,token</code>. For zero-based row <code>i</code> use <code>s</code> plus <code>i % 75</code>, <code>400 + i % 500</code>, <code>1500 + i % 1000</code>, <code>ʃ</code> on even rows and <code>ɑ</code> on odd rows, and <code>tk</code> plus <code>i</code>. Run the release executable with <code>--benchmark</code>, the file path and the quoted condition. Timing depends on disk and cache state.</p>
+<h2 id="checks-1">1.4 checks</h2>
+<p>The optimized Linux x86-64 build passed 53 tests. Two tests for the complete offline font archives were excluded locally. The Windows ARM64 release workflow runs the full suite with the archives, inspects the executable architecture, validates native saving and checks installation. A local cross-target <code>cargo check --locked --target aarch64-pc-windows-msvc</code> passed.</p>
+<h3 id="filter-to-view">Filter to view</h3>
+<p>A headless pass alone missed a desktop deadlock. After filtering, the footer acquired the store lock twice in one formatting expression. A regression test now exercises the footer with an active filter. The desktop was tested under Xvfb with software graphics. On the same synthetic sheet, filtering F1 to 560 showed 2,000 observations plus the heading. Undo and redo returned to the filtered view. Peak process RSS was 102,120 KiB after filtering and 103,148 KiB after undo and redo. The variable manager also profiled one million observations. The graph preview selected 640 rows.</p>
+<p>The five-column UTF-8 test file had 1,000,000 data rows plus headings and occupied 24,755,576 bytes. Each row <code>i</code> from 0 through 999,999 had speaker <code>s(i mod 75)</code>, F1 <code>400 + i mod 500</code>, F2 <code>1500 + i mod 1000</code>, alternating ʃ and ɑ, and token <code>tk(i)</code>. The following optimized headless runs used a Linux address-space limit of 256 MiB. Times are single observations and exclude indexing. Maximum child RSS across the three runs was 14,300 KiB.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Filter</th>
+<th style="text-align: right;">Rows including heading</th>
+<th style="text-align: right;">Filter time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AND(ISNUMBER(B);B&gt;=500;B&lt;=800;REGEXMATCH(D;"^ʃ$"))</code></td>
+<td style="text-align: right;">302,001</td>
+<td style="text-align: right;">0.481 s</td>
+</tr>
+<tr class="even">
+<td><code>B&gt;=0</code></td>
+<td style="text-align: right;">1,000,001</td>
+<td style="text-align: right;">0.398 s</td>
+</tr>
+<tr class="odd">
+<td><code>AND(B&gt;=500;C/B&gt;2.5)</code></td>
+<td style="text-align: right;">634,001</td>
+<td style="text-align: right;">0.646 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run <code>lingsheets --benchmark file.csv "B&gt;=0"</code> for a comparable headless check. The observed memory and timings depend on row width, formulas, storage, other processes and graphics. These measurements do not establish an absolute cap or predict performance on Windows.</p>
+<p>A wider input with 1,200,000 data rows and 1,224,828,035 bytes also passed all three checks under the same 256 MiB address-space limit. Each row added a 999-character annotation and token numbers repeated every 1,000 observations. The respective counts with the header were 362,401, 1,200,001 and 760,801. Peak RSS was 14,444 KiB. This was a headless test of bounded reads and disk-backed selection.</p>
+<h3 id="numerical-comparisons-1">Numerical comparisons</h3>
+<p>Using a 245-row synthetic dataset, a separate check compared 24 calculations against SciPy 1.17 and independent least-squares or covariance calculations. The comparisons covered t tests, rank tests, Welch and repeated measures ANOVA, tests of variance, 2 × 2 tables, proportions, correlations, ANCOVA, factorial ANOVA and the MANCOVA Pillai trace. All selected values agreed within an absolute tolerance of 0.00000002 plus a relative tolerance of 0.000001.</p>
+<p>For a separate 530-row trajectory dataset with ten groups, time and a second continuous covariate, an independent dense matrix calculation using SciPy cubic B-splines checked the Rust block solver. At the fitted penalties, the fitted values and both confidence limits for 101 time points agreed within 0.000001 for GAM, random-intercept GAMM and random-intercept plus slope GAMM. This checks the solver at the selected penalties. It does not establish that a particular smoothing choice suits a real study. The external tools used in these comparisons are unnecessary to run LingSheets.</p>
+<h3 id="other-checks">Other checks</h3>
+<ul>
+<li>Compiled and ran generated Rust workbook, graph and analysis programs. Reproduced a CSV byte for byte and the JSON contents of both sheets of a native workbook. The graph and statistics programs produced SVG and CSV.</li>
+<li>Tested disabling and reordering steps, bulk filter and mutation undo and redo, cancellation preserving a prior view, and rescanning a model buffer after releasing its memory to disk.</li>
+<li>Exercised the classical analysis modes. Numerical checks include the t statistic and degrees of freedom for two groups, a two-sided Fisher test, a symmetric binomial case, and a one-factor design with loadings 0.8 and residual variance 0.36. Tests also recover a synthetic vowel trajectory peak and render ribbon polygons at all six legend settings.</li>
+<li>Read a synthetic jamovi data archive with numeric columns, missing values, text levels, string IDs and labels. Checked polygon layers with an interior ring in five map projections, and decoded PNG and JPEG tables with 300 ppi metadata.</li>
+<li>These checks cover selected cases. They do not establish numerical equivalence with all jamovi analyses, compatibility with every archive version, or equivalence to a general GIS.</li>
+</ul>
+<h2 id="checks-2">1.3 checks</h2>
+<p>All 39 optimized Rust tests passed on Linux. The Windows ARM64 target also passed a cross-platform compile check. The <a href="https://github.com/linguistneo/LingSheets/blob/main/.github/workflows/release.yml">release workflow</a> runs the suite on Windows ARM64, checks the executable architecture and verifies a per-user installation before publishing.</p>
+<ul>
+<li>An independent replay check compiled and ran four generated Rust programs. A CSV reproduced byte for byte from a backup. A two-sheet native workbook reproduced every JSON record after unpacking, including styles, comments and freeze settings. The graph and statistics programs produced SVG and CSV output. These checks exercise specific sessions, not every combination of commands or file format.</li>
+<li>Data tests cover join counts, duplicate handling, labels, recoding, wide and long reshaping, filter conditions and six formant methods. Inspect <a href="/lingsheets/documentation/data-and-filtering/reference/">data workflow details</a> before using destructive operations.</li>
+<li>Graph tests cover all 54 menu choices, overlays, numeric color scales, secondary units, numeric animation bins and size warnings. Separate stress cases retained 17 geoms, 28 series, 10 facets, 128 categories and over 680,000 marks. These sizes test the removal of earlier limits. They do not establish a safe maximum for a particular computer.</li>
+<li>The grid tests compare release travel for short and fast scroll sequences and check multiple pinned rows and columns. A virtual Linux display was used to check the grid, Data menu, Graphs, Statistics, first Ctrl+S and the replacement warning. Physical Windows wheel and trackpad feel still need testing.</li>
+</ul>
+<h3 id="additional-checks-on-the-1.3-source">Additional checks on the 1.3 source</h3>
+<ul>
+<li>The Linux release executable indexed a 1,219,200,000-byte, six-column CSV with 1,200,000 synthetic rows in 0.960 seconds. It read the first, middle and last rows and edited the last one. The process had a 256 MiB virtual address-space limit. Peak resident memory was 7,708 KiB, as measured with <code>getrusage</code>. The benchmark excludes saving, analysis, desktop rendering and OS file cache. It uses repetitive records and cannot predict the memory use of a workbook with complex formulas.</li>
+<li>The first ARM64 run caught a file-handle conflict when overwriting an open input. A regression test performs two successive replacements with backup and replay enabled on CSV, TSV and native files. Another checks a first replacement without a backup followed by one with a backup.</li>
+<li>An interactive save check edited an IPA-containing CSV, chose both options in <strong>Save as</strong>, and confirmed replacement of that test file. The backup matched the input byte for byte. The Rust program generated by the app reproduced the edited CSV from that backup.</li>
+<li>A synthetic session with a 9.5 MB external command log reshaped 2,000 tokens and three formants at nine timestamps into 18,000 rows. A merge with a speaker table yielded 16,200 matches, 1,800 left-only observations and one right-only observation. All 54,000 formant values and all decoded labels matched the input. A separate <a href="/lingsheets/documentation/data-and-filtering/reference/#reshape-formant-tracks">graphical reshape check</a> reported the same number of observations and time points.</li>
+<li>On a virtual Linux display, dragging the 3D preview changed both camera sliders and the drawing. Three frozen rows and two frozen columns stayed in place while scrolling in both directions. After saving preferences and relaunching, the selected theme, accent and numbered headings persisted.</li>
+</ul>
+<h2 id="checks-3">1.2 checks</h2>
+<ul>
+<li>The release-mode Rust suite checks wheel travel and stopping at 30, 60, 120, 144 and 240 Hz, fractional input, deleting a distant cell, undo, redo and sheet duplication. Virtual-display checks on Linux covered row and column selection, tab context menus and the graph editor. Hardware wheel and touchpad feel on Windows still need a device test.</li>
+<li>Other tests cover column roles and labels, graph-only filters, repeatable bounded sampling, 21 plot types, optional layers, animation states and percentage stacks. A test exported and reopened a linear regression report in all 11 spreadsheet formats.</li>
+<li>A 480 × 300 export check produced PNG, JPEG, SVG, interactive HTML, animated GIF and Motion JPEG MOV and MP4. Independent FFprobe checks read five frames at 5 fps and a duration of one second in each animation. FFmpeg decoded the complete streams. The app uses Rust for encoding and requires neither external program.</li>
+<li>The Noto pack test decoded and opened all 218 included font files. It does not test every glyph, language or script layout.</li>
+<li>In a Linux headless release build, a synthetic 1,219,200,000-byte CSV containing 1.2 million rows of six fields indexed in 1.221 seconds. The test read the first, middle and last records and edited the last in-session. Peak resident memory for the child process was 9,728 KiB. This measurement excludes the desktop window, model fitting, graph export, OS file cache and saving. It is specific to the test machine.</li>
+<li>Reproduction checks built and executed the generated graph and analysis Rust programs outside the app and inspected the SVG and ANOVA/Tukey CSV outputs.</li>
+</ul>
+<h2 id="checks-4">1.1 checks</h2>
+<ul>
+<li>The linear model test enables all three correlations at once and selects R² independently. It checks the adjacent significance column and a very small slope probability.</li>
+<li>Five studentized range survival probabilities at q = 4 match <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.studentized_range.html">SciPy</a> within 0.0000001. The (groups, residual degrees of freedom) pairs are (2, 10), (3, 12), (4, 6), (5, 80) and (8, 1000). Closed-form tail tests include a two-degree chi-square statistic of 2000, with p ≈ 5.075958898 × 10⁻⁴³⁵. Tests also cover the three strict significance boundaries.</li>
+<li>All 18 plot types generate SVG in the test suite. An image, chart, comment and original cell value survive a native save and reload. Two generated programs were compiled and run separately on Linux using cached Cargo dependencies. They produced an ANOVA and Tukey CSV and a scatterplot SVG.</li>
+<li>Wheel motion was tested across four frame counts and fractional trackpad deltas. The Linux graphical checks used a virtual display with software graphics. They cannot measure how a particular Windows touchpad feels.</li>
+<li>A 1.1 Linux release build indexed the same 1,217,868,000-byte CSV described below in 0.924 seconds. A headless process read three rows and edited the last row in memory. The measured peak was 10,752 KiB. This excludes graphics, analyses and saving.</li>
+</ul>
+<h2 id="checks-5">1.0 checks</h2>
+<p>These tests describe the first release candidate and its fixes. Results can differ for other files, processors and model specifications.</p>
+<h3 id="large-files">Large files</h3>
+<p>The Linux release build opened a 1,217,868,000-byte UTF-8 CSV with 1,200,000 rows and four columns. Each row contained an integer cycling from 0 through 999, the numbers 1370 and 2982, and 1,000 bytes of repeated text.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Run</th>
+<th>What was measured</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Headless file check</td>
+<td>Index rows, fetch the first, middle and last, edit the last</td>
+<td>2.25 s indexing, about 8 MiB peak resident memory</td>
+</tr>
+<tr class="even">
+<td>Desktop grid with software graphics</td>
+<td>Open the same CSV, jump to B1199997, edit the cell and navigate</td>
+<td>About 92 MiB peak resident memory</td>
+</tr>
+<tr class="odd">
+<td>Headless scan with 256 MiB address-space limit</td>
+<td>Index, calculate a full-column sum, filter 1.2 million rows, run a numerical pass on 1.08 million visible rows with disk spill</td>
+<td>18.69 s total, about 38 MiB peak resident memory</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sum was 599,400,000. The expression <code>AND(A&gt;=100;B&gt;1000;C/B&gt;1.9)</code> selected exactly 1,080,000 rows. An earlier run exposed a location limit in the calculation library. The regression suite now exercises addresses on both sides of row 1,048,576 and the final grid column. These measurements used a particular Linux environment. They do not measure Windows graphics memory, CPU use on a Snapdragon laptop or every import format.</p>
+<p>To measure a file of your own in a local source build, run <code>cargo run --release --locked -- --benchmark path/to/file.csv</code>. The command does not save the modified row.</p>
+<h2 id="file-exchange">File exchange</h2>
+<ul>
+<li>The Rust tests write and read every supported format and verify explicit-save behavior. Other tests cover quote escaping, XML metadata, IPA, multiline content and formulas.</li>
+<li>A two-sheet XLSX created with XlsxWriter passed import, calculation, re-export and openpyxl checks. This included a cross-sheet reference.</li>
+<li>An ODS file created with odfpy exposed an extra-row error. After the fix, two sheets and their cell positions were checked with odfpy.</li>
+<li>Both TextGrid layouts were created and read back with praatio, including point and interval tiers, a doubled quote and IPA text.</li>
+<li>PyArrow wrote and compared Snappy Parquet and LZ4 Feather V2 files containing UTF-8 text, floating-point values, integers, booleans and missing data. Both comparisons matched.</li>
+</ul>
+<h2 id="numerical-checks">Numerical checks</h2>
+<p>Selected outputs were compared with independent NumPy, SciPy and scikit-learn calculations on the same 480 synthetic observations. The inputs included two standard normal predictors, a continuous outcome, binary events, counts, beta-distributed proportions and three-level responses. The table gives the maximum absolute difference across the compared values in each group.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Methods</th>
+<th>Compared quantity</th>
+<th>Maximum absolute difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear, ridge, lasso and elastic net</td>
+<td>Intercept and slopes</td>
+<td>5 × 10⁻¹²</td>
+</tr>
+<tr class="even">
+<td>Binary logistic, Poisson, beta and quantile</td>
+<td>Intercept and slopes, plus beta precision</td>
+<td>2 × 10⁻⁷</td>
+</tr>
+<tr class="odd">
+<td>Ordinal and multinomial logistic</td>
+<td>Cut points and slopes, or class coefficients</td>
+<td>1.5 × 10⁻⁶</td>
+</tr>
+<tr class="even">
+<td>One-way ANOVA and MANOVA</td>
+<td>First F statistic and Pillai trace</td>
+<td>4 × 10⁻¹⁴</td>
+</tr>
+<tr class="odd">
+<td>Principal components and Spearman correlation</td>
+<td>First eigenvalue and rank correlation</td>
+<td>3 × 10⁻¹⁶</td>
+</tr>
+</tbody>
+</table></div>
+<p>The figures are rounded up. They do not establish full numerical validation of the remaining methods, confidence intervals, convergence tests or p-values. The Rust smoke test runs every analysis option, including random slopes and Bayesian regression, and checks specific normalization and linear-model identities.</p>
+<h2 id="speaker-and-mixed-model-checks">Speaker and mixed-model checks</h2>
+<p>A second synthetic dataset contained 840 observations from 30 speakers. Independent calculations of within-speaker Lobanov and Delta F normalization, squared Mahalanobis distances, upper-tail probabilities, and two-group Bhattacharyya distance agreed to within 2 × 10⁻¹³. A linear support vector regression comparison used the same squared ε-insensitive loss and penalty scaling. Its slope differences were below 1.1 × 10⁻⁸.</p>
+<p>The first random-slope fit reached the iteration limit. Solving for fixed effects with the current marginal covariance at each step removed this issue on the test data. The revised fit agreed with direct numerical maximization of the Gaussian likelihood to within 5 × 10⁻⁸ on the fixed effects and 2 × 10⁻⁷ on the variance components. The Rust suite includes a balanced random-slope design with an analytic solution.</p>
+<h2 id="run-the-project-checks">Run the project checks</h2>
+<pre class="sh"><code>cargo fmt --all -- --check
+cargo test --release --locked
+cargo run --release --locked -- --validate</code></pre>
+<p>The Windows release workflow checks the PE machine type, starts the native executable in validation mode, runs the test suite, and publishes only after those checks pass. Validation mode exercises workbook persistence and calculation without a window.</p>
+<p class="access">Links to the app’s source files and releases require GitHub repository access.</p></div><nav class="neighbors"><a href="/lingsheets/documentation/statistics/machine-learning/"><small>Previous</small><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-left"/></svg> Machine learning</a><a href="/lingsheets/documentation/statistics/"><small>Back to</small>Statistics <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-right"/></svg></a></nav></article></div></main>
+<footer><div class="wrap"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><a href="/lingsheets/documentation/">Documentation</a><a href="/lingsheets/performance/">Performance</a><a href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg> GitHub</a></div></footer></body></html>

@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula reference · LingSheets · Linguist Neo</title><meta name="description" content="Browse function names, syntax, examples and calculation limits."><meta name="theme-color" content="#0a473a">
+<link rel="icon" href="/assets/icons/LingSheets.png"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap mainnav"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><nav id="primary" aria-label="Main"><a href="/">Home</a><a href="/lingsheets/" aria-current="page">LingSheets</a><a href="/lingwrite/">LingWrite</a><a href="/acousticslab/">AcousticsLab</a></nav><a class="github" href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a><button aria-label="Menu" aria-expanded="false" aria-controls="primary" class="nav-trigger"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#menu"/></svg></button></div></header><div class="sub"><div class="wrap"><a href="/lingsheets/" class="product"><img class="appicon" alt="" width="56" height="56" src="/assets/icons/LingSheets.png">LingSheets</a><nav aria-label="LingSheets"><a href="/lingsheets/">Overview</a><a href="/lingsheets/documentation/" aria-current="page">Documentation</a><a href="/lingsheets/performance/">Performance</a></nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox"><form method="dialog"><label><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><input type="search" autofocus autocomplete="off" aria-label="Search LingSheets" placeholder="Search LingSheets…"></label><button aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#x"/></svg></button></form><div id="matches"></div></dialog><main id="main"><div class="docs-layout"><button class="show-nav" aria-controls="chapters" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#panel-left"/></svg> Browse chapters <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></button><aside id="chapters"><nav aria-label="Chapters"><a href="/lingsheets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>LingSheets overview</a><div class="navheading">Documentation</div><a href="/lingsheets/documentation/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#book-open"/></svg>Documentation</a><details open><summary><a  href="/lingsheets/documentation/basic-operations/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#table-2"/></svg>Basic operations</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/basic-operations/open-a-practice-workbook/">Open a practice workbook</a><a  href="/lingsheets/documentation/basic-operations/duplicate-a-sheet-or-workbook/">Duplicate a sheet or workbook</a><a  href="/lingsheets/documentation/basic-operations/select-edit-and-move-cells/">Select, edit and move cells</a><a  href="/lingsheets/documentation/basic-operations/change-fonts-and-colors/">Change fonts and colors</a><a  href="/lingsheets/documentation/basic-operations/copy-paste-and-fill/">Copy, paste and fill</a><a  href="/lingsheets/documentation/basic-operations/rows-columns-and-frozen-headers/">Rows, columns and frozen headers</a><a  href="/lingsheets/documentation/basic-operations/write-a-formula/">Write a formula</a><a  href="/lingsheets/documentation/basic-operations/find-and-replace/">Find and replace</a><a  href="/lingsheets/documentation/basic-operations/ipa-comments-and-images/">IPA, comments and images</a><a  href="/lingsheets/documentation/basic-operations/save-and-recover/">Save, undo and recover</a><a  href="/lingsheets/documentation/basic-operations/shortcuts/">Grid and keyboard reference</a><a aria-current="page" href="/lingsheets/documentation/basic-operations/formulas/">Formula reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/data-and-filtering/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#filter"/></svg>Data and filtering</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/data-and-filtering/column-filters/">Filter from a heading</a><a  href="/lingsheets/documentation/data-and-filtering/advanced-filters/">Combine and save filters</a><a  href="/lingsheets/documentation/data-and-filtering/regex/">Regular expressions</a><a  href="/lingsheets/documentation/data-and-filtering/variables/">Inspect variables</a><a  href="/lingsheets/documentation/data-and-filtering/dropdowns/">Category dropdowns</a><a  href="/lingsheets/documentation/data-and-filtering/recode/">Create and recode columns</a><a  href="/lingsheets/documentation/data-and-filtering/join/">Join two tables</a><a  href="/lingsheets/documentation/data-and-filtering/reshape/">Reshape formant tracks</a><a  href="/lingsheets/documentation/data-and-filtering/parquet/">Import a Parquet slice</a><a  href="/lingsheets/documentation/data-and-filtering/what-if/">What-if analysis</a><a  href="/lingsheets/documentation/data-and-filtering/reference/">Data and workflow reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/lingblocks/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#workflow"/></svg>LingBlocks</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/lingblocks/first-workflow/">Build your first workflow</a><a  href="/lingsheets/documentation/lingblocks/inspect/">Inspect before and after</a><a  href="/lingsheets/documentation/lingblocks/export-rust/">Export reproducible Rust</a><a  href="/lingsheets/documentation/lingblocks/replay/">Apply to another workbook</a><a  href="/lingsheets/documentation/lingblocks/history/">History and backups</a><a  href="/lingsheets/documentation/lingblocks/study/">Reproduce a vowel study</a></div></details><details ><summary><a  href="/lingsheets/documentation/sharing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#share-2"/></svg>Sharing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/sharing/host-and-join/">Host or join a sheet</a><a  href="/lingsheets/documentation/sharing/cursors/">Cursors and connections</a><a  href="/lingsheets/documentation/sharing/permissions/">Permissions and protected ranges</a><a  href="/lingsheets/documentation/sharing/exports/">Share an extract or figure</a></div></details><details ><summary><a  href="/lingsheets/documentation/graphing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chart-scatter"/></svg>Graphing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/graphing/#catalog">Graph gallery</a><a href="/lingsheets/documentation/graphing/#statistical-layers">Statistical layers</a><a href="/lingsheets/documentation/graphing/#marks-guides">Marks &amp; guides</a><a  href="/lingsheets/documentation/graphing/editor/">Make a graph</a><a  href="/lingsheets/documentation/graphing/vowels/">Vowel plots</a><a  href="/lingsheets/documentation/graphing/style/">Colors and axes</a><a  href="/lingsheets/documentation/graphing/maps/">Maps and projections</a><a  href="/lingsheets/documentation/graphing/sampling/">Rows and sampling</a><a  href="/lingsheets/documentation/graphing/export/">Animation and export</a><a  href="/lingsheets/documentation/graphing/templates/">Templates and reports</a><a  href="/lingsheets/documentation/graphing/reference/">Graph editor reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/statistics/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#sigma"/></svg>Statistics</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/statistics/#catalog">Method finder</a><a  href="/lingsheets/documentation/statistics/worked-example/">Fit and check a model</a><a  href="/lingsheets/documentation/statistics/settings/">Test settings and result tables</a><a  href="/lingsheets/documentation/statistics/comparisons/">Comparisons and effect sizes</a><a  href="/lingsheets/documentation/statistics/equations/">Diagnostics and equations</a><a  href="/lingsheets/documentation/statistics/table-notes/">How the tables are calculated</a><a  href="/lingsheets/documentation/statistics/reference/">Statistical methods reference</a><a  href="/lingsheets/documentation/statistics/classical/">Classical tests and tables</a><a  href="/lingsheets/documentation/statistics/procedures/">Mixed models and trajectories</a><a  href="/lingsheets/documentation/statistics/inference/">Estimation and inference</a><a  href="/lingsheets/documentation/statistics/projects/">Results and analysis projects</a><a  href="/lingsheets/documentation/statistics/machine-learning/">Machine learning</a><a  href="/lingsheets/documentation/statistics/validation/">Validation record</a></div></details><details ><summary><a  href="/lingsheets/documentation/configuration/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#settings-2"/></svg>Configuration</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/configuration/appearance/">Appearance and layout</a><a  href="/lingsheets/documentation/configuration/files/">Files and recovery</a><a  href="/lingsheets/documentation/configuration/working-directories/">Projects and working directories</a><a  href="/lingsheets/documentation/configuration/global-options/">Shortcuts and global options</a><a  href="/lingsheets/documentation/configuration/hardware/">CPU, GPU and NPU settings</a><a  href="/lingsheets/documentation/configuration/user-guide/">Desktop user guide</a></div></details><div class="navheading">Performance</div><a href="/lingsheets/performance/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#gauge"/></svg>Performance</a><a class="indent" href="/lingsheets/performance/benchmarks/" >Benchmark methods and trials</a><a class="indent" href="/lingsheets/performance/filtering/" >Filtering internals</a><a class="indent" href="/lingsheets/performance/training/" >Training benchmarks</a><a class="indent" href="/lingsheets/performance/hardware/" >Memory and processor settings</a><div class="version">LingSheets 1.21.0</div></nav></aside><article><div class="crumbs"><a href="/lingsheets/">LingSheets</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/documentation/">Documentation</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/documentation/basic-operations/">Basic operations</a></div><h1>Formula reference</h1><p class="lede">Browse function names, syntax, examples and calculation limits.</p><div class="prose"><p>Start a formula with <code>=</code> and separate arguments with semicolons. The decimal separator is a period. Click <strong>ƒx</strong> above the grid to search by name and insert a function.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Enter this in a cell</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Average a column of measurements</td>
+<td><code>=AVERAGE(B2:B401)</code></td>
+</tr>
+<tr class="even">
+<td>Keep a value only if both tests pass</td>
+<td><code>=IF(AND(B2&gt;0;C2&lt;3000);B2;"")</code></td>
+</tr>
+<tr class="odd">
+<td>Count cells that exceed a threshold</td>
+<td><code>=COUNTIF(C2:C80;"&gt;500")</code></td>
+</tr>
+<tr class="even">
+<td>Look up a speaker in a second sheet</td>
+<td><code>=XLOOKUP(A2;Speakers.A2:A500;Speakers.B2:B500;"")</code></td>
+</tr>
+<tr class="odd">
+<td>Test for a sibilant</td>
+<td><code>=REGEXMATCH(D2;"[sʃzʒ]")</code></td>
+</tr>
+<tr class="even">
+<td>Replace whitespace with one space</td>
+<td><code>=REGEXREPLACE(A1;"\s+";" ")</code></td>
+</tr>
+<tr class="odd">
+<td>Take the sum of a long column</td>
+<td><code>=SUM(C:C)</code> in a different column</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="references-and-filters">References and filters</h2>
+<ul>
+<li><code>B2</code> shifts when you drag a formula. <code>$B$2</code> stays fixed. <code>$B2</code> locks the column and <code>B$2</code> locks the row.</li>
+<li>Use <code>Sheet2.B5</code> or <code>'Sheet two'.B5</code> for another sheet. A colon joins the two ends of a rectangular range.</li>
+<li>A leading single quote makes a formula literal. Double quotes enclose strings in a formula.</li>
+<li>In <strong>Data → Filter to view</strong> or <strong>Filter and edit</strong>, select <strong>Use an equation instead</strong>. Here a bare column letter means that column on the current row. Use <code>AND(B&gt;0;C/B&lt;4;NOT(A="omit"))</code> to combine conditions. Explicit addresses refer to physical rows.</li>
+<li>Sorting rewrites row order. Filtering changes the view. Ordinary ranges still address the underlying sheet.</li>
+</ul>
+<h2 id="calculation-limits">Calculation limits</h2>
+<p>The names below come from the registered functions in this build, including the Rust Formualizer catalog and LingSheets extensions. Registration does not ensure equivalent behavior in other spreadsheet applications. Square brackets mark optional arguments. The ellipsis means the preceding pattern may repeat.</p>
+<p>Simple one-range calls to SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, STDEV, STDEV.S, VAR.S and PRODUCT scan rows incrementally. General ranges are limited to 250,000 cells and 16 MB of text per materialization. Formula recursion is limited to 48 levels. Array output is shown in one cell, up to 100 rows by 100 columns. Automatic spill, external workbooks, named and structured table references, macros, online services and arbitrary extensions are outside this version. Dates and locale-specific behavior may differ. Verify calculations when moving a workbook between applications.</p>
+<h2 id="function-index">Function index</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Call</th>
+<th>Other names</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ABS(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ACCRINT(issue; first_interest; settlement; rate; par; frequency; [basis]; [calc_method])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ACCRINTM(issue; settlement; rate; par; [basis])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ACOS(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ACOSH(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ACOT(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ACOTH(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ADD(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ADDRESS(row_num; column_num; [abs_num]; [a1]; [sheet_text])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>AGGREGATE(function_num; options; ref1; [ref2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ANCHORARRAY(anchor)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>AND(logical1; [logical2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ARABIC(text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>AREAS(reference)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ARRAYFORMULA(expression)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ARRAYTOTEXT(array; [format])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ASC(text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ASIN(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ASINH(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ATAN(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ATAN2(x_num; y_num)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ATANH(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>AVEDEV(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>AVERAGE(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>AVERAGEA(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>AVERAGEIF(range; criteria; [average_range])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>AVERAGEIFS(average_range; criteria_range1; criteria1; [criteria_range2]; [criteria2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BASE(number; radix; [min_length])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BESSELI(x; n)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BESSELJ(x; n)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BESSELK(x; n)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BESSELY(x; n)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BETA.DIST(x; alpha; beta; cumulative; [a]; [b])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BETA.INV(probability; alpha; beta; [a]; [b])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BETADIST(x; alpha; beta; [a]; [b])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BETAINV(probability; alpha; beta; [a]; [b])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BIN2DEC(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BIN2HEX(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BIN2OCT(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BINOM.DIST(number_s; trials; probability_s; cumulative)</code></td>
+<td>BINOMDIST</td>
+</tr>
+<tr class="odd">
+<td><code>BINOM.DIST.RANGE(trials; probability_s; number_s; [number_s2])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BINOM.INV(trials; probability_s; alpha)</code></td>
+<td>CRITBINOM</td>
+</tr>
+<tr class="odd">
+<td><code>BITAND(number1; number2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BITLSHIFT(number; shift_amount)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BITOR(number1; number2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BITRSHIFT(number; shift_amount)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BITXOR(number1; number2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>BYCOL(array; lambda)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>BYROW(array; lambda)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CEILING(number; significance)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CEILING.MATH(number; [significance]; [mode])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CEILING.PRECISE(number; [significance])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CELL(info_type; [reference])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CHAR(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CHIDIST(x; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CHIINV(probability; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CHISQ.DIST(x; deg_freedom; cumulative)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CHISQ.DIST.RT(x; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CHISQ.INV(probability; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CHISQ.INV.RT(probability; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CHISQ.TEST(actual_range; expected_range)</code></td>
+<td>CHITEST</td>
+</tr>
+<tr class="even">
+<td><code>CHOOSE(index_num; value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CHOOSECOLS(array; col_num1; [col_num2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CHOOSEROWS(array; row_num1; [row_num2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CLEAN(text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CODE(text)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>COLUMN([reference])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>COLUMNS(array)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>COMBIN(number; number_chosen)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>COMBINA(number; number_chosen)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>COMPLEX(real_num; i_num; [suffix])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONCAT(text1; [text2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CONCATENATE(text1; [text2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONFIDENCE.NORM(alpha; standard_dev; size)</code></td>
+<td>CONFIDENCE</td>
+</tr>
+<tr class="odd">
+<td><code>CONFIDENCE.T(alpha; standard_dev; size)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONVERT(number; from_unit; to_unit)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CORREL(array1; array2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>COS(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>COSH(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>COT(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>COTH(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>COUNT(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>COUNTA(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>COUNTBLANK(range; [range2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>COUNTIF(range; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>COUNTIFS(criteria_range1; criteria1; [criteria_range2]; [criteria2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>COUNTUNIQUE(range; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>COVARIANCE.P(array1; array2)</code></td>
+<td>COVAR</td>
+</tr>
+<tr class="odd">
+<td><code>COVARIANCE.S(array1; array2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CSC(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CSCH(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CUMIPMT(rate; nper; pv; start_period; end_period; type)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CUMPRINC(rate; nper; pv; start_period; end_period; type)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DATE(year; month; day)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DATEDIF(start_date; end_date; unit)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DATEVALUE(date_text)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DAVERAGE(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DAY(serial_number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DAYS(end_date; start_date)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DAYS360(start_date; end_date; [method])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DAYSINMONTH(date)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DAYSINYEAR(date)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DB(cost; salvage; life; period; [month])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DCOUNT(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DCOUNTA(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DDB(cost; salvage; life; period; [factor])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DEC2BIN(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DEC2HEX(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DEC2OCT(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DECIMAL(text; radix)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DEGREES(angle)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DELTA(number1; [number2])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DEVSQ(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DGET(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DIVIDE(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DMAX(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DMIN(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DOLLAR(number; [decimals])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DOLLARDE(fractional_dollar; fraction)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DOLLARFR(decimal_dollar; fraction)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DPRODUCT(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DROP(array; rows; [columns])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DSTDEV(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DSTDEVP(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DSUM(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>DVAR(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DVARP(database; field; criteria)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>EASTERSUNDAY(year)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>EDATE(start_date; months)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>EFFECT(nominal_rate; npery)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>EOMONTH(start_date; months)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>EQ(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ERF(lower_limit; [upper_limit])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERF.PRECISE(x)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ERFC(x)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERFC.PRECISE(x)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ERROR.TYPE(error_val)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>EVEN(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>EXACT(text1; text2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>EXP(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>EXPAND(array; rows; [columns]; [pad_with])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>EXPON.DIST(x; lambda; cumulative)</code></td>
+<td>EXPONDIST</td>
+</tr>
+<tr class="odd">
+<td><code>F.DIST(x; deg_freedom1; deg_freedom2; cumulative)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>F.DIST.RT(x; deg_freedom1; deg_freedom2)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>F.INV(probability; deg_freedom1; deg_freedom2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>F.INV.RT(probability; deg_freedom1; deg_freedom2)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>F.TEST(array1; array2)</code></td>
+<td>FTEST</td>
+</tr>
+<tr class="even">
+<td><code>FACT(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FACTDOUBLE(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>FALSE()</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FDIST(x; deg_freedom1; deg_freedom2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>FILTER(array; include; [if_empty])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FIND(find_text; within_text; [start_num])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>FINDB(find_text; within_text; [start_num])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FINV(probability; deg_freedom1; deg_freedom2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>FISHER(x)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FISHERINV(y)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>FIXED(number; [decimals]; [no_commas])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FLOOR(number; significance)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>FLOOR.MATH(number; [significance]; [mode])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FLOOR.PRECISE(number; [significance])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>FORECAST.LINEAR(x; known_ys; known_xs)</code></td>
+<td>FORECAST</td>
+</tr>
+<tr class="odd">
+<td><code>FORMULATEXT(reference)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>FREQUENCY(data_array; bins_array)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FV(rate; nper; pmt; [pv]; [type])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>GAMMA(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>GAMMA.DIST(x; alpha; beta; cumulative)</code></td>
+<td>GAMMADIST</td>
+</tr>
+<tr class="even">
+<td><code>GAMMA.INV(probability; alpha; beta)</code></td>
+<td>GAMMAINV</td>
+</tr>
+<tr class="odd">
+<td><code>GAMMALN(x)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>GAMMALN.PRECISE(x)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>GAUSS(z)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>GCD(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>GEOMEAN(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>GESTEP(number; [step])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>GROUPBY(row_fields; values; function; [field_headers]; [total_depth]; [sort_order]; [filter_array]; [field_relationship])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>GROWTH(known_ys; [known_xs]; [new_xs]; [const])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>GT(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>GTE(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HARMEAN(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>HEX2BIN(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEX2DEC(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>HEX2OCT(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HLOOKUP(lookup_value; table_array; row_index_num; [range_lookup])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>HOUR(serial_number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HSTACK(array1; [array2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>HYPERLINK(link_location; [friendly_name])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HYPGEOM.DIST(sample_s; number_sample; population_s; number_pop; cumulative)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>HYPGEOMDIST(sample_s; number_sample; population_s; number_pop)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IF(logical_test; value_if_true; [value_if_false])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IFERROR(value; value_if_error)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IFNA(value; value_if_na)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IFS(logical_test1; value_if_true1; [logical_test2]; [value_if_true2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMABS(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMAGINARY(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMARGUMENT(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMCONJUGATE(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMCOS(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMCOSH(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMCOT(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMCSC(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMCSCH(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMDIV(inumber1; inumber2)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMEXP(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMLN(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMLOG10(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMLOG2(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMPOWER(inumber; number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMPRODUCT(inumber1; [inumber2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMREAL(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMSEC(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMSECH(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMSIN(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMSINH(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMSQRT(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMSUB(inumber1; inumber2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IMSUM(inumber1; [inumber2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IMTAN(inumber)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>INDEX(array; row_num; [column_num]; [area_num])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>INDIRECT(ref_text; [a1])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>INT(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>INTERCEPT(known_ys; known_xs)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>IPMT(rate; per; nper; pv; [fv]; [type])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>IRR(values; [guess])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISBETWEEN(value; low; high)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISBLANK(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISERR(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISERROR(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISEVEN(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISEVEN_ADD(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISFORMULA(reference)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISLEAPYEAR(date)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISLOGICAL(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISNA(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISNONTEXT(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISNUMBER(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISO.CEILING(number; [significance])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISODD(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISODD_ADD(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISOMITTED(argument)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISOWEEKNUM(date)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISPMT(rate; per; nper; pv)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ISREF(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ISTEXT(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>JOIN(delimiter; values; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>KURT(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LAMBDA([parameter1]; calculation; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LARGE(array; k)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LCM(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LEFT(text; [num_chars])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LEFTB(text; [num_bytes])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LEN(text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LENB(text)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LET(name1; name_value1; [name2]; [name_value2]; calculation; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LINEST(known_ys; [known_xs]; [const]; [stats])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LN(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LOG(number; [base])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LOG10(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LOGEST(known_ys; [known_xs]; [const]; [stats])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LOGNORM.DIST(x; mean; standard_dev; cumulative)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LOGNORM.INV(probability; mean; standard_dev)</code></td>
+<td>LOGINV</td>
+</tr>
+<tr class="odd">
+<td><code>LOGNORMDIST(x; mean; standard_dev)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LOOKUP(lookup_value; lookup_vector_or_array; [result_vector])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LOWER(text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>LT(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>LTE(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MAKEARRAY(rows; cols; lambda)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MAP(array1; [array2]; lambda; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MATCH(lookup_value; lookup_array; [match_type])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MAX(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MAXA(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MAXIFS(max_range; criteria_range1; criteria1; [criteria_range2]; [criteria2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MEDIAN(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MID(text; start_num; num_chars)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MIDB(text; start_num; num_bytes)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MIN(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MINA(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MINIFS(min_range; criteria_range1; criteria1; [criteria_range2]; [criteria2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MINUS(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MINUTE(serial_number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MIRR(values; finance_rate; reinvest_rate)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MOD(number; divisor)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MODE.MULT(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MODE.SNGL(number1; [number2]; …)</code></td>
+<td>MODE</td>
+</tr>
+<tr class="even">
+<td><code>MONTH(serial_number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MROUND(number; multiple)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>MULTINOMIAL(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>MULTIPLY(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>N(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NA()</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NE(x; y)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NEGBINOM.DIST(number_f; number_s; probability_s; cumulative)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NEGBINOMDIST(number_f; number_s; probability_s)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NETWORKDAYS(start_date; end_date; [holidays])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NETWORKDAYS.INTL(start_date; end_date; [weekend]; [holidays])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NOMINAL(effect_rate; npery)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NORM.DIST(x; mean; standard_dev; cumulative)</code></td>
+<td>NORMDIST</td>
+</tr>
+<tr class="odd">
+<td><code>NORM.INV(probability; mean; standard_dev)</code></td>
+<td>NORMINV</td>
+</tr>
+<tr class="even">
+<td><code>NORM.S.DIST(z; cumulative)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NORM.S.INV(probability)</code></td>
+<td>NORMSINV</td>
+</tr>
+<tr class="even">
+<td><code>NORMSDIST(z)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NOT(logical)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NOW()</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NPER(rate; pmt; pv; [fv]; [type])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NPV(rate; value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NUMBERVALUE(text; [decimal_separator]; [group_separator])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>OCT2BIN(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>OCT2DEC(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>OCT2HEX(number; [places])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ODD(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>OFFSET(reference; rows; cols; [height]; [width])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>OR(logical1; [logical2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>PDURATION(rate; pv; fv)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PEARSON(array1; array2)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>PERCENTILE.EXC(array; k)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PERCENTILE.INC(array; k)</code></td>
+<td>PERCENTILE</td>
+</tr>
+<tr class="even">
+<td><code>PERCENTRANK.EXC(array; x; [significance])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PERCENTRANK.INC(array; x; [significance])</code></td>
+<td>PERCENTRANK</td>
+</tr>
+<tr class="even">
+<td><code>PERMUT(number; number_chosen)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PHI(x)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>PI()</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PIVOTBY(row_fields; col_fields; values; function; [field_headers]; [row_total_depth]; [row_sort_order]; [col_total_depth]; [col_sort_order]; [filter_array]; [relative_to])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>PMT(rate; nper; pv; [fv]; [type])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>POISSON.DIST(x; mean; cumulative)</code></td>
+<td>POISSON</td>
+</tr>
+<tr class="even">
+<td><code>POWER(number; power)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PPMT(rate; per; nper; pv; [fv]; [type])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>PRICE(settlement; maturity; rate; yld; redemption; frequency; [basis])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PRODUCT(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>PROPER(text)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PV(rate; nper; pmt; [fv]; [type])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>QUARTILE.EXC(array; quart)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>QUARTILE.INC(array; quart)</code></td>
+<td>QUARTILE</td>
+</tr>
+<tr class="even">
+<td><code>QUOTIENT(numerator; denominator)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>RADIANS(angle)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>RAND()</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>RANDARRAY([rows]; [columns]; [min]; [max]; [whole_number])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>RANDBETWEEN(bottom; top)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>RANK.AVG(number; ref; [order])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>RANK.EQ(number; ref; [order])</code></td>
+<td>RANK</td>
+</tr>
+<tr class="odd">
+<td><code>RATE(nper; pmt; pv; [fv]; [type]; [guess])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>RAWSUBTRACT(x; y; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>REDUCE([initial_value]; array; lambda)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>REGEX(text; pattern; [replacement]; [flags])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>REGEXEXTRACT(text; pattern; [return_mode]; [case_sensitivity])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>REGEXMATCH(text; pattern)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>REGEXREPLACE(text; pattern; replacement)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>REGEXTEST(text; pattern)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>REPLACE(old_text; start_num; num_chars; new_text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>REPLACEB(old_text; start_num; num_bytes; new_text)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>REPT(text; number_times)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>RIGHT(text; [num_chars])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>RIGHTB(text; [num_bytes])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ROMAN(number; [form])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ROT13(text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ROUND(number; num_digits)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ROUNDDOWN(number; num_digits)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ROUNDUP(number; num_digits)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ROW([reference])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ROWS(array)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>RRI(nper; pv; fv)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>RSQ(known_ys; known_xs)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SCAN([initial_value]; array; lambda)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SEARCH(find_text; within_text; [start_num])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SEARCHB(find_text; within_text; [start_num])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SEC(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SECH(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SECOND(serial_number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SEQUENCE(rows; [columns]; [start]; [step])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SERIESSUM(x; n; m; coefficients)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SHEET([reference])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SHEETS([reference])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SIGN(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SIN(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SINGLE(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SINH(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SKEW(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SKEW.P(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SLN(cost; salvage; life)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SLOPE(known_ys; known_xs)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SMALL(array; k)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SORT(array; [sort_index]; [sort_order]; [by_col])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SORTBY(array; by_array1; [sort_order1]; [by_array2]; [sort_order2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SPLIT(text; delimiter; [split_by_each]; [remove_empty])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SQRT(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SQRTPI(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>STANDARDIZE(x; mean; standard_dev)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>STDEV.P(number1; [number2]; …)</code></td>
+<td>STDEVP</td>
+</tr>
+<tr class="odd">
+<td><code>STDEV.S(number1; [number2]; …)</code></td>
+<td>STDEV</td>
+</tr>
+<tr class="even">
+<td><code>STDEVA(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>STDEVPA(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>STEYX(known_ys; known_xs)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SUBSTITUTE(text; old_text; new_text; [instance_num])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SUBTOTAL(function_num; ref1; [ref2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SUM(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SUMIF(range; criteria; [sum_range])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SUMIFS(sum_range; criteria_range1; criteria1; [criteria_range2]; [criteria2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SUMPRODUCT(array1; [array2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SUMSQ(number1; [number2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SUMX2MY2(array_x; array_y)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SUMX2PY2(array_x; array_y)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SUMXMY2(array_x; array_y)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SWITCH(expression; value1; result1; [value2]; [result2]; [default]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>SYD(cost; salvage; life; per)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>T(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>T.DIST(x; deg_freedom; cumulative)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>T.DIST.2T(x; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>T.DIST.RT(x; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>T.INV(probability; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>T.INV.2T(probability; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>T.TEST(array1; array2; tails; type)</code></td>
+<td>TTEST</td>
+</tr>
+<tr class="even">
+<td><code>TAKE(array; rows; [columns])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TAN(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TANH(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TBILLEQ(settlement; maturity; discount)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TBILLPRICE(settlement; maturity; discount)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TBILLYIELD(settlement; maturity; pr)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TDIST(x; deg_freedom; tails)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TEXT(value; format_text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TEXTAFTER(text; delimiter; [instance_num]; [match_mode]; [match_end]; [if_not_found])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TEXTBEFORE(text; delimiter; [instance_num]; [match_mode]; [match_end]; [if_not_found])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TEXTJOIN(delimiter; ignore_empty; text1; [text2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TEXTSPLIT(text; col_delimiter; [row_delimiter]; [ignore_empty]; [match_mode]; [pad_with])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TIME(hour; minute; second)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TIMEVALUE(time_text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TINV(probability; deg_freedom)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TOCOL(array; [ignore]; [scan_by_column])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TODAY()</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TOROW(array; [ignore]; [scan_by_column])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TO_PURE_NUMBER(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TO_TEXT(value)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRANSPOSE(array)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TREND(known_ys; [known_xs]; [new_xs]; [const])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRIM(text)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRIMMEAN(array; percent)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRUE()</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRUNC(number; [num_digits])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TYPE(value)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>UMINUS(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>UNARY_PERCENT(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>UNICHAR(number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>UNICODE(text)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>UNIQUE(array; [by_col]; [exactly_once])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>UPLUS(number)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>UPPER(text)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>VALUE(text)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>VALUETOTEXT(value; [format])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>VAR.P(number1; [number2]; …)</code></td>
+<td>VARP</td>
+</tr>
+<tr class="odd">
+<td><code>VAR.S(number1; [number2]; …)</code></td>
+<td>VAR</td>
+</tr>
+<tr class="even">
+<td><code>VARA(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>VARPA(value1; [value2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>VLOOKUP(lookup_value; table_array; col_index_num; [range_lookup])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>VSTACK(array1; [array2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>WEEKDAY(serial_number; [return_type])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>WEEKNUM(serial_number; [return_type])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>WEEKSINYEAR(date)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>WEIBULL.DIST(x; alpha; beta; cumulative)</code></td>
+<td>WEIBULL</td>
+</tr>
+<tr class="even">
+<td><code>WORKDAY(start_date; days; [holidays])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>WORKDAY.INTL(start_date; days; [weekend]; [holidays])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>WRAPCOLS(vector; wrap_count; [pad_with])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>WRAPROWS(vector; wrap_count; [pad_with])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>XIRR(values; dates; [guess])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>XLOOKUP(lookup_value; lookup_array; return_array; [if_not_found]; [match_mode]; [search_mode])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>XMATCH(lookup_value; lookup_array; [match_mode]; [search_mode])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>XNPV(rate; values; dates)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>XOR(logical1; [logical2]; …)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>YEAR(serial_number)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>YEARFRAC(start_date; end_date; [basis])</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>YIELD(settlement; maturity; rate; pr; redemption; frequency; [basis])</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>Z.TEST(array; x; [sigma])</code></td>
+<td>ZTEST</td>
+</tr>
+</tbody>
+</table></div>
+</div><nav class="neighbors"><a href="/lingsheets/documentation/basic-operations/shortcuts/"><small>Previous</small><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-left"/></svg> Grid and keyboard reference</a><a href="/lingsheets/documentation/basic-operations/"><small>Back to</small>Basic operations <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-right"/></svg></a></nav></article></div></main>
+<footer><div class="wrap"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><a href="/lingsheets/documentation/">Documentation</a><a href="/lingsheets/performance/">Performance</a><a href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg> GitHub</a></div></footer></body></html>

@@ -1,0 +1,2052 @@
+{
+ "g0": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Color by group": "phoneme"
+  },
+  "csv": "scatter.csv",
+  "rows": 757,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "g1": {
+  "src": "Pitch contours",
+  "prep": "Round time to the nearest 40, then calculate mean pitch and sample SD within each speaker and time bin. Drop bins without an SD.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Color by group": "speaker"
+  },
+  "csv": "line.csv",
+  "rows": 42,
+  "reverse": false,
+  "dim3": false,
+  "kind": 1,
+  "bins": 18
+ },
+ "g2": {
+  "src": "Pitch contours",
+  "prep": "Round time to the nearest 40, then calculate mean pitch and sample SD within each speaker and time bin. Drop bins without an SD.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Color by group": "speaker"
+  },
+  "csv": "line.csv",
+  "rows": 42,
+  "reverse": false,
+  "dim3": false,
+  "kind": 2,
+  "bins": 18
+ },
+ "g3": {
+  "src": "Pitch contours",
+  "prep": "Round time to the nearest 40, then calculate mean pitch and sample SD within each speaker and time bin. Drop bins without an SD.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Color by group": "speaker"
+  },
+  "csv": "line.csv",
+  "rows": 42,
+  "reverse": false,
+  "dim3": false,
+  "kind": 3,
+  "bins": 18
+ },
+ "g4": {
+  "src": "Pitch contours",
+  "prep": "Round time to the nearest 40, then calculate mean pitch and sample SD within each speaker and time bin. Drop bins without an SD.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Color by group": "speaker"
+  },
+  "csv": "line.csv",
+  "rows": 42,
+  "reverse": false,
+  "dim3": false,
+  "kind": 4,
+  "bins": 18
+ },
+ "g5": {
+  "src": "MUHSIC vowels",
+  "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "duration",
+   "Color by group": "stress"
+  },
+  "csv": "grouped-bars.csv",
+  "rows": 715,
+  "reverse": false,
+  "dim3": false,
+  "kind": 5,
+  "bins": 18
+ },
+ "g6": {
+  "src": "MUHSIC vowels",
+  "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "duration",
+   "Error bars": "95% mean CI"
+  },
+  "csv": "mean-intervals.csv",
+  "rows": 715,
+  "reverse": false,
+  "dim3": false,
+  "kind": 6,
+  "bins": 18
+ },
+ "g7": {
+  "src": "MUHSIC vowels",
+  "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "duration"
+  },
+  "csv": "mean-intervals.csv",
+  "rows": 715,
+  "reverse": false,
+  "dim3": false,
+  "kind": 7,
+  "bins": 18
+ },
+ "g8": {
+  "src": "US Spanish nasal stops",
+  "prep": "Use both places of articulation. Retain the original F2 scale.",
+  "fields": {
+   "X": "place_of_articulation",
+   "Y": "f2"
+  },
+  "csv": "violin.csv",
+  "rows": 1421,
+  "reverse": false,
+  "dim3": false,
+  "kind": 8,
+  "bins": 18
+ },
+ "g9": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f1_50"
+  },
+  "csv": "histogram.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 9,
+  "bins": 28
+ },
+ "g10": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f1_50"
+  },
+  "csv": "histogram.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 10,
+  "bins": 28
+ },
+ "g11": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
+  "fields": {
+   "X": "F2",
+   "Y": "F1",
+   "Continuous color": "height"
+  },
+  "csv": "heat-map.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 11,
+  "bins": 15
+ },
+ "g12": {
+  "src": "MUHSIC vowels",
+  "prep": "Count all tokens in the 757-row sample.",
+  "fields": {
+   "X": "phoneme"
+  },
+  "csv": "count-bars.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 12,
+  "bins": 18
+ },
+ "g13": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f1_50"
+  },
+  "csv": "histogram.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 13,
+  "bins": 28
+ },
+ "g14": {
+  "src": "Pitch contours",
+  "prep": "Round time to the nearest 40, then calculate mean pitch and sample SD within each speaker and time bin. Drop bins without an SD.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Color by group": "speaker"
+  },
+  "csv": "line.csv",
+  "rows": 42,
+  "reverse": false,
+  "dim3": false,
+  "kind": 14,
+  "bins": 18
+ },
+ "g15": {
+  "src": "MUHSIC vowels",
+  "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "duration"
+  },
+  "csv": "mean-intervals.csv",
+  "rows": 715,
+  "reverse": false,
+  "dim3": false,
+  "kind": 15,
+  "bins": 18
+ },
+ "g16": {
+  "src": "MUHSIC vowels",
+  "prep": "Convert duration to milliseconds. Keep the first 28 tokens per vowel at or below 300 ms.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Color by group": "phoneme",
+   "Point size": "ms"
+  },
+  "csv": "bubble.csv",
+  "rows": 140,
+  "reverse": false,
+  "dim3": false,
+  "kind": 16,
+  "bins": 18
+ },
+ "g17": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f1_50"
+  },
+  "csv": "histogram.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 17,
+  "bins": 28
+ },
+ "g18": {
+  "src": "MUHSIC vowels",
+  "prep": "Convert duration to milliseconds. Keep the first 28 tokens per vowel at or below 300 ms.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Z": "ms",
+   "Color by group": "phoneme"
+  },
+  "csv": "3d-scatter.csv",
+  "rows": 140,
+  "reverse": false,
+  "dim3": true,
+  "kind": 18,
+  "bins": 18
+ },
+ "g19": {
+  "src": "Pitch contours",
+  "prep": "Round time to the nearest 40, then calculate mean pitch and sample SD within each speaker and time bin. Drop bins without an SD.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Z": "std",
+   "Color by group": "speaker"
+  },
+  "csv": "3d-line.csv",
+  "rows": 42,
+  "reverse": false,
+  "dim3": true,
+  "kind": 19,
+  "bins": 18
+ },
+ "g20": {
+  "src": "MUHSIC vowels",
+  "prep": "Convert duration to milliseconds. Keep the first 28 tokens per vowel at or below 300 ms.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Z": "ms",
+   "Color by group": "phoneme"
+  },
+  "csv": "3d-scatter.csv",
+  "rows": 140,
+  "reverse": false,
+  "dim3": true,
+  "kind": 20,
+  "bins": 18
+ },
+ "g21": {
+  "src": "MUHSIC vowels",
+  "prep": "Average F2 and F1 for each phoneme. Arrange the centroids in perimeter order, starting at IY.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "path-row-order.csv",
+  "rows": 5,
+  "reverse": true,
+  "dim3": false,
+  "kind": 21,
+  "bins": 18
+ },
+ "g22": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Round time to the nearest 50. For each phoneme and window with at least three tokens, compute mean F2 and a pointwise 95% Student t interval.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Color by group": "phoneme",
+   "Lower": "lower",
+   "Upper": "upper"
+  },
+  "csv": "ribbon.csv",
+  "rows": 35,
+  "reverse": false,
+  "dim3": false,
+  "kind": 22,
+  "bins": 18
+ },
+ "g23": {
+  "src": "MUHSIC vowels",
+  "prep": "Average F2 and F1 for each phoneme. Arrange the centroids in perimeter order, starting at IY.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "path-row-order.csv",
+  "rows": 5,
+  "reverse": true,
+  "dim3": false,
+  "kind": 23,
+  "bins": 18
+ },
+ "g24": {
+  "src": "MUHSIC vowels",
+  "prep": "Average F2 and F1 for each phoneme. Arrange the centroids in perimeter order, starting at IY.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Point labels": "phoneme"
+  },
+  "csv": "text.csv",
+  "rows": 5,
+  "reverse": true,
+  "dim3": false,
+  "kind": 24,
+  "bins": 18
+ },
+ "g25": {
+  "src": "MUHSIC vowels",
+  "prep": "Average F2 and F1 for each phoneme. Arrange the centroids in perimeter order, starting at IY.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Point labels": "phoneme"
+  },
+  "csv": "text.csv",
+  "rows": 5,
+  "reverse": true,
+  "dim3": false,
+  "kind": 25,
+  "bins": 18
+ },
+ "g26": {
+  "src": "MUHSIC vowels",
+  "prep": "Calculate mean F2 and F1 per vowel. Use the overall sample means as a common origin.",
+  "fields": {
+   "X": "startF2",
+   "Y": "startF1",
+   "Color by group": "phoneme",
+   "End X": "f2_50",
+   "End Y": "f1_50"
+  },
+  "csv": "segments.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 26,
+  "bins": 18
+ },
+ "g27": {
+  "src": "MUHSIC vowels",
+  "prep": "Calculate mean F2 and F1 per vowel. Use the overall sample means as a common origin.",
+  "fields": {
+   "X": "startF2",
+   "Y": "startF1",
+   "Color by group": "phoneme",
+   "End X": "f2_50",
+   "End Y": "f1_50"
+  },
+  "csv": "segments.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 27,
+  "bins": 18
+ },
+ "g28": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Round time to the nearest 50. For each phoneme and window with at least three tokens, compute mean F2 and a pointwise 95% Student t interval. Keep rhotics only.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Lower": "lower",
+   "Upper": "upper"
+  },
+  "csv": "line-ranges.csv",
+  "rows": 17,
+  "reverse": false,
+  "dim3": false,
+  "kind": 28,
+  "bins": 18
+ },
+ "g29": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Round time to the nearest 50. For each phoneme and window with at least three tokens, compute mean F2 and a pointwise 95% Student t interval. Keep rhotics only.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Lower": "lower",
+   "Upper": "upper"
+  },
+  "csv": "line-ranges.csv",
+  "rows": 17,
+  "reverse": false,
+  "dim3": false,
+  "kind": 29,
+  "bins": 18
+ },
+ "g30": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Round time to the nearest 50. For each phoneme and window with at least three tokens, compute mean F2 and a pointwise 95% Student t interval. Keep rhotics only.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Lower": "lower",
+   "Upper": "upper"
+  },
+  "csv": "line-ranges.csv",
+  "rows": 17,
+  "reverse": false,
+  "dim3": false,
+  "kind": 30,
+  "bins": 18
+ },
+ "g31": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Round time to the nearest 50. For each phoneme and window with at least three tokens, compute mean F2 and a pointwise 95% Student t interval. Keep rhotics only.",
+  "fields": {
+   "X": "window",
+   "Y": "mean",
+   "Lower": "lower",
+   "Upper": "upper"
+  },
+  "csv": "line-ranges.csv",
+  "rows": 17,
+  "reverse": false,
+  "dim3": false,
+  "kind": 31,
+  "bins": 18
+ },
+ "g32": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f1_50"
+  },
+  "csv": "histogram.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 32,
+  "bins": 28
+ },
+ "g33": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 33,
+  "bins": 22
+ },
+ "g34": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 34,
+  "bins": 22
+ },
+ "g35": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 35,
+  "bins": 22
+ },
+ "g36": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f1_50"
+  },
+  "csv": "histogram.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 36,
+  "bins": 28
+ },
+ "g37": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f1_50"
+  },
+  "csv": "histogram.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 37,
+  "bins": 28
+ },
+ "g38": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Keep both liquid categories, with one time and F2 pair per observation.",
+  "fields": {
+   "X": "time",
+   "Y": "F2",
+   "Color by group": "phoneme"
+  },
+  "csv": "smooth.csv",
+  "rows": 863,
+  "reverse": false,
+  "dim3": false,
+  "kind": 38,
+  "bins": 18
+ },
+ "g39": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
+  "fields": {
+   "X": "F2",
+   "Y": "F1",
+   "Continuous color": "height"
+  },
+  "csv": "heat-map.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 39,
+  "bins": 15
+ },
+ "g40": {
+  "src": "MUHSIC vowels",
+  "prep": "Draw each vowel’s central 50% range on both axes using the first and third quartiles within the vowel.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Color by group": "phoneme",
+   "End X": "upperF2",
+   "End Y": "upperF1"
+  },
+  "csv": "rectangles.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 40,
+  "bins": 18
+ },
+ "g41": {
+  "src": "MUHSIC vowels",
+  "prep": "Calculate mean F2 and F1 per vowel. Use the overall sample means as a common origin.",
+  "fields": {
+   "X": "startF2",
+   "Y": "startF1",
+   "Color by group": "phoneme",
+   "End X": "f2_50",
+   "End Y": "f1_50"
+  },
+  "csv": "segments.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 41,
+  "bins": 18
+ },
+ "g42": {
+  "src": "MUHSIC vowels",
+  "prep": "Round both formants to the nearest 100 Hz to create repeated coordinates.",
+  "fields": {
+   "X": "F2",
+   "Y": "F1"
+  },
+  "csv": "count-points.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 42,
+  "bins": 18
+ },
+ "g43": {
+  "src": "MUHSIC vowels",
+  "prep": "Calculate mean F2 and F1 per vowel. Use the overall sample means as a common origin.",
+  "fields": {
+   "X": "startF2",
+   "Y": "startF1",
+   "Color by group": "phoneme",
+   "Angle": "angle",
+   "Length": "length"
+  },
+  "csv": "spokes.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 43,
+  "bins": 18
+ },
+ "g44": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "duration",
+   "Coefficient": "1000",
+   "Exponent": "1",
+   "Intercept": "0"
+  },
+  "csv": "function.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 44,
+  "bins": 28
+ },
+ "g45": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f1_50"
+  },
+  "csv": "histogram.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 45,
+  "bins": 28
+ },
+ "g46": {
+  "src": "MUHSIC vowels",
+  "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "duration"
+  },
+  "csv": "mean-intervals.csv",
+  "rows": 715,
+  "reverse": false,
+  "dim3": false,
+  "kind": 46,
+  "bins": 18
+ },
+ "g47": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 47,
+  "bins": 22
+ },
+ "g48": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Keep both liquid categories, with one time and F2 pair per observation. Round time to the nearest 50 so each X has repeated measurements.",
+  "fields": {
+   "X": "window",
+   "Y": "F2",
+   "Color by group": "phoneme"
+  },
+  "csv": "quantile-lines.csv",
+  "rows": 863,
+  "reverse": false,
+  "dim3": false,
+  "kind": 48,
+  "bins": 18
+ },
+ "g49": {
+  "src": "MUHSIC vowels",
+  "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "duration"
+  },
+  "csv": "mean-intervals.csv",
+  "rows": 715,
+  "reverse": false,
+  "dim3": false,
+  "kind": 49,
+  "bins": 18
+ },
+ "g50": {
+  "src": "MUHSIC vowels",
+  "prep": "Round both formants to the nearest 100 Hz to create repeated coordinates.",
+  "fields": {
+   "X": "F2",
+   "Y": "F1",
+   "Color by group": "phoneme"
+  },
+  "csv": "jittered-points.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 50,
+  "bins": 18
+ },
+ "g51": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Keep both liquid categories, with one time and F2 pair per observation.",
+  "fields": {
+   "X": "time",
+   "Y": "F2",
+   "Color by group": "phoneme"
+  },
+  "csv": "smooth.csv",
+  "rows": 863,
+  "reverse": false,
+  "dim3": false,
+  "kind": 51,
+  "bins": 18
+ },
+ "g52": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 52,
+  "bins": 22
+ },
+ "g53": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Horizontal line": "391.3461",
+   "Vertical line": "1653.4187"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 53,
+  "bins": 22
+ },
+ "g54": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude",
+   "Continuous color": "degree_of_raising"
+  },
+  "csv": "point-map.csv",
+  "rows": 581,
+  "reverse": false,
+  "dim3": false,
+  "kind": 54,
+  "bins": 18
+ },
+ "g55": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3. Take every fifteenth complete location to separate the symbols.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude",
+   "Point size": "degree_of_raising"
+  },
+  "csv": "proportional-symbols.csv",
+  "rows": 39,
+  "reverse": false,
+  "dim3": false,
+  "kind": 55,
+  "bins": 18
+ },
+ "g56": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3. Take every 46th complete location in file order. These connections are a drawing exercise and imply no observed travel.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude"
+  },
+  "csv": "tracks-and-routes.csv",
+  "rows": 13,
+  "reverse": false,
+  "dim3": false,
+  "kind": 56,
+  "bins": 18
+ },
+ "g57": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude"
+  },
+  "csv": "density-map.csv",
+  "rows": 581,
+  "reverse": false,
+  "dim3": false,
+  "kind": 57,
+  "bins": 18
+ },
+ "g58": {
+  "src": "Washington map",
+  "prep": "Group complete locations into one-degree squares by flooring both coordinates. Load the companion GeoJSON under Axes, then join cell to id. Each square represents one occupied grid cell.",
+  "fields": {
+   "X": "cell",
+   "Y": "mean_raising"
+  },
+  "csv": "choropleth.csv",
+  "rows": 27,
+  "reverse": false,
+  "dim3": false,
+  "kind": 58,
+  "bins": 18
+ },
+ "g59": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude",
+   "Continuous color": "degree_of_raising"
+  },
+  "csv": "point-map.csv",
+  "rows": 581,
+  "reverse": false,
+  "dim3": false,
+  "kind": 59,
+  "bins": 18
+ },
+ "g60": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3. Take every 46th complete location in file order. These connections are a drawing exercise and imply no observed travel.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude",
+   "End X": "to_lon",
+   "End Y": "to_lat"
+  },
+  "csv": "flow-map.csv",
+  "rows": 12,
+  "reverse": false,
+  "dim3": false,
+  "kind": 60,
+  "bins": 18
+ },
+ "g61": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3. Take every fifteenth complete location to separate the symbols.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude",
+   "Point size": "degree_of_raising"
+  },
+  "csv": "proportional-symbols.csv",
+  "rows": 39,
+  "reverse": false,
+  "dim3": false,
+  "kind": 61,
+  "bins": 18
+ },
+ "g62": {
+  "src": "Washington map",
+  "prep": "Group complete locations into one-degree squares by flooring both coordinates. Load the companion GeoJSON under Axes, then join cell to id. Each square represents one occupied grid cell.",
+  "fields": {
+   "X": "cell",
+   "Y": "mean_raising"
+  },
+  "csv": "choropleth.csv",
+  "rows": 27,
+  "reverse": false,
+  "dim3": false,
+  "kind": 62,
+  "bins": 18
+ },
+ "g63": {
+  "src": "Washington map",
+  "prep": "Group complete locations into one-degree squares by flooring both coordinates. Load the companion GeoJSON under Axes, then join cell to id. Each square represents one occupied grid cell.",
+  "fields": {
+   "X": "cell",
+   "Y": "mean_raising"
+  },
+  "csv": "choropleth.csv",
+  "rows": 27,
+  "reverse": false,
+  "dim3": false,
+  "kind": 63,
+  "bins": 18
+ },
+ "g64": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3. Take every fifteenth complete location to separate the symbols.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude",
+   "Point size": "degree_of_raising"
+  },
+  "csv": "proportional-symbols.csv",
+  "rows": 39,
+  "reverse": false,
+  "dim3": false,
+  "kind": 64,
+  "bins": 18
+ },
+ "g65": {
+  "src": "Washington map",
+  "prep": "Use complete Washington locations in decimal degrees. Under Axes select U.S. states, focus on Washington, hide the grid and set Y / X aspect to 1.3.",
+  "fields": {
+   "X": "longitude",
+   "Y": "latitude"
+  },
+  "csv": "density-map.csv",
+  "rows": 581,
+  "reverse": false,
+  "dim3": false,
+  "kind": 65,
+  "bins": 18
+ },
+ "g66": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the displayed fields in order. Take the first 20 rows and set the page size to 10.",
+  "fields": {
+   "Fields": "phoneme, stress, duration, f1_50, f2_50"
+  },
+  "csv": "table.csv",
+  "rows": 20,
+  "reverse": false,
+  "dim3": false,
+  "kind": 66,
+  "bins": 18
+ },
+ "g67": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the displayed fields in order. Take the first four tokens per vowel and standardize the three numeric fields using their sample SDs.",
+  "fields": {
+   "Fields": "duration, f1_50, f2_50",
+   "Point labels": "phoneme"
+  },
+  "csv": "dendrogram.csv",
+  "rows": 20,
+  "reverse": false,
+  "dim3": false,
+  "kind": 67,
+  "bins": 18
+ },
+ "g68": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens for each phoneme and stress pair. Each row represents a combination with positive count.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "tokens",
+   "Destination": "stress"
+  },
+  "csv": "sankey.csv",
+  "rows": 14,
+  "reverse": false,
+  "dim3": false,
+  "kind": 68,
+  "bins": 18
+ },
+ "g69": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens for each phoneme and stress pair. Each row represents a combination with positive count. Append the first letter of stress to each vowel so leaf labels are unique.",
+  "fields": {
+   "X": "leaf",
+   "Y": "tokens",
+   "Parent": "stress"
+  },
+  "csv": "treemap.csv",
+  "rows": 14,
+  "reverse": false,
+  "dim3": false,
+  "kind": 69,
+  "bins": 18
+ },
+ "g70": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens for each phoneme and stress pair. Each row represents a combination with positive count. Append the first letter of stress to each vowel so leaf labels are unique.",
+  "fields": {
+   "X": "leaf",
+   "Y": "tokens",
+   "Parent": "stress"
+  },
+  "csv": "treemap.csv",
+  "rows": 14,
+  "reverse": false,
+  "dim3": false,
+  "kind": 70,
+  "bins": 18
+ },
+ "g71": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens for each phoneme and stress pair. Each row represents a combination with positive count. Append the first letter of stress to each vowel so leaf labels are unique.",
+  "fields": {
+   "X": "leaf",
+   "Y": "tokens",
+   "Parent": "stress"
+  },
+  "csv": "treemap.csv",
+  "rows": 14,
+  "reverse": false,
+  "dim3": false,
+  "kind": 71,
+  "bins": 18
+ },
+ "g72": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the displayed fields in order.",
+  "fields": {
+   "Fields": "phoneme, stress"
+  },
+  "csv": "parallel-categories.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 72,
+  "bins": 18
+ },
+ "g73": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the displayed fields in order. Take the first 17 tokens per vowel and standardize the three numeric fields using their sample SDs.",
+  "fields": {
+   "Fields": "duration, f1_50, f2_50"
+  },
+  "csv": "parallel-coordinates.csv",
+  "rows": 85,
+  "reverse": false,
+  "dim3": false,
+  "kind": 73,
+  "bins": 18
+ },
+ "g74": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the displayed fields in order. Take the first 17 tokens per vowel and standardize the three numeric fields using their sample SDs.",
+  "fields": {
+   "Fields": "duration, f1_50, f2_50"
+  },
+  "csv": "parallel-coordinates.csv",
+  "rows": 85,
+  "reverse": false,
+  "dim3": false,
+  "kind": 74,
+  "bins": 18
+ },
+ "g75": {
+  "src": "MUHSIC vowels",
+  "prep": "Convert duration to milliseconds. Keep the first 28 tokens per vowel at or below 300 ms.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Z": "ms",
+   "Color by group": "phoneme",
+   "Point size": "ms"
+  },
+  "csv": "3d-scatter.csv",
+  "rows": 140,
+  "reverse": false,
+  "dim3": true,
+  "kind": 75,
+  "bins": 18
+ },
+ "g76": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
+  "fields": {
+   "X": "a",
+   "Y": "b",
+   "Z": "height"
+  },
+  "csv": "3d-surface.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": true,
+  "kind": 76,
+  "bins": 18
+ },
+ "g77": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Split each square along a diagonal. Repeat shared vertices so each three rows describe one triangle.",
+  "fields": {
+   "X": "a",
+   "Y": "b",
+   "Z": "height"
+  },
+  "csv": "3d-mesh.csv",
+  "rows": 1176,
+  "reverse": false,
+  "dim3": true,
+  "kind": 77,
+  "bins": 18
+ },
+ "g78": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Stack seven slices at depth d = 0…6 and multiply heights by exp(−((d−3)/2)²). This volume illustrates the layout, with depth assigned for display.",
+  "fields": {
+   "X": "a",
+   "Y": "b",
+   "Z": "depth",
+   "Scalar field": "scalar"
+  },
+  "csv": "3d-volume.csv",
+  "rows": 1575,
+  "reverse": false,
+  "dim3": true,
+  "kind": 78,
+  "bins": 18
+ },
+ "g79": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Stack seven slices at depth d = 0…6 and multiply heights by exp(−((d−3)/2)²). This volume illustrates the layout, with depth assigned for display.",
+  "fields": {
+   "X": "a",
+   "Y": "b",
+   "Z": "depth",
+   "Scalar field": "scalar"
+  },
+  "csv": "3d-volume.csv",
+  "rows": 1575,
+  "reverse": false,
+  "dim3": true,
+  "kind": 79,
+  "bins": 18
+ },
+ "g80": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Stack seven slices at depth d = 0…6 and multiply heights by exp(−((d−3)/2)²). This volume illustrates the layout, with depth assigned for display. Use every second grid line and a vertical component of 0.9.",
+  "fields": {
+   "X": "a",
+   "Y": "b",
+   "Z": "depth",
+   "U": "u",
+   "V": "v",
+   "W": "lift"
+  },
+  "csv": "3d-cones.csv",
+  "rows": 448,
+  "reverse": false,
+  "dim3": true,
+  "kind": 80,
+  "bins": 18
+ },
+ "g81": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Stack seven slices at depth d = 0…6 and multiply heights by exp(−((d−3)/2)²). This volume illustrates the layout, with depth assigned for display. Use every second grid line and a vertical component of 0.9.",
+  "fields": {
+   "X": "a",
+   "Y": "b",
+   "Z": "depth",
+   "U": "u",
+   "V": "v",
+   "W": "lift"
+  },
+  "csv": "3d-cones.csv",
+  "rows": 448,
+  "reverse": false,
+  "dim3": true,
+  "kind": 81,
+  "bins": 18
+ },
+ "g82": {
+  "src": "Pitch contours",
+  "prep": "Sort speaker a by time. Take consecutive groups of 30 pitch samples and keep the first, highest, lowest and last reading, including the final partial group.",
+  "fields": {
+   "X": "block",
+   "Y": "first",
+   "High": "max",
+   "Low": "min",
+   "Close": "last"
+  },
+  "csv": "ohlc.csv",
+  "rows": 28,
+  "reverse": false,
+  "dim3": false,
+  "kind": 82,
+  "bins": 18
+ },
+ "g83": {
+  "src": "Pitch contours",
+  "prep": "Sort speaker a by time. Take consecutive groups of 30 pitch samples and keep the first, highest, lowest and last reading, including the final partial group.",
+  "fields": {
+   "X": "block",
+   "Y": "first",
+   "High": "max",
+   "Low": "min",
+   "Close": "last"
+  },
+  "csv": "ohlc.csv",
+  "rows": 28,
+  "reverse": false,
+  "dim3": false,
+  "kind": 83,
+  "bins": 18
+ },
+ "g84": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages. Subtract the mean count across the five vowels to obtain signed contributions.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "difference"
+  },
+  "csv": "waterfall.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 84,
+  "bins": 18
+ },
+ "g85": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "tokens"
+  },
+  "csv": "funnel.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 85,
+  "bins": 18
+ },
+ "g86": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "tokens"
+  },
+  "csv": "funnel.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 86,
+  "bins": 18
+ },
+ "g87": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages. Number the rows from zero. Set the maximum to the largest count and the target to the five-group mean.",
+  "fields": {
+   "X": "index",
+   "Y": "tokens"
+  },
+  "csv": "indicator-gauge.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 87,
+  "bins": 18
+ },
+ "g88": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "tokens"
+  },
+  "csv": "funnel.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 88,
+  "bins": 18
+ },
+ "g89": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "tokens"
+  },
+  "csv": "funnel.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 89,
+  "bins": 18
+ },
+ "g90": {
+  "src": "MUHSIC vowels",
+  "prep": "Center F2 and F1. Convert the pair to an angle in degrees and the distance from the center.",
+  "fields": {
+   "X": "angle",
+   "Y": "distance"
+  },
+  "csv": "polar-scatter.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 90,
+  "bins": 18
+ },
+ "g91": {
+  "src": "MUHSIC vowels",
+  "prep": "Center F2 and F1. Convert the pair to an angle in degrees and the distance from the center. Average distance in each 30° sector.",
+  "fields": {
+   "X": "angle",
+   "Y": "distance"
+  },
+  "csv": "polar-bars.csv",
+  "rows": 12,
+  "reverse": false,
+  "dim3": false,
+  "kind": 91,
+  "bins": 18
+ },
+ "g92": {
+  "src": "MUHSIC vowels",
+  "prep": "Convert duration to milliseconds for a third positive coordinate. These mixed units illustrate the geometry only. Use comparable parts for a substantive composition.",
+  "fields": {
+   "X": "f1_50",
+   "Y": "f2_50",
+   "C": "ms"
+  },
+  "csv": "ternary.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 92,
+  "bins": 18
+ },
+ "g93": {
+  "src": "MUHSIC vowels",
+  "prep": "Use F1 / 500 and (F2 − 1500) / 500 as normalized display coordinates. These tokens have no electrical interpretation.",
+  "fields": {
+   "X": "R",
+   "Y": "X"
+  },
+  "csv": "smith-chart.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 93,
+  "bins": 18
+ },
+ "g94": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add 30 times the height to F1 to make the grid deformation visible.",
+  "fields": {
+   "X": "F2",
+   "Y": "warped_F1",
+   "Grid A": "a",
+   "Grid B": "b",
+   "Value": "height"
+  },
+  "csv": "carpet-grid.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 94,
+  "bins": 18
+ },
+ "g95": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add 30 times the height to F1 to make the grid deformation visible.",
+  "fields": {
+   "X": "F2",
+   "Y": "warped_F1",
+   "Grid A": "a",
+   "Grid B": "b",
+   "Value": "height"
+  },
+  "csv": "carpet-grid.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 95,
+  "bins": 18
+ },
+ "g96": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add 30 times the height to F1 to make the grid deformation visible.",
+  "fields": {
+   "X": "F2",
+   "Y": "warped_F1",
+   "Grid A": "a",
+   "Grid B": "b",
+   "Value": "height"
+  },
+  "csv": "carpet-grid.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 96,
+  "bins": 18
+ },
+ "g97": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
+  "fields": {
+   "X": "F2",
+   "Y": "F1",
+   "Height": "height"
+  },
+  "csv": "heat-map.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 97,
+  "bins": 18
+ },
+ "g98": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add a positive vertical drift of |min(v)| + 0.1 so traces cross the grid.",
+  "fields": {
+   "X": "F2",
+   "Y": "F1",
+   "U": "u",
+   "V": "up"
+  },
+  "csv": "quiver.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 98,
+  "bins": 18
+ },
+ "g99": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Divide heights by the maximum to get h. Use 255h, 220√h and 190 − 110h as channels.",
+  "fields": {
+   "X": "F2",
+   "Y": "F1",
+   "Red": "red",
+   "Green": "green",
+   "Blue": "blue"
+  },
+  "csv": "image-rgb.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 99,
+  "bins": 18
+ },
+ "g100": {
+  "src": "MUHSIC vowels",
+  "prep": "Code IY as 1 and other tokens as 0. Use F2 as a ranking score. This example reuses the sample and cannot estimate performance on new speakers.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "observed"
+  },
+  "csv": "roc-curve.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 100,
+  "bins": 18
+ },
+ "g101": {
+  "src": "MUHSIC vowels",
+  "prep": "Code IY as 1 and other tokens as 0. Use F2 as a ranking score. This example reuses the sample and cannot estimate performance on new speakers.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "observed"
+  },
+  "csv": "roc-curve.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 101,
+  "bins": 18
+ },
+ "g102": {
+  "src": "MUHSIC vowels",
+  "prep": "Split consecutive tokens into blocks of 20, including the last partial block. Compare each F1 mean to the full sample mean with a two-sided one-sample t test and calculate their log₂ ratio. Reusing a sample reference is for plotting practice only.",
+  "fields": {
+   "X": "log2_ratio",
+   "Y": "p"
+  },
+  "csv": "volcano.csv",
+  "rows": 38,
+  "reverse": false,
+  "dim3": false,
+  "kind": 102,
+  "bins": 18
+ },
+ "g103": {
+  "src": "MUHSIC vowels",
+  "prep": "Split consecutive tokens into blocks of 20, including the last partial block. Compare each F1 mean to the full sample mean with a two-sided one-sample t test and calculate their log₂ ratio. Reusing a sample reference is for plotting practice only.",
+  "fields": {
+   "X": "block",
+   "Y": "p"
+  },
+  "csv": "manhattan.csv",
+  "rows": 38,
+  "reverse": false,
+  "dim3": false,
+  "kind": 103,
+  "bins": 18
+ },
+ "g104": {
+  "src": "MUHSIC vowels",
+  "prep": "Treat each observed vowel ending as an event at its duration. Set event to 1 throughout so the full curve reduces to the empirical survival function.",
+  "fields": {
+   "X": "duration",
+   "Y": "event"
+  },
+  "csv": "kaplan-meier.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 104,
+  "bins": 18
+ },
+ "g105": {
+  "src": "MUHSIC vowels",
+  "prep": "Concatenate the first 18 durations in file order. Use the running total as the end and subtract duration for the start. This is a constructed sequence in seconds.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "start",
+   "End": "end"
+  },
+  "csv": "timeline.csv",
+  "rows": 18,
+  "reverse": false,
+  "dim3": false,
+  "kind": 105,
+  "bins": 18
+ },
+ "g106": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 106,
+  "bins": 22
+ },
+ "g107": {
+  "src": "MUHSIC vowels",
+  "prep": "Center F2 and F1. Convert the pair to an angle in degrees and the distance from the center.",
+  "fields": {
+   "X": "angle",
+   "Y": "distance"
+  },
+  "csv": "polar-scatter.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 107,
+  "bins": 18
+ },
+ "g108": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add a positive vertical drift of |min(v)| + 0.1 so traces cross the grid.",
+  "fields": {
+   "X": "F2",
+   "Y": "F1",
+   "U": "u",
+   "V": "up"
+  },
+  "csv": "quiver.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": false,
+  "kind": 108,
+  "bins": 18
+ },
+ "g109": {
+  "src": "MUHSIC vowels",
+  "prep": "Code IY as 1 and other tokens as 0. Use F2 as a ranking score. This example reuses the sample and cannot estimate performance on new speakers. Predict 1 when F2 is at least 2100 Hz and leave the optional count blank.",
+  "fields": {
+   "X": "observed",
+   "Predicted class": "prediction"
+  },
+  "csv": "confusion-matrix.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 109,
+  "bins": 18
+ },
+ "g110": {
+  "src": "MUHSIC vowels",
+  "prep": "Compute one mean F1 per vowel with a separate 95% Student t interval. Treat the intervals as a layout exercise when speakers repeat.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "mean",
+   "Lower limit": "lower",
+   "Upper limit": "upper"
+  },
+  "csv": "forest-plot.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 110,
+  "bins": 18
+ },
+ "g111": {
+  "src": "MUHSIC vowels",
+  "prep": "Concatenate the first 18 durations in file order. Use the running total as the end and subtract duration for the start. This is a constructed sequence in seconds.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "start",
+   "End": "end"
+  },
+  "csv": "timeline.csv",
+  "rows": 18,
+  "reverse": false,
+  "dim3": false,
+  "kind": 111,
+  "bins": 18
+ },
+ "g112": {
+  "src": "MUHSIC vowels",
+  "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
+  "fields": {
+   "X": "phoneme",
+   "Y": "tokens"
+  },
+  "csv": "funnel.csv",
+  "rows": 5,
+  "reverse": false,
+  "dim3": false,
+  "kind": 112,
+  "bins": 18
+ },
+ "g113": {
+  "src": "MUHSIC vowels",
+  "prep": "Convert duration to milliseconds for a third positive coordinate. These mixed units illustrate the geometry only. Use comparable parts for a substantive composition.",
+  "fields": {
+   "X": "f1_50",
+   "Y": "f2_50",
+   "C": "ms"
+  },
+  "csv": "ternary.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 113,
+  "bins": 18
+ },
+ "g114": {
+  "src": "MUHSIC vowels",
+  "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
+  "fields": {
+   "X": "a",
+   "Y": "b",
+   "Z": "height"
+  },
+  "csv": "3d-surface.csv",
+  "rows": 225,
+  "reverse": false,
+  "dim3": true,
+  "kind": 114,
+  "bins": 18
+ },
+ "g115": {
+  "src": "MUHSIC vowels",
+  "prep": "Number the sample rows from day zero in file order. This constructed calendar shows how the display wraps across weeks.",
+  "fields": {
+   "X": "day",
+   "Y": "f1_50"
+  },
+  "csv": "calendar-heatmap.csv",
+  "rows": 757,
+  "reverse": false,
+  "dim3": false,
+  "kind": 115,
+  "bins": 18
+ },
+ "g116": {
+  "src": "Washington map",
+  "prep": "Group complete locations into one-degree squares by flooring both coordinates. Load the companion GeoJSON under Axes, then join cell to id. Each square represents one occupied grid cell.",
+  "fields": {
+   "X": "cell",
+   "Y": "mean_raising",
+   "Second measure": "places"
+  },
+  "csv": "bivariate-map.csv",
+  "rows": 27,
+  "reverse": false,
+  "dim3": false,
+  "kind": 116,
+  "bins": 18
+ },
+ "l0": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Color by group": "phoneme"
+  },
+  "csv": "scatter.csv",
+  "rows": 757,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l1": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Color by group": "phoneme"
+  },
+  "csv": "scatter.csv",
+  "rows": 757,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l2": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l3": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement.",
+  "fields": {
+   "X": "time",
+   "Y": "F2"
+  },
+  "csv": "layer-local-linear-smooth.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l4": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l5": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l6": {
+  "src": "MUHSIC vowels",
+  "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50"
+  },
+  "csv": "density-contours.csv",
+  "rows": 757,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l7": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement.",
+  "fields": {
+   "X": "time",
+   "Y": "F2"
+  },
+  "csv": "layer-local-linear-smooth.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l8": {
+  "src": "MUHSIC vowels",
+  "prep": "Convert duration to milliseconds, keep values below 400 ms and round a second copy to the nearest 100 ms.",
+  "fields": {
+   "X": "ms",
+   "Y": "rounded"
+  },
+  "csv": "layer-identity-line.csv",
+  "rows": 715,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l9": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement.",
+  "fields": {
+   "X": "time",
+   "Y": "F2"
+  },
+  "csv": "layer-local-linear-smooth.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l10": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement.",
+  "fields": {
+   "X": "time",
+   "Y": "F2"
+  },
+  "csv": "layer-local-linear-smooth.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l11": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Take the mean F2 of laterals within windows of 50 time units, retaining windows with at least three observations.",
+  "fields": {
+   "X": "window",
+   "Y": "mean"
+  },
+  "csv": "layer-connect-points.csv",
+  "rows": 18,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l12": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Use rhotic F2 means for windows of 50 with at least three measurements.",
+  "fields": {
+   "X": "window",
+   "Y": "mean"
+  },
+  "csv": "layer-points.csv",
+  "rows": 17,
+  "reverse": false,
+  "dim3": false,
+  "kind": 1,
+  "bins": 18
+ },
+ "l13": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement. Round time to the nearest 50 so the layer can summarize repeated observations.",
+  "fields": {
+   "X": "window",
+   "Y": "F2"
+  },
+  "csv": "layer-median-by-x.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l14": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement.",
+  "fields": {
+   "X": "time",
+   "Y": "F2"
+  },
+  "csv": "layer-local-linear-smooth.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l15": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement.",
+  "fields": {
+   "X": "time",
+   "Y": "F2"
+  },
+  "csv": "layer-local-linear-smooth.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l16": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement. Round time to the nearest 50 so the layer can summarize repeated observations.",
+  "fields": {
+   "X": "window",
+   "Y": "F2"
+  },
+  "csv": "layer-median-by-x.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l17": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement. Round time to the nearest 50 so the layer can summarize repeated observations.",
+  "fields": {
+   "X": "window",
+   "Y": "F2"
+  },
+  "csv": "layer-median-by-x.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l18": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement. Round time to the nearest 50 so the layer can summarize repeated observations.",
+  "fields": {
+   "X": "window",
+   "Y": "F2"
+  },
+  "csv": "layer-median-by-x.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l19": {
+  "src": "Venezuelan liquid trajectories",
+  "prep": "Filter to lateral tokens. Each dot is one time and F2 measurement.",
+  "fields": {
+   "X": "time",
+   "Y": "F2"
+  },
+  "csv": "layer-local-linear-smooth.csv",
+  "rows": 485,
+  "reverse": false,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l20": {
+  "src": "MUHSIC vowels",
+  "prep": "Keep the first 28 observations per vowel through 300 ms to inspect individual hull edges.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Color by group": "phoneme"
+  },
+  "csv": "layer-convex-hull.csv",
+  "rows": 140,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ },
+ "l21": {
+  "src": "MUHSIC vowels",
+  "prep": "Take the mean F1 and F2 for each phoneme and keep its name alongside the pair.",
+  "fields": {
+   "X": "f2_50",
+   "Y": "f1_50",
+   "Text from column": "phoneme"
+  },
+  "csv": "layer-text-from-column.csv",
+  "rows": 5,
+  "reverse": true,
+  "dim3": false,
+  "kind": 0,
+  "bins": 18
+ }
+}

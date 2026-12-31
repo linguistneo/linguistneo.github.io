@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtering internals · LingSheets · Linguist Neo</title><meta name="description" content="Trace projection caches, predicate evaluation, storage and repeated queries."><meta name="theme-color" content="#0a473a">
+<link rel="icon" href="/assets/icons/LingSheets.png"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap mainnav"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><nav id="primary" aria-label="Main"><a href="/">Home</a><a href="/lingsheets/" aria-current="page">LingSheets</a><a href="/lingwrite/">LingWrite</a><a href="/acousticslab/">AcousticsLab</a></nav><a class="github" href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a><button aria-label="Menu" aria-expanded="false" aria-controls="primary" class="nav-trigger"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#menu"/></svg></button></div></header><div class="sub"><div class="wrap"><a href="/lingsheets/" class="product"><img class="appicon" alt="" width="56" height="56" src="/assets/icons/LingSheets.png">LingSheets</a><nav aria-label="LingSheets"><a href="/lingsheets/">Overview</a><a href="/lingsheets/documentation/">Documentation</a><a href="/lingsheets/performance/" aria-current="page">Performance</a></nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox"><form method="dialog"><label><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><input type="search" autofocus autocomplete="off" aria-label="Search LingSheets" placeholder="Search LingSheets…"></label><button aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#x"/></svg></button></form><div id="matches"></div></dialog><main id="main"><div class="docs-layout"><button class="show-nav" aria-controls="chapters" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#panel-left"/></svg> Browse chapters <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></button><aside id="chapters"><nav aria-label="Chapters"><a href="/lingsheets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>LingSheets overview</a><div class="navheading">Documentation</div><a href="/lingsheets/documentation/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#book-open"/></svg>Documentation</a><details ><summary><a  href="/lingsheets/documentation/basic-operations/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#table-2"/></svg>Basic operations</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/basic-operations/open-a-practice-workbook/">Open a practice workbook</a><a  href="/lingsheets/documentation/basic-operations/duplicate-a-sheet-or-workbook/">Duplicate a sheet or workbook</a><a  href="/lingsheets/documentation/basic-operations/select-edit-and-move-cells/">Select, edit and move cells</a><a  href="/lingsheets/documentation/basic-operations/change-fonts-and-colors/">Change fonts and colors</a><a  href="/lingsheets/documentation/basic-operations/copy-paste-and-fill/">Copy, paste and fill</a><a  href="/lingsheets/documentation/basic-operations/rows-columns-and-frozen-headers/">Rows, columns and frozen headers</a><a  href="/lingsheets/documentation/basic-operations/write-a-formula/">Write a formula</a><a  href="/lingsheets/documentation/basic-operations/find-and-replace/">Find and replace</a><a  href="/lingsheets/documentation/basic-operations/ipa-comments-and-images/">IPA, comments and images</a><a  href="/lingsheets/documentation/basic-operations/save-and-recover/">Save, undo and recover</a><a  href="/lingsheets/documentation/basic-operations/shortcuts/">Grid and keyboard reference</a><a  href="/lingsheets/documentation/basic-operations/formulas/">Formula reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/data-and-filtering/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#filter"/></svg>Data and filtering</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/data-and-filtering/column-filters/">Filter from a heading</a><a  href="/lingsheets/documentation/data-and-filtering/advanced-filters/">Combine and save filters</a><a  href="/lingsheets/documentation/data-and-filtering/regex/">Regular expressions</a><a  href="/lingsheets/documentation/data-and-filtering/variables/">Inspect variables</a><a  href="/lingsheets/documentation/data-and-filtering/dropdowns/">Category dropdowns</a><a  href="/lingsheets/documentation/data-and-filtering/recode/">Create and recode columns</a><a  href="/lingsheets/documentation/data-and-filtering/join/">Join two tables</a><a  href="/lingsheets/documentation/data-and-filtering/reshape/">Reshape formant tracks</a><a  href="/lingsheets/documentation/data-and-filtering/parquet/">Import a Parquet slice</a><a  href="/lingsheets/documentation/data-and-filtering/what-if/">What-if analysis</a><a  href="/lingsheets/documentation/data-and-filtering/reference/">Data and workflow reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/lingblocks/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#workflow"/></svg>LingBlocks</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/lingblocks/first-workflow/">Build your first workflow</a><a  href="/lingsheets/documentation/lingblocks/inspect/">Inspect before and after</a><a  href="/lingsheets/documentation/lingblocks/export-rust/">Export reproducible Rust</a><a  href="/lingsheets/documentation/lingblocks/replay/">Apply to another workbook</a><a  href="/lingsheets/documentation/lingblocks/history/">History and backups</a><a  href="/lingsheets/documentation/lingblocks/study/">Reproduce a vowel study</a></div></details><details ><summary><a  href="/lingsheets/documentation/sharing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#share-2"/></svg>Sharing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/sharing/host-and-join/">Host or join a sheet</a><a  href="/lingsheets/documentation/sharing/cursors/">Cursors and connections</a><a  href="/lingsheets/documentation/sharing/permissions/">Permissions and protected ranges</a><a  href="/lingsheets/documentation/sharing/exports/">Share an extract or figure</a></div></details><details ><summary><a  href="/lingsheets/documentation/graphing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chart-scatter"/></svg>Graphing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/graphing/#catalog">Graph gallery</a><a href="/lingsheets/documentation/graphing/#statistical-layers">Statistical layers</a><a href="/lingsheets/documentation/graphing/#marks-guides">Marks &amp; guides</a><a  href="/lingsheets/documentation/graphing/editor/">Make a graph</a><a  href="/lingsheets/documentation/graphing/vowels/">Vowel plots</a><a  href="/lingsheets/documentation/graphing/style/">Colors and axes</a><a  href="/lingsheets/documentation/graphing/maps/">Maps and projections</a><a  href="/lingsheets/documentation/graphing/sampling/">Rows and sampling</a><a  href="/lingsheets/documentation/graphing/export/">Animation and export</a><a  href="/lingsheets/documentation/graphing/templates/">Templates and reports</a><a  href="/lingsheets/documentation/graphing/reference/">Graph editor reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/statistics/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#sigma"/></svg>Statistics</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/statistics/#catalog">Method finder</a><a  href="/lingsheets/documentation/statistics/worked-example/">Fit and check a model</a><a  href="/lingsheets/documentation/statistics/settings/">Test settings and result tables</a><a  href="/lingsheets/documentation/statistics/comparisons/">Comparisons and effect sizes</a><a  href="/lingsheets/documentation/statistics/equations/">Diagnostics and equations</a><a  href="/lingsheets/documentation/statistics/table-notes/">How the tables are calculated</a><a  href="/lingsheets/documentation/statistics/reference/">Statistical methods reference</a><a  href="/lingsheets/documentation/statistics/classical/">Classical tests and tables</a><a  href="/lingsheets/documentation/statistics/procedures/">Mixed models and trajectories</a><a  href="/lingsheets/documentation/statistics/inference/">Estimation and inference</a><a  href="/lingsheets/documentation/statistics/projects/">Results and analysis projects</a><a  href="/lingsheets/documentation/statistics/machine-learning/">Machine learning</a><a  href="/lingsheets/documentation/statistics/validation/">Validation record</a></div></details><details ><summary><a  href="/lingsheets/documentation/configuration/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#settings-2"/></svg>Configuration</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/configuration/appearance/">Appearance and layout</a><a  href="/lingsheets/documentation/configuration/files/">Files and recovery</a><a  href="/lingsheets/documentation/configuration/working-directories/">Projects and working directories</a><a  href="/lingsheets/documentation/configuration/global-options/">Shortcuts and global options</a><a  href="/lingsheets/documentation/configuration/hardware/">CPU, GPU and NPU settings</a><a  href="/lingsheets/documentation/configuration/user-guide/">Desktop user guide</a></div></details><div class="navheading">Performance</div><a href="/lingsheets/performance/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#gauge"/></svg>Performance</a><a class="indent" href="/lingsheets/performance/benchmarks/" >Benchmark methods and trials</a><a class="indent" href="/lingsheets/performance/filtering/" aria-current="page">Filtering internals</a><a class="indent" href="/lingsheets/performance/training/" >Training benchmarks</a><a class="indent" href="/lingsheets/performance/hardware/" >Memory and processor settings</a><div class="version">LingSheets 1.21.0</div></nav></aside><article><div class="crumbs"><a href="/lingsheets/">LingSheets</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/performance/">Performance</a></div><h1>Filtering internals</h1><p class="lede">Trace projection caches, predicate evaluation, storage and repeated queries.</p><details class="toc"><summary>On this page</summary><a href="#what-made-data.table-fast">What made data.table fast</a><a href="#what-changed-in-rust">What changed in Rust</a><a href="#measurements">Measurements</a><a href="#how-to-repeat-the-comparison">How to repeat the comparison</a><a href="#follow-up-work">Follow-up work</a></details><div class="prose"><p>December 24, 2026 · 1.6.2-dev · Linux x86-64</p>
+<p><strong>Historical measurements.</strong> This study covers <a href="https://github.com/linguistneo/LingSheets/commit/68b8aa28a77aa83cc85d265da48e575115044b1f5f48269450b7f7e8d1d8d4b8">the earlier build</a>. It predates the <a href="/lingsheets/documentation/lingblocks/study/">shared column reader and workflow tests</a>.</p>
+<p><a href="/lingsheets/documentation/data-and-filtering/reference/#performance-when-adjusting-a-filter">Using filters</a> · <a href="/lingsheets/performance/benchmarks/">Earlier benchmark</a> · <a href="/lingsheets/documentation/statistics/validation/">Tests</a> · <a href="https://github.com/linguistneo/LingSheets/blob/main/src/screen/numeric.rs">Source</a></p>
+<p><strong>Repeated three-column filtering fell from 142.75 ms to 1.17 ms</strong> on the same machine with disk-backed temporary files. The same data.table expression took 9.09 ms. This is a 122× improvement over the preceding LingSheets build and 7.8× faster than the R comparison for this particular adjustment. The <a href="/lingsheets/performance/benchmarks/#filtering-an-open-million-row-spreadsheet">December 23 measurements</a> were taken separately.</p>
+<p><strong>The first use still matters.</strong> In a short session of eight selections on already-open data, data.table finished sooner. LingSheets paid for building the temporary numeric columns once, then won on the individual changes. The advantage was smaller on unsorted decimal data, where all three cutoffs changed at once.</p>
+<h2 id="what-made-data.table-fast">What made data.table fast</h2>
+<p>The <a href="/lingsheets/performance/benchmarks/#filtering-an-open-million-row-spreadsheet">original comparison</a> measured 113.15 ms in LingSheets and 6.77 ms in data.table. Those were repeated selections on an open file. The CSV was sorted by ID, but F1, F2 and duration cycled through different ranges. Most blocks contained both matches and nonmatches, so the existing single-column min/max summaries could not resolve this condition.</p>
+<p>The diagnostic run used R 4.5.0 and data.table 1.17.0. On the integer fixture, <a href="https://rdatatable.gitlab.io/data.table/reference/fread.html">fread</a> returned integer vectors for all three measurements. Executing <code>d[f1 &gt;= 600 &amp; f2 &lt; 2200 &amp; duration &gt;= 75, which = TRUE]</code> returned 250,000 row IDs. Both <code>indices(d)</code> and <code>key(d)</code> remained empty. With verbose diagnostics enabled, a control query using <code>f1 == 612 &amp; f2 == 1712</code> created an index and reported optimized subsetting. This agrees with <a href="https://rdatatable.gitlab.io/data.table/reference/datatable-optimize.html">data.table's optimizer documentation</a>. Automatic indexed subsetting covers equality and membership. These range comparisons take the vector path.</p>
+<p>That distinction matters. R already has the three typed vectors, applies <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Comparison.html">vector comparisons</a> and <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html">elementwise AND</a>, then returns <a href="https://rdatatable.gitlab.io/data.table/reference/data.table.html">row numbers</a>. The previous LingSheets code already used SIMD for comparisons. It still had to read row locations and records, locate each field and convert text to numbers on every pass.</p>
+<h2 id="what-changed-in-rust">What changed in Rust</h2>
+<ol type="1">
+<li><strong>Parse selected values once.</strong> Workers extract the requested fields in column order from each row. A page containing only values that round-trip through a signed 16-bit integer uses two bytes per value. Other pages use eight-byte floating point. Fractional thresholds on packed pages retain their full precision.</li>
+<li><strong>Reuse unchanged comparisons.</strong> Each column has its own temporary file and one match bit per row. A second bitmap is allocated only when spreadsheet evaluation is needed. Adjusting F1 reads the F1 pages while reusing the other two conditions. Changing all the bounds still avoids CSV parsing.</li>
+<li><strong>Combine 64 rows at a time.</strong> AND, OR and NOT respect the original evaluation order. The formula engine handles deferred rows only if the earlier conditions leave them active. Each call emits a fresh ordered list of matching IDs, even when every comparison is reused.</li>
+<li><strong>Discard stale data.</strong> The underlying sheet owns one temporary set of columns. Row writes, shrinking and replacing the backing source invalidate it. A changed header setting or different set of columns prevents reuse. Filtering a reordered subset uses the original streaming path. A failed scratch read or write falls back to the source. Cancellation leaves the previous view intact.</li>
+</ol>
+<p>The <a href="/lingsheets/documentation/data-and-filtering/reference/#performance-when-adjusting-a-filter">eligibility and memory limits</a> apply only to this acceleration. It requires distinct columns and comparisons to numeric constants. General formulas, arithmetic between columns and regexes still use the previous evaluator. The optimization has no effect on the workbook format. Generated workbook replays include the same Rust module.</p>
+<h2 id="measurements">Measurements</h2>
+<p>Times are medians in milliseconds. <strong>First</strong> includes selection setup on a sheet already open. <strong>Change</strong> measures one adjustment after that. <strong>All eight</strong> sums the initial selection and seven adjustments within each session, then takes the median of those totals. Medians of sums can differ from sums of medians. The last column is the median peak resident memory of the entire selection process, including import and validation. The integer process also runs the single-column ID test before the compound filter.</p>
+<h3 id="temporary-files-on-disk">Temporary files on disk</h3>
+<p>Temporary storage used an ext4 filesystem on a virtual disk. The OS could cache those pages. <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/1.6.2-dev-disk.csv">Individual selections</a> · <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/1.6.2-dev-disk-process.csv">Process measurements</a></p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Measurements</th>
+<th>Engine</th>
+<th style="text-align: right;">First (ms)</th>
+<th style="text-align: right;">Change (ms)</th>
+<th style="text-align: right;">95th percentile of changes (ms)</th>
+<th style="text-align: right;">All eight (ms)</th>
+<th style="text-align: right;">Peak RSS (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Integers, one new cutoff</td>
+<td>LingSheets before</td>
+<td style="text-align: right;">149.40</td>
+<td style="text-align: right;">142.75</td>
+<td style="text-align: right;">314.56</td>
+<td style="text-align: right;">1,202.36</td>
+<td style="text-align: right;">10.88</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LingSheets after</td>
+<td style="text-align: right;">146.83</td>
+<td style="text-align: right;"><strong>1.17</strong></td>
+<td style="text-align: right;">1.72</td>
+<td style="text-align: right;">156.47</td>
+<td style="text-align: right;">12.21</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>R + data.table</td>
+<td style="text-align: right;">17.38</td>
+<td style="text-align: right;">9.09</td>
+<td style="text-align: right;">12.91</td>
+<td style="text-align: right;">80.46</td>
+<td style="text-align: right;">146.99</td>
+</tr>
+<tr class="even">
+<td>Decimals, three new cutoffs</td>
+<td>LingSheets before</td>
+<td style="text-align: right;">298.87</td>
+<td style="text-align: right;">186.98</td>
+<td style="text-align: right;">467.18</td>
+<td style="text-align: right;">1,782.08</td>
+<td style="text-align: right;">12.09</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LingSheets after</td>
+<td style="text-align: right;">182.88</td>
+<td style="text-align: right;"><strong>6.92</strong></td>
+<td style="text-align: right;">54.65</td>
+<td style="text-align: right;">275.38</td>
+<td style="text-align: right;">13.16</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>R + data.table</td>
+<td style="text-align: right;">59.01</td>
+<td style="text-align: right;">20.64</td>
+<td style="text-align: right;">37.55</td>
+<td style="text-align: right;">233.65</td>
+<td style="text-align: right;">157.77</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 42 integer adjustments took under 2.2 ms with the new code. Changing every cutoff on the decimal data was about three times as fast at the median as data.table, but its slowest changes took longer. The largest was 100.92 ms. Shared-host measurements varied enough that small differences in first-use time should be treated cautiously.</p>
+<p>Total process CPU for the integer test, including opening, both selection sequences and row-ID verification, fell from 3.30 to 1.00 seconds. The decimal test fell from 6.14 to 1.98 CPU seconds. The CPU comparisons here are between the two Rust builds with the same verification work.</p>
+<h3 id="default-temporary-folder-on-this-linux-host">Default temporary folder on this Linux host</h3>
+<p>Here the system put temporary files on a RAM-backed filesystem. This is a separate run of the same tests. <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/1.6.2-dev-repeat.csv">Individual selections</a> · <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/1.6.2-dev-repeat-process.csv">Process measurements</a></p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Measurements</th>
+<th>Engine</th>
+<th style="text-align: right;">First (ms)</th>
+<th style="text-align: right;">Change (ms)</th>
+<th style="text-align: right;">95th percentile of changes (ms)</th>
+<th style="text-align: right;">All eight (ms)</th>
+<th style="text-align: right;">Peak RSS (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Integers, one new cutoff</td>
+<td>LingSheets before</td>
+<td style="text-align: right;">205.13</td>
+<td style="text-align: right;">144.59</td>
+<td style="text-align: right;">380.03</td>
+<td style="text-align: right;">1,550.09</td>
+<td style="text-align: right;">10.71</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LingSheets after</td>
+<td style="text-align: right;">161.53</td>
+<td style="text-align: right;"><strong>1.79</strong></td>
+<td style="text-align: right;">2.71</td>
+<td style="text-align: right;">171.72</td>
+<td style="text-align: right;">12.04</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>R + data.table</td>
+<td style="text-align: right;">25.62</td>
+<td style="text-align: right;">9.23</td>
+<td style="text-align: right;">14.85</td>
+<td style="text-align: right;">87.94</td>
+<td style="text-align: right;">147.04</td>
+</tr>
+<tr class="even">
+<td>Decimals, three new cutoffs</td>
+<td>LingSheets before</td>
+<td style="text-align: right;">214.47</td>
+<td style="text-align: right;">287.05</td>
+<td style="text-align: right;">488.49</td>
+<td style="text-align: right;">2,174.74</td>
+<td style="text-align: right;">12.04</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LingSheets after</td>
+<td style="text-align: right;">220.55</td>
+<td style="text-align: right;"><strong>9.91</strong></td>
+<td style="text-align: right;">209.17</td>
+<td style="text-align: right;">514.79</td>
+<td style="text-align: right;">13.14</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>R + data.table</td>
+<td style="text-align: right;">55.19</td>
+<td style="text-align: right;">21.86</td>
+<td style="text-align: right;">44.49</td>
+<td style="text-align: right;">238.17</td>
+<td style="text-align: right;">157.81</td>
+</tr>
+</tbody>
+</table></div>
+<p>The decimal test had substantial latency spikes. Three of 42 changes in the new engine took more than 200 ms, with one reaching 515 ms. These results do not establish a hard latency bound.</p>
+<h3 id="memory-and-temporary-storage">Memory and temporary storage</h3>
+<p>Peak RSS is process memory. It excludes temporary files, RAM used by the filesystem and the operating system's file cache. The original row directory and the output list of row IDs remain disk-backed in both LingSheets builds. The new projection adds 6,000,000 bytes of temporary values for the integer fixture and 24,195,072 bytes for the decimal fixture, including padding. Those counts follow from the page lengths and the two- or eight-byte encoding. The two all-finite fixtures need 375,000 and 378,048 bytes of comparison bits respectively, plus capacity, metadata and temporary work buffers. The cap is per sheet. Temporary files disappear when the projection is discarded.</p>
+<h3 id="controls">Controls</h3>
+<p><strong>Giving R the same opportunity to reuse work.</strong> A <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/1.6.2-dev-data-table.csv">separate R check</a> used integer literals throughout. The median for <code>d[f1 &gt;= value &amp; f2 &lt; 2200L &amp; duration &gt;= 75L, which = TRUE]</code> was 8.13 ms. Precomputing <code>fixed = d$f2 &lt; 2200L &amp; d$duration &gt;= 75L</code> once, then timing <code>d[f1 &gt;= value &amp; fixed, which = TRUE]</code>, cut that to <strong>3.91 ms</strong>. This narrows the gap. LingSheets applies the reuse automatically. Each of six measured sessions alternated the order of these variants across cutoffs. The warm-up session and each session's first cutoff were excluded.</p>
+<p><strong>Single-column ID.</strong> With disk-backed temporary storage, the median changed from 2.38 to 2.28 ms for repeated adjustments. With the default RAM-backed directory it changed from 2.21 to 2.19 ms. This path continues to use min/max summaries.</p>
+<p><strong>File round trips.</strong> The six-session comparison was noisy. For example, on ext4, median filter-and-export time went from 0.254 s to 0.447 s. To investigate that difference, a <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/1.6.2-dev-export-pairs.csv">paired follow-up</a> ran the two LingSheets builds back-to-back, alternating which went first. Each row summarizes 12 pairs after one excluded warm-up pair. Both workflows opened and exported the one-million-row file. The filter kept 950,000 rows using <code>id &gt; 50000</code>. Every output matched byte for byte.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Temporary storage</th>
+<th>Task</th>
+<th style="text-align: right;">Before (s)</th>
+<th style="text-align: right;">After (s)</th>
+<th style="text-align: right;">CPU before → after (s)</th>
+<th style="text-align: right;">Peak RSS before → after (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ext4</td>
+<td>Export</td>
+<td style="text-align: right;">0.119</td>
+<td style="text-align: right;">0.122</td>
+<td style="text-align: right;">0.163 → 0.167</td>
+<td style="text-align: right;">9.92 → 10.11</td>
+</tr>
+<tr class="even">
+<td>ext4</td>
+<td>Filter and export</td>
+<td style="text-align: right;">0.289</td>
+<td style="text-align: right;">0.288</td>
+<td style="text-align: right;">0.457 → 0.457</td>
+<td style="text-align: right;">10.98 → 11.42</td>
+</tr>
+<tr class="odd">
+<td>tmpfs</td>
+<td>Export</td>
+<td style="text-align: right;">0.146</td>
+<td style="text-align: right;">0.137</td>
+<td style="text-align: right;">0.181 → 0.182</td>
+<td style="text-align: right;">9.88 → 10.14</td>
+</tr>
+<tr class="even">
+<td>tmpfs</td>
+<td>Filter and export</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">0.271</td>
+<td style="text-align: right;">0.397 → 0.446</td>
+<td style="text-align: right;">10.92 → 11.30</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ext4 follow-up showed little change. Filter and export with tmpfs was slower at the median. Neither export task uses the new multi-column projection. The timings do not demonstrate a general speedup for file operations, and the variability warrants further testing on target hardware.</p>
+<p><strong>Memory pressure.</strong> With the process limited to 256 MiB of virtual address space (<code>ulimit -v 262144</code>) and temporary files on ext4, both million-row tests passed all row checks. One run measured 1.21 ms per integer change at 11.86 MiB peak RSS and 6.98 ms per decimal change at 13.31 MiB peak RSS.</p>
+<p>A <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/1.6.2-dev-wide-pairs.csv">second memory check</a> used the <a href="/lingsheets/performance/benchmarks/">1.23 GB fixture</a> under that same 256 MiB limit, with the release CLI and ext4 temporary files. Each condition ran in six alternating pairs after a warm-up pair. Every row count matched. The very wide input triggered the streaming fallback. The arithmetic filter also uses the ordinary path.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>CLI filter</th>
+<th style="text-align: right;">Matching rows</th>
+<th style="text-align: right;">Median time before → after (s)</th>
+<th style="text-align: right;">Median peak RSS before → after (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AND(B&gt;=500;C&lt;2200)</code></td>
+<td style="text-align: right;">600,000</td>
+<td style="text-align: right;">0.757 → 0.725</td>
+<td style="text-align: right;">9.60 → 10.48</td>
+</tr>
+<tr class="even">
+<td><code>AND(B&gt;=500;C/B&gt;2.5)</code></td>
+<td style="text-align: right;">760,800</td>
+<td style="text-align: right;">0.728 → 0.838</td>
+<td style="text-align: right;">10.84 → 11.72</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second filter had a slower median. The mixed control results make it important to keep checking ordinary scans separately from repeated numeric filters.</p>
+<h2 id="how-to-repeat-the-comparison">How to repeat the comparison</h2>
+<p>The environment was Debian 13 on an AMD EPYC 9V74 virtual machine with nine visible CPUs and roughly 9.7 GiB RAM. The Rust build used 1.100.1 in release mode with the locked dependencies. R 4.5.0 used data.table 1.17.0 with its default four threads. Thread counts describe the configuration, not the implementation of every comparison. The host was shared, file caches were warm and no other builds ran during the measurements.</p>
+<p>The earlier engine is <a href="https://github.com/linguistneo/LingSheets/commit/f1349eb41f939e7cd291e1f50b24593c4e5313a5f2a650ef88e493f35c78ba44">f1349eb</a> with only the decimal measurement function added to its test binary. Use the <a href="https://github.com/linguistneo/LingSheets/blob/main/benchmarks/fixtures.rs">fixture generator</a> and <a href="https://github.com/linguistneo/LingSheets/blob/main/src/main.rs">timed tests</a> in this revision. Each selection test opens its CSV once and measures construction of the row order. File import, validation, export, GUI work and startup are outside the selection timer.</p>
+<pre class="bash"><code>rustc --edition 2024 -O benchmarks/fixtures.rs -o fixtures
+./fixtures 1m tokens.csv
+./fixtures decimal decimal.csv
+LS_BENCH_SELECTION=&quot;$PWD/tokens.csv&quot; cargo test --release --locked csv_selection_benchmark -- --exact --nocapture
+LS_BENCH_DECIMAL=&quot;$PWD/decimal.csv&quot; cargo test --release --locked csv_decimal_benchmark -- --exact --nocapture</code></pre>
+<p>The integer fixture has <a href="/lingsheets/performance/benchmarks/#reproducing-the-tasks">the same checksum as before</a>. The decimal fixture contains one million unsorted synthetic measurements with three fractional digits in each of three columns. Its 38,506,095 bytes have SHA-256 <code>fc6cb2960c3c4ed56ec6bf49b82ba612ff70b0995584a724dae1d2dc7fe122ac</code>. The generator refuses to overwrite an existing file.</p>
+<p>For R, use a fresh process for each file. Read it with <code>d = data.table::fread(path)</code> after loading data.table. For each row below, run <code>k</code> from 0 through 7, collecting garbage before the timer and validating after it. Use integer <code>k</code> and integer arithmetic for the ID and F1 cutoffs on the first file. The ID sequence precedes the compound sequence in the same process. The decimal benchmark uses its own process.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Expression to time with <code>which = TRUE</code></th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>tokens.csv</td>
+<td><code>d[id &gt; cutoff, which = TRUE]</code></td>
+<td><code>cutoff = 50000L + 1000L * k</code></td>
+</tr>
+<tr class="even">
+<td>tokens.csv</td>
+<td><code>d[f1 &gt;= lo &amp; f2 &lt; 2200 &amp; duration &gt;= 75, which = TRUE]</code></td>
+<td><code>lo = 600L + 5L * k</code></td>
+</tr>
+<tr class="odd">
+<td>decimal.csv</td>
+<td><code>d[f1 &gt;= lo &amp; f2 &lt; hi &amp; duration &gt;= mn, which = TRUE]</code></td>
+<td><code>lo = 600.125 + 5*k</code>, <code>hi = 2200.625 - 7*k</code>, <code>mn = 75.375 + 2*k</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every ID was checked, including order and selection length. LingSheets used the generator rules for the integer file and an independent sequential CSV reader for the decimal file. R compared against <code>which()</code> on the source columns. The two engines use different validators, so whole-process CPU time including validation is unsuitable for comparing selection speed.</p>
+<p>For the disk batch, set <code>TMPDIR</code> to a directory on ext4 for both engines. The other batch used the host default of <code>/tmp</code> on tmpfs. Each batch starts with an excluded warm-up session (session 0 in the logs). Sessions 1 through 6 use all six engine orders. Each engine starts a fresh process for each workload. The first call is change 0. Repeated results pool changes 1–7 across the six sessions. The 95th percentile uses the nearest rank. Whole-process wall time, CPU and peak resident set size were measured with a Rust launcher using Linux <code>wait4</code>. Round trips use the <a href="/lingsheets/performance/benchmarks/#what-each-measurement-covers">same tasks as before</a>. File comparisons checked every row and field, allowing equivalent CSV quoting. Synthetic timings do not predict performance on Windows ARM64, a cold disk, a different machine or a different mix of formulas and missing data.</p>
+<h2 id="follow-up-work">Follow-up work</h2>
+<p>The <a href="/lingsheets/documentation/lingblocks/study/">workflow guide</a> describes the subsequent changes to initial scans, dictionary coding and sharing measurements across filters, regression and plotting. The next performance comparison should measure the complete workflow alongside initial and repeated selection costs. The previous numbers above apply only to the builds used in this study.</p>
+<p class="access">Links to the app’s source files and releases require GitHub repository access.</p></div><nav class="neighbors"><a href="/lingsheets/performance/benchmarks/"><small>Previous</small><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-left"/></svg> Benchmark methods and trials</a><a href="/lingsheets/performance/training/"><small>Next</small>Training benchmarks <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-right"/></svg></a></nav></article></div></main>
+<footer><div class="wrap"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><a href="/lingsheets/documentation/">Documentation</a><a href="/lingsheets/performance/">Performance</a><a href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg> GitHub</a></div></footer></body></html>

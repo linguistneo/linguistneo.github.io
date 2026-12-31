@@ -1,0 +1,290 @@
+"""Compile ordinary, deep-linkable pages. No runtime server or GitHub API needed."""
+
+import hashlib
+import html
+import json
+import re
+import subprocess
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from html import escape as esc
+from pathlib import Path
+
+from catalog import root, slug
+from chapters import category, gallery, nav, pages, refs, sequence
+from ui import (
+    btn,
+    docs,
+    emit,
+    git,
+    graph,
+    home,
+    ico,
+    ls,
+    overview,
+    perf,
+    sections,
+    statistics,
+)
+
+cache = root / ".cache/pandoc"
+cache.mkdir(exist_ok=True, parents=True)
+
+
+def markdown(s):
+    if not s:
+        return ""
+    # Keep raw visual components independent of Markdown parsing and heading IDs.
+    s = re.sub(r"{\\rm ([\w ]+)}", r"{\\mathrm{\1}}", s)
+    components = []
+
+    def stash(m):
+        components.append(m[0])
+        return "\n\n<!--component" + str(len(components) - 1) + "-->\n\n"
+
+    s = re.sub(r"^<(?:div|figure|a)\b.*?(?=\n\s*\n|\Z)", stash, s, flags=re.M | re.S)
+    # Markdown math cells can contain literal pipes. Pandoc handles the ordinary tables.
+    cmd = [
+        "pandoc",
+        "--from=markdown+tex_math_dollars+pipe_tables-smart-implicit_figures-markdown_in_html_blocks",
+        "--mathml",
+        "--no-highlight",
+        "--wrap=none",
+        "-t",
+        "html5",
+    ]
+    outfile = cache / (hashlib.sha256((s + str(cmd)).encode()).hexdigest() + ".html")
+    if not outfile.exists():
+        res = subprocess.run(cmd, text=True, input=s, stdout=subprocess.PIPE, check=True)
+        outfile.write_text(res.stdout)
+    out = outfile.read_text()
+    out = re.sub(r"<colgroup>.*?</colgroup>", "", out, flags=re.S)
+    out = re.sub(r"<table\b[^>]*>", '<div class="tablewrap"><table>', out).replace(
+        "</table>", "</table></div>"
+    )
+    for i, el in enumerate(components):
+        out = out.replace(f"<!--component{i}-->", el)
+    return out
+
+
+def plain(txt):
+    return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", txt)).split())
+
+
+def name(p):
+    return pages[p]["title"]
+
+
+def link(p, cls="", ic=""):
+    return f'<a class="{cls}" href="{p}">{ico(ic) if ic else ""}{esc(name(p))}</a>'
+
+
+def navlinks(path):
+    def active(p):
+        return 'aria-current="page"' if p == path else ""
+
+    def row(p, ic):
+        return f'<a href="{p}" {active(p)}>{ico(ic)}{esc(name(p))}</a>'
+
+    group = pages[path]["group"]
+    b = (
+        f'''<button class="show-nav" aria-controls="chapters" aria-expanded="false">{ico("panel-left")} Browse chapters {ico("chevron-down")}</button><aside id="chapters"><nav aria-label="Chapters"><a href="{ls}">{ico("house")}LingSheets overview</a><div class="navheading">Documentation</div>'''
+        + row(docs, "book-open")
+    )
+    for p in nav[docs]:
+        ic = sections[p.split("/")[-2]][1]
+        op = p in (path, group)
+        b += f'''<details {"open" if op else ""}><summary><a {active(p)} href="{p}">{ico(ic)}{esc(name(p))}</a>{ico("chevron-down")}</summary><div>'''
+        if p in gallery:
+            label = "Graph gallery" if p == graph else "Method finder"
+            b += f'<a href="{p}#catalog">{label}</a>'
+            if p == graph:
+                b += f'<a href="{graph}#statistical-layers">Statistical layers</a><a href="{graph}#marks-guides">Marks &amp; guides</a>'
+        if op and "family" in pages[path]:
+            b += link(path, "current")
+        for c in nav[p]:
+            b += f'<a {active(c)} href="{c}">{esc(name(c))}</a>'
+        b += "</div></details>"
+    b += '<div class="navheading">Performance</div>' + row(perf, "gauge")
+    for p in nav[perf]:
+        b += f'<a class="indent" href="{p}" {active(p)}>{esc(name(p))}</a>'
+    b += '<div class="version">LingSheets 1.21.0</div></nav></aside>'
+    return b
+
+
+def entries(p):
+    isgraph = p == graph
+    labels = (
+        ["Graph gallery", "graphs, layers or guides", "Search graphs and layers"]
+        if isgraph
+        else ["Method finder", "methods", "Search methods and tests"]
+    )
+    groups = defaultdict(list)
+    for label, target, key in gallery[p]:
+        groups[label].append((target, key))
+    options = "".join(f'<option value="{slug(l)}">{esc(l)}</option>' for l in groups)
+    out = f'''<h2 id="catalog">{labels[0]}</h2><form class="filterbar"><label>{ico("search")}<input type="search" placeholder="{labels[2]}" aria-label="{labels[2]}"></label><select aria-label="Family"><option value="">All families</option>{options}</select><button type="reset">Clear</button><output></output></form>'''
+    for l, items in groups.items():
+        out += f'<section class="catalogue" id="{slug(l)}"><h3>{esc(l)} <small>{len(items)}</small></h3><div class="{"tiles" if isgraph else "methods"}">'
+        for item, k in items:
+            extra = (
+                f'<img alt="" loading="lazy" width="960" height="600" src="/assets/charts/{k}.webp">'
+                if isgraph
+                else ""
+            )
+            text = "" if isgraph else f"<small>{esc(pages[item]['lead'])}</small>"
+            hint = pages[item]["words"] + " " + pages[item]["lead"]
+            out += f'<a class="item" href="{item}" data-hint="{esc(hint)}">{extra}<span>{esc(name(item))}{ico("arrow-up-right")}</span>{text}</a>'
+        out += "</div></section>"
+    return out
+
+
+def hub(p):
+    if p == docs:
+        out = f"""<div class="quick"><div class="eyebrow">Start here</div><h2>Plot your first vowels</h2><p>Open the MUHSIC sample, filter by stress and make a vowel plot with reversed formant axes.</p><div class="actions">{btn(category + "open-a-practice-workbook/", "Open the sample")}{btn(graph + "vowels/", "Vowel plots", "arrow-right", "text")}</div><img alt="" src="/assets/media/vowels.svg"></div><h2>Chapters</h2><div class="sectionlist">"""
+        for k, (title, ic, desc) in sections.items():
+            out += f'<a href="{docs + k}/">{ico(ic)}<div><strong>{esc(title)}</strong><p>{desc}</p></div>{ico("chevron-right")}</a>'
+        return out + "</div>"
+    if p not in nav:
+        return ""
+    if p in gallery:
+        paths = nav[p]
+        short = paths[:4]
+        out = (
+            '<div class="chiplinks">'
+            + "".join(link(x) for x in short)
+            + f'<a href="#guides">All guides {ico("chevron-down")}</a></div>'
+        )
+        if p == statistics:
+            out += f'<p>For prediction on new observations, see <a href="{statistics}machine-learning/">Machine learning</a>. For a first analysis, start with <a href="{statistics}methods/descriptive-statistics/">Descriptive statistics</a>.</p>'
+        else:
+            out += '<p>Choose a graph for an interactive example and a downloadable CSV. Jump to <a href="#statistical-layers">statistical layers</a> or <a href="#marks-guides">marks and guides</a>.</p>'
+        return out + entries(p) + '<h2 id="guides">All guides</h2>' + guide_list(p)
+    return ("<h2>More on performance</h2>" if p == perf else "") + guide_list(p)
+
+
+def guide_list(p):
+    out = '<div class="sectionlist lessons">'
+    for i, c in enumerate(nav[p], 1):
+        out += f'<a href="{c}"><span>{i:02}</span><div><strong>{esc(name(c))}</strong><p>{esc(pages[c]["lead"])}</p></div>{ico("chevron-right")}</a>'
+    return out + "</div>"
+
+
+def neighbors(p):
+    g = pages[p]["group"]
+    paths = sequence[g] if p in sequence[g] else nav.get(g, [])
+    if p not in paths:
+        return ""
+    j = paths.index(p)
+    prev = paths[j - 1] if j else g
+    nxt = paths[j + 1] if j + 1 < len(paths) else g
+    return f'<nav class="neighbors"><a href="{prev}"><small>Previous</small>{ico("arrow-left")} {esc(name(prev))}</a><a href="{nxt}"><small>{"Next" if nxt != g else "Back to"}</small>{esc(name(nxt))} {ico("arrow-right")}</a></nav>'
+
+
+def layout(path, info, body):
+    g = info["group"]
+    family = info.get("family")
+    crumbs = f'<a href="{ls}">LingSheets</a>'
+    if path != docs and path != perf and g != perf:
+        crumbs += ico("chevron-right") + link(docs)
+    if g and g != docs:
+        crumbs += ico("chevron-right") + link(g)
+    if family:
+        crumbs += ico("chevron-right") + f'<a href="{g}#{slug(family)}">{esc(family)}</a>'
+    lead = esc(info["lead"])
+    title = esc(info["title"])
+    outline = re.findall(r'<h[23] id="([^"]+)">(.*?)</h[23]>', body, flags=re.S)
+    toc = ""
+    if len(outline) >= 4:
+        only2 = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body, flags=re.S)
+        if len(only2) > 3:
+            outline = only2
+        toc = (
+            '<details class="toc"><summary>On this page</summary>'
+            + "".join(f'<a href="#{i}">{esc(plain(t))}</a>' for i, t in outline)
+            + "</details>"
+        )
+    out = f'<div class="docs-layout">{navlinks(path)}<article><div class="crumbs">{crumbs}</div><h1>{title}</h1><p class="lede">{lead}</p>{toc}<div class="prose">{body}{hub(path)}</div>{neighbors(path)}</article></div>'
+    return out
+
+
+def rewrite(a, here):
+    href = html.unescape(a[1])
+    if href.startswith(("http:", "https:", "mailto:", "/")):
+        return a[0]
+    file, _, fragment = href.partition("#")
+    if not file:
+        target = here
+    elif file.endswith("README.md"):
+        target = ls
+    elif file.endswith(".md") and Path(file).stem in refs:
+        target = refs[Path(file).stem]
+    elif file.startswith("../benchmarks/") and (root / "assets/data" / Path(file).name).exists():
+        target = "/assets/data/" + Path(file).name
+    elif file.endswith("muhsic_vowels_sample.csv"):
+        target = "/assets/data/muhsic.csv"
+    else:
+        rel = file[3:] if file.startswith("../") else "markdowns/" + file
+        target = git + "/LingSheets/blob/main/" + rel
+    if fragment:
+        bare = re.sub("^16[a-f]--", "", fragment)
+        if not file and bare not in ids[here]:
+            target = next(
+                (
+                    refs[f]
+                    for f in ["STATISTICS", "DATA", "GRAPHS", "CLASSICAL", "GUIDE"]
+                    if bare in ids[refs[f]]
+                ),
+                here,
+            )
+        if bare in ids.get(target, []):
+            target += "#" + bare
+        elif target.startswith("https://"):
+            target += "#" + fragment
+        elif target in ids:
+            found = next((i for i in ids[target] if slug(i) == slug(bare)), None)
+            if found:
+                target += "#" + found
+    return 'href="' + esc(target) + '"'
+
+
+def build():
+    home()
+    overview()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rendered = dict(zip(pages, pool.map(markdown, [a["body"] for a in pages.values()])))
+    global ids
+    ids = {p: re.findall(' id="([^"]+)"', s) for p, s in rendered.items()}
+    search = [
+        [ls, "LingSheets", "Overview", "download"],
+        [docs, "Documentation", "Overview", "chapters"],
+        [perf, "Performance", "Benchmarks", "CPU speed peak RSS memory"],
+    ]
+    for url, info in pages.items():
+        body = re.sub(r'href="([^"]+)"', lambda m: rewrite(m, url), rendered[url])
+        if 'href="https://github.com/linguistneo/' in body:
+            body += '<p class="access">Links to the app’s source files and releases require GitHub repository access.</p>'
+        emit(url, info["title"] + " · LingSheets", info["lead"], layout(url, info, body))
+        if info["group"]:
+            search.append(
+                [
+                    url,
+                    name(url),
+                    name(info["group"]) + (" · " + info["family"] if "family" in info else ""),
+                    info["lead"]
+                    + " "
+                    + info["words"]
+                    + " "
+                    + " ".join(plain(t) for t in re.findall(r"<h[234].*?>(.*?)</h[234]>", body))
+                    + " "
+                    + plain(body)[:450],
+                ]
+            )
+    (root / "assets/search.json").write_text(
+        json.dumps(search, ensure_ascii=False, separators=(",", ":")) + "\n"
+    )
+    print(len(pages) + 4, "pages built")
+
+
+if __name__ == "__main__":
+    build()

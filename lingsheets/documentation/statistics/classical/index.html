@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical tests and tables · LingSheets · Linguist Neo</title><meta name="description" content="Review assumptions, comparison families, resampling and power calculations."><meta name="theme-color" content="#0a473a">
+<link rel="icon" href="/assets/icons/LingSheets.png"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap mainnav"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><nav id="primary" aria-label="Main"><a href="/">Home</a><a href="/lingsheets/" aria-current="page">LingSheets</a><a href="/lingwrite/">LingWrite</a><a href="/acousticslab/">AcousticsLab</a></nav><a class="github" href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a><button aria-label="Menu" aria-expanded="false" aria-controls="primary" class="nav-trigger"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#menu"/></svg></button></div></header><div class="sub"><div class="wrap"><a href="/lingsheets/" class="product"><img class="appicon" alt="" width="56" height="56" src="/assets/icons/LingSheets.png">LingSheets</a><nav aria-label="LingSheets"><a href="/lingsheets/">Overview</a><a href="/lingsheets/documentation/" aria-current="page">Documentation</a><a href="/lingsheets/performance/">Performance</a></nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox"><form method="dialog"><label><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><input type="search" autofocus autocomplete="off" aria-label="Search LingSheets" placeholder="Search LingSheets…"></label><button aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#x"/></svg></button></form><div id="matches"></div></dialog><main id="main"><div class="docs-layout"><button class="show-nav" aria-controls="chapters" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#panel-left"/></svg> Browse chapters <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></button><aside id="chapters"><nav aria-label="Chapters"><a href="/lingsheets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>LingSheets overview</a><div class="navheading">Documentation</div><a href="/lingsheets/documentation/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#book-open"/></svg>Documentation</a><details ><summary><a  href="/lingsheets/documentation/basic-operations/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#table-2"/></svg>Basic operations</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/basic-operations/open-a-practice-workbook/">Open a practice workbook</a><a  href="/lingsheets/documentation/basic-operations/duplicate-a-sheet-or-workbook/">Duplicate a sheet or workbook</a><a  href="/lingsheets/documentation/basic-operations/select-edit-and-move-cells/">Select, edit and move cells</a><a  href="/lingsheets/documentation/basic-operations/change-fonts-and-colors/">Change fonts and colors</a><a  href="/lingsheets/documentation/basic-operations/copy-paste-and-fill/">Copy, paste and fill</a><a  href="/lingsheets/documentation/basic-operations/rows-columns-and-frozen-headers/">Rows, columns and frozen headers</a><a  href="/lingsheets/documentation/basic-operations/write-a-formula/">Write a formula</a><a  href="/lingsheets/documentation/basic-operations/find-and-replace/">Find and replace</a><a  href="/lingsheets/documentation/basic-operations/ipa-comments-and-images/">IPA, comments and images</a><a  href="/lingsheets/documentation/basic-operations/save-and-recover/">Save, undo and recover</a><a  href="/lingsheets/documentation/basic-operations/shortcuts/">Grid and keyboard reference</a><a  href="/lingsheets/documentation/basic-operations/formulas/">Formula reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/data-and-filtering/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#filter"/></svg>Data and filtering</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/data-and-filtering/column-filters/">Filter from a heading</a><a  href="/lingsheets/documentation/data-and-filtering/advanced-filters/">Combine and save filters</a><a  href="/lingsheets/documentation/data-and-filtering/regex/">Regular expressions</a><a  href="/lingsheets/documentation/data-and-filtering/variables/">Inspect variables</a><a  href="/lingsheets/documentation/data-and-filtering/dropdowns/">Category dropdowns</a><a  href="/lingsheets/documentation/data-and-filtering/recode/">Create and recode columns</a><a  href="/lingsheets/documentation/data-and-filtering/join/">Join two tables</a><a  href="/lingsheets/documentation/data-and-filtering/reshape/">Reshape formant tracks</a><a  href="/lingsheets/documentation/data-and-filtering/parquet/">Import a Parquet slice</a><a  href="/lingsheets/documentation/data-and-filtering/what-if/">What-if analysis</a><a  href="/lingsheets/documentation/data-and-filtering/reference/">Data and workflow reference</a></div></details><details ><summary><a  href="/lingsheets/documentation/lingblocks/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#workflow"/></svg>LingBlocks</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/lingblocks/first-workflow/">Build your first workflow</a><a  href="/lingsheets/documentation/lingblocks/inspect/">Inspect before and after</a><a  href="/lingsheets/documentation/lingblocks/export-rust/">Export reproducible Rust</a><a  href="/lingsheets/documentation/lingblocks/replay/">Apply to another workbook</a><a  href="/lingsheets/documentation/lingblocks/history/">History and backups</a><a  href="/lingsheets/documentation/lingblocks/study/">Reproduce a vowel study</a></div></details><details ><summary><a  href="/lingsheets/documentation/sharing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#share-2"/></svg>Sharing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/sharing/host-and-join/">Host or join a sheet</a><a  href="/lingsheets/documentation/sharing/cursors/">Cursors and connections</a><a  href="/lingsheets/documentation/sharing/permissions/">Permissions and protected ranges</a><a  href="/lingsheets/documentation/sharing/exports/">Share an extract or figure</a></div></details><details ><summary><a  href="/lingsheets/documentation/graphing/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chart-scatter"/></svg>Graphing</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/graphing/#catalog">Graph gallery</a><a href="/lingsheets/documentation/graphing/#statistical-layers">Statistical layers</a><a href="/lingsheets/documentation/graphing/#marks-guides">Marks &amp; guides</a><a  href="/lingsheets/documentation/graphing/editor/">Make a graph</a><a  href="/lingsheets/documentation/graphing/vowels/">Vowel plots</a><a  href="/lingsheets/documentation/graphing/style/">Colors and axes</a><a  href="/lingsheets/documentation/graphing/maps/">Maps and projections</a><a  href="/lingsheets/documentation/graphing/sampling/">Rows and sampling</a><a  href="/lingsheets/documentation/graphing/export/">Animation and export</a><a  href="/lingsheets/documentation/graphing/templates/">Templates and reports</a><a  href="/lingsheets/documentation/graphing/reference/">Graph editor reference</a></div></details><details open><summary><a  href="/lingsheets/documentation/statistics/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#sigma"/></svg>Statistics</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a href="/lingsheets/documentation/statistics/#catalog">Method finder</a><a  href="/lingsheets/documentation/statistics/worked-example/">Fit and check a model</a><a  href="/lingsheets/documentation/statistics/settings/">Test settings and result tables</a><a  href="/lingsheets/documentation/statistics/comparisons/">Comparisons and effect sizes</a><a  href="/lingsheets/documentation/statistics/equations/">Diagnostics and equations</a><a  href="/lingsheets/documentation/statistics/table-notes/">How the tables are calculated</a><a  href="/lingsheets/documentation/statistics/reference/">Statistical methods reference</a><a aria-current="page" href="/lingsheets/documentation/statistics/classical/">Classical tests and tables</a><a  href="/lingsheets/documentation/statistics/procedures/">Mixed models and trajectories</a><a  href="/lingsheets/documentation/statistics/inference/">Estimation and inference</a><a  href="/lingsheets/documentation/statistics/projects/">Results and analysis projects</a><a  href="/lingsheets/documentation/statistics/machine-learning/">Machine learning</a><a  href="/lingsheets/documentation/statistics/validation/">Validation record</a></div></details><details ><summary><a  href="/lingsheets/documentation/configuration/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#settings-2"/></svg>Configuration</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/lingsheets/documentation/configuration/appearance/">Appearance and layout</a><a  href="/lingsheets/documentation/configuration/files/">Files and recovery</a><a  href="/lingsheets/documentation/configuration/working-directories/">Projects and working directories</a><a  href="/lingsheets/documentation/configuration/global-options/">Shortcuts and global options</a><a  href="/lingsheets/documentation/configuration/hardware/">CPU, GPU and NPU settings</a><a  href="/lingsheets/documentation/configuration/user-guide/">Desktop user guide</a></div></details><div class="navheading">Performance</div><a href="/lingsheets/performance/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#gauge"/></svg>Performance</a><a class="indent" href="/lingsheets/performance/benchmarks/" >Benchmark methods and trials</a><a class="indent" href="/lingsheets/performance/filtering/" >Filtering internals</a><a class="indent" href="/lingsheets/performance/training/" >Training benchmarks</a><a class="indent" href="/lingsheets/performance/hardware/" >Memory and processor settings</a><div class="version">LingSheets 1.21.0</div></nav></aside><article><div class="crumbs"><a href="/lingsheets/">LingSheets</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/documentation/">Documentation</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/lingsheets/documentation/statistics/">Statistics</a></div><h1>Classical tests and tables</h1><p class="lede">Review assumptions, comparison families, resampling and power calculations.</p><details class="toc"><summary>On this page</summary><a href="#start-with-a-question">Start with a question</a><a href="#distributions-and-missing-data">Distributions and missing data</a><a href="#tests-and-resampling">Tests and resampling</a><a href="#analysis-of-variance">Analysis of variance</a><a href="#comparisons">Comparisons</a><a href="#effect-sizes-and-uncertainty">Effect sizes and uncertainty</a><a href="#counts-agreement-and-power">Counts, agreement and power</a><a href="#implementation-and-method-references">Implementation and method references</a></details><div class="prose"><p>See the <a href="/lingsheets/documentation/statistics/validation/">validation record</a> for independent numerical comparisons, tested settings and limitations.</p>
+<h2 id="start-with-a-question">Start with a question</h2>
+<p>Open <strong>Statistics</strong>. Pick a family and an analysis. You can switch analyses at the top of the window. Only relevant tabs appear. <strong>Run analysis</strong> is available on every tab.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Choose</th>
+<th>Supply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How does F1 vary by vowel and speaker?</td>
+<td>Explore → Descriptive statistics</td>
+<td>F1 under Measurements, vowel and speaker under Split by</td>
+</tr>
+<tr class="even">
+<td>Which tokens lack measurements?</td>
+<td>Explore → Missingness patterns</td>
+<td>All columns whose presence matters</td>
+</tr>
+<tr class="odd">
+<td>Do two independent groups differ?</td>
+<td>Means and proportions → Independent samples t test</td>
+<td>Numeric outcome and a two-level factor. Welch is the default</td>
+</tr>
+<tr class="even">
+<td>Do the same speakers change across conditions?</td>
+<td>ANOVA and ANCOVA → Repeated measures ANOVA</td>
+<td>One row per speaker, one measurement column per condition</td>
+</tr>
+<tr class="odd">
+<td>Does a difference depend on a second factor?</td>
+<td>ANOVA and ANCOVA → Factorial ANOVA</td>
+<td>Response, first factor, additional factors, then the interaction in Model</td>
+</tr>
+<tr class="even">
+<td>Do annotators agree?</td>
+<td>Contingency and agreement → Agreement</td>
+<td>Two rating columns with matching level definitions</td>
+</tr>
+<tr class="odd">
+<td>How many observations do I need?</td>
+<td>Power and sample size → Power analysis</td>
+<td>Design, target power, significance level and effect magnitude</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="/lingsheets/documentation/statistics/procedures/">development version</a> keeps the largest page height for each test. <strong>Variables</strong> contains inputs and short model settings. <strong>Model terms</strong> sets the factorial ANOVA or ANCOVA design. <strong>Advanced</strong> includes available assumptions, comparisons, effect sizes, plots, missing data, confidence, significance and resampling controls. Expand <strong>Results and export</strong> below the test for frequency weights, images and Rust source options.</p>
+<p>In <strong>View → Panes → Statistics</strong>, reopen a saved analysis with <strong>Edit</strong>, or work directly with its numbers using <strong>Sheet</strong>. Save the workbook as <code>.lsheet</code> to keep these settings. In 1.6.1, results stay fixed when source data changes. The <a href="/lingsheets/documentation/statistics/projects/">analysis guide</a> explains templates and report export.</p>
+<h3 id="before-running-a-test">Before running a test</h3>
+<ul>
+<li>Analyses use visible rows. Verify the header setting, variable types and missing-value definitions in <strong>View → Variable manager</strong>. Read the group names in the output before interpreting a signed difference.</li>
+<li><strong>Available for each analysis</strong> uses valid observations for each estimate. A paired test needs both measurements. A multivariate model, repeated design or correlation matrix requires complete rows. <strong>Complete across selected columns</strong> uses a common set. <strong>Stop on missing or invalid data</strong> reports the first offending row.</li>
+<li>A measurement weight in Descriptives contributes to the additional weighted mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mi>/</mi><mo>∑</mo><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum w_i x_i/\sum w_i</annotation></semantics></math>. It can be fractional. Zero or missing weights contribute nothing. <strong>Frequency weights</strong> are integer replication counts for the whole procedure. Zero skips a case. Do not use frequency counts to give repeated observations the appearance of independent speakers.</li>
+<li>Set the significance level and confidence level separately. <strong>Add a table of decisions</strong> lists the result row, p column and decision for reported tests. Stars retain the spreadsheet convention of one, two or three at strictly below 0.05, 0.005 or 0.0005. Very small probabilities use scientific notation or an explicit bound. A blank interval or <code>Undefined</code> indicates an unavailable estimate.</li>
+</ul>
+<h2 id="distributions-and-missing-data">Distributions and missing data</h2>
+<p>Descriptives returns the arithmetic, geometric, harmonic, trimmed and winsorized means, mean confidence interval, variance, sample SD, SE, range, relative SD, quartiles, IQR, median, median interval, raw and scaled median absolute deviation, winsorized SD, adjusted skewness and excess kurtosis. For tied modes it shows the lowest repeated mode and how many share the maximum count. Geometric and harmonic means require positive observations.</p>
+<p>Percentiles use linear interpolation at zero-based position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">(n-1)p</annotation></semantics></math>. A trim of 0.10 drops <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>0.10</mn><mi>n</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor 0.10n\rfloor</annotation></semantics></math> measurements from each end. Winsorization replaces those extremes with the nearest retained value. Neither changes source cells. The median interval inverts the sign test with binomial order statistics. Small samples can have no finite interval at the selected confidence. Frequency tables include counts, cumulative proportions and Wilson intervals.</p>
+<p>Normality checks include Shapiro–Wilk for 3–5,000 values, Lilliefors from five, and Anderson–Darling and Jarque–Bera from eight. The fitted-normal p-values are approximations. Compare shape and tails in the plots, especially with many observations. Constant groups cannot support these tests.</p>
+<p><strong>Plots</strong> offers histograms, density curves, box, violin and raincloud displays, normal Q–Q and P–P plots, empirical CDFs, grouped means with intervals and scatterplot matrices. Missingness patterns includes complete-case counts, each variable’s missing count and percentage, combinations of missing values and a heat map. Plot sampling does not change numerical summaries.</p>
+<h2 id="tests-and-resampling">Tests and resampling</h2>
+<p>For a paired comparison, select the first measurement followed by the second. For independent groups, order follows first appearance. Enter a null value or difference in the measurement units. <strong>Greater</strong> and <strong>Less</strong> refer to the signed contrast. Confidence intervals are two-sided. A positive equivalence margin enables TOST and reports the larger of the two one-sided p-values. The optional two-sided <a href="https://doi.org/10.3758/PBR.16.2.225">JZS Bayes factor</a> uses a Cauchy prior on the standardized effect with the scale you choose. Independent groups use the pooled variance for this calculation.</p>
+<p>The reported BF₁₀ compares the two-sided alternative with the point null. For effective sample size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>e</mi></msub><annotation encoding="application/x-tex">n_e</annotation></semantics></math>, prior scale <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, degrees of freedom <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> distributed as the absolute value of a standard normal, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>n</mi><mi>e</mi></msub><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=1+n_e r^2/z^2</annotation></semantics></math>. LingSheets integrates</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>10</mn></msub><mo>=</mo><msub><mi>E</mi><mi>z</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mi>ν</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{BF}_{10}=E_z\left[A^{-1/2}\left(\frac{1+t^2/\nu}{1+t^2/(\nu A)}\right)^{(\nu+1)/2}\right].
+</annotation></semantics></math></p>
+<p>The integration uses log <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> so a narrow peak near zero remains visible to the numerical solver. For independent groups <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>e</mi></msub><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n_e=n_1n_2/(n_1+n_2)</annotation></semantics></math>. For paired data it is the number of complete pairs. A BF₁₀ of 5 means that these data are five times as likely under this alternative model as under the null.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Procedures and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean or proportion</td>
+<td>One-sample, paired, pooled independent and Welch t, known-SD Z, exact binomial, two-proportion Z</td>
+</tr>
+<tr class="even">
+<td>Ranks or directions</td>
+<td>Sign test, one-sample or paired Wilcoxon, Mann–Whitney U, Brunner–Munzel, Kruskal–Wallis and Friedman. Signed ranks exclude zero differences. Ties use midranks. Brunner–Munzel reports the first sample’s superiority probability with half credit for ties</td>
+</tr>
+<tr class="odd">
+<td>Dispersion</td>
+<td>Variance-ratio F, Bartlett, Levene about means, Brown–Forsythe about medians and Fligner–Killeen</td>
+</tr>
+<tr class="even">
+<td>Association</td>
+<td>Pearson, Spearman on midranks, Kendall τ-b with ties and Lin’s concordance. Partial correlations use the first two columns as targets and the rest as controls. Semi-partial correlation removes the controls from the second target</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Automatic</strong> uses the exact rank distribution through 50 total U observations or 64 nonzero signed differences. Larger samples use a tie-corrected approximation. <strong>Exact</strong> refuses oversized requests. Exact t-test randomization enumerates up to 20 sign changes or two million distinct group allocations and supplements the usual t result. Choose <strong>Monte Carlo</strong> to sample permutations. The permutation statistic is the mean difference, rank contrast or Pearson correlation indicated in the output. Use independent exchangeable units for permutation inference.</p>
+<p>Choose <strong>Percentile</strong> or <strong>BCa</strong> under <strong>Advanced</strong> where offered. BCa adjusts the percentile cutoffs for bias and delete-one acceleration. For phonetic data, choose <strong>Whole clusters</strong> and a speaker column to draw speakers with replacement, keeping their tokens together. <strong>Within strata</strong> retains each stratum’s observed size. <strong>Rows</strong> draws individual rows. These settings govern bootstrap intervals. They do not convert a row permutation into a clustered test.</p>
+<p>The same data in the same order, seed and settings give the same per-replicate random streams across worker counts. Randomized p-values use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(b+1)/(B+1)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> outcomes at least as extreme in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> replicates. The smallest possible Monte Carlo p for 1,999 draws is 0.0005. Increase the draw count to resolve smaller tails. Check the valid replicate count. The program withholds intervals if fewer than 80% of draws are usable or if BCa acceleration is undefined.</p>
+<h2 id="analysis-of-variance">Analysis of variance</h2>
+<p><strong>Model terms</strong> lets you insert main effects, check variables and add a term, expand a full factorial design, reorder terms or remove them. Order matters for Type I sums of squares. Type II adjusts for other terms except those containing the tested term. Type III adjusts for every other term. For interactions, choose sum contrasts to test averaged effects. Reference coding tests effects at the reference levels. Other choices include Helmert, adjacent differences, polynomial and custom coding.</p>
+<p>A custom coding matrix has one row per level, separated by semicolons, and one fewer column than levels. Specify separate matrices for different factors using <code>B: -1, -1; 1, 0; 0, 1 | C: -1; 1</code>. Columns must be independent of one another and the intercept. The variable manager controls level order. Empty cells and redundant terms can make a design unestimable. Inspect the missing combinations before removing terms. The dense design supports up to 512 effects.</p>
+<p><strong>Comparisons</strong> gives estimated marginal means and simple effects for factorial ANOVA and ANCOVA. Covariates default to observed means. Enter <code>B=100, C=5</code> to evaluate them at specific values. Other factors are averaged equally over their levels. Simple comparisons use the fitted covariance of the difference, including the covariance between adjusted means. Interaction contrasts compare differences to the first levels.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Inputs and checks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One-way or Welch</td>
+<td>One factor. Use Welch to allow unequal variances. Assumption checks include within-group normality, Levene and Brown–Forsythe</td>
+</tr>
+<tr class="even">
+<td>Nested</td>
+<td>Parent factor and nested factor. Both are fixed. Replication within cells is required. Both F ratios use within-cell error</td>
+</tr>
+<tr class="odd">
+<td>Repeated or mixed</td>
+<td>One row per subject, optional between-subjects factor. For a 2 × 3 design, enter <code>2x3</code> and choose six columns with the last factor varying fastest. Mauchly’s approximate test, Greenhouse–Geisser, Huynh–Feldt and lower-bound corrections apply to multidimensional within-subject effects</td>
+</tr>
+<tr class="even">
+<td>ANCOVA</td>
+<td>Numeric covariates, outcomes and one or more factors. The optional slopes check compares additive and factor-by-covariate slopes. Residual normality uses at most 5,000 systematically spaced cases</td>
+</tr>
+<tr class="odd">
+<td>MANOVA and MANCOVA</td>
+<td>Multiple outcomes, one factor, and common numeric covariate slopes for MANCOVA. Report Pillai trace, Wilks’ Λ, Hotelling–Lawley trace and Roy’s largest root with approximate F, degrees of freedom and p. Roy’s F is a bound in higher dimensions. Box’s M and Mardia tests inspect raw within-group outcomes</td>
+</tr>
+<tr class="even">
+<td>Repeated MANOVA</td>
+<td>Each later measurement minus the first defines the within-subject contrast vector. A between-group factor adds the test of differential change. Optional Mardia checks use the differences</td>
+</tr>
+<tr class="odd">
+<td>Permutation</td>
+<td>Randomly reassign measurements to groups of the observed sizes and compare between-group variation as a fraction of total variation</td>
+</tr>
+<tr class="even">
+<td>Robust trimmed means</td>
+<td>Trim each tail independently within groups. Use winsorized sums of squares and retained counts in a heteroscedastic Welch-type test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="comparisons">Comparisons</h2>
+<p>Choose the procedure before choosing an extra correction. Output distinguishes <strong>Raw p</strong>, <strong>Method p</strong> and <strong>Adjusted p</strong>. A Tukey p-value already controls the pairwise family. Extra correction applies to the method p-values within each response. It can be left off.</p>
+<ul>
+<li>For independent means, choose Tukey HSD for equal group sizes, Tukey–Kramer for unequal sizes, Games–Howell for unequal variances, Scheffé, Dunnett against a control, Fisher LSD or pairwise Welch.</li>
+<li>For ranks, choose Dunn, Conover–Iman, Dwass–Steel–Critchlow–Fligner, Nemenyi or Mann–Whitney. For repeated observations, choose within-subject Nemenyi, paired t or Wilcoxon signed rank.</li>
+<li>Corrections include Bonferroni, Holm, Holm–Šidák, Šidák, Hochberg, Hommel, Benjamini–Hochberg and Benjamini–Yekutieli. The last two target false discovery rate.</li>
+<li>Interval headers identify the method. Tukey, Scheffé, Dunnett and the range-based rank procedures use family critical values. Other intervals are pointwise unless Bonferroni is selected. A further correction changes the decision p-value independently of the interval.</li>
+<li>The optional matrix, heat map, compact letters, interval plot and brackets summarize the family. Shared letters indicate a failure to detect a difference. They do not establish equivalence. Dunnett evaluates only comparisons with the control and omits letters.</li>
+</ul>
+<h2 id="effect-sizes-and-uncertainty">Effect sizes and uncertainty</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Independent and paired means</td>
+<td>Raw difference, Cohen d, Hedges g, Glass Δ using the second group’s SD, paired dz, dav and drm</td>
+</tr>
+<tr class="even">
+<td>ANOVA</td>
+<td>η², partial and generalized η², ω², partial ω² and Cohen f</td>
+</tr>
+<tr class="odd">
+<td>Ranks</td>
+<td>Rank-biserial correlation, Cliff δ, probability of superiority, matched-pairs rank-biserial correlation, rank ε², rank η² and Kendall W</td>
+</tr>
+<tr class="even">
+<td>Associations</td>
+<td>Pearson r, Spearman ρ, Kendall τ-b, Lin concordance, phi, Cramér V and the contingency coefficient</td>
+</tr>
+<tr class="odd">
+<td>Binary outcomes</td>
+<td>Odds ratio, relative risk, risk difference and Cohen h</td>
+</tr>
+</tbody>
+</table></div>
+<p>A noncentral t inversion supplies limits for pooled or paired standardized effects. Hedges g uses the gamma-function correction. For partial η² the noncentral F limits on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> map to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda/(N+\lambda)</annotation></semantics></math>. Other variance-fraction bounds condition on observed sums of squares. Treat those transformations, Glass, dav, drm and large-sample rank limits as approximate. Inspect the separate bootstrap table for available resampled estimates. A Welch test can still report a pooled standardized effect.</p>
+<p>For effect SS <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>, appropriate error SS <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>, corrected total <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, effect degrees of freedom <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and error mean square <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>, the estimators include <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>η</mi><mn>2</mn></msup><mo>=</mo><mi>H</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\eta^2=H/T</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>η</mi><mi>p</mi><mn>2</mn></msubsup><mo>=</mo><mi>H</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>+</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\eta^2_p=H/(H+E)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>−</mo><mi>d</mi><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>+</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\omega^2=(H-dM)/(T+M)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ω</mi><mi>p</mi><mn>2</mn></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>−</mo><mi>d</mi><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>+</mo><mi>E</mi><mo>+</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\omega^2_p=(H-dM)/(H+E+M)</annotation></semantics></math>. Generalized η² for repeated designs includes residual subject variation across all repeated measures in the denominator. Negative bias-corrected estimates are retained. <strong>Absolute thresholds</strong> are optional. Enter three increasing boundaries to label effect magnitudes. Choose thresholds suited to the particular scale.</p>
+<h2 id="counts-agreement-and-power">Counts, agreement and power</h2>
+<p>Select a row factor first, then a column factor. Contingency tables report counts, expectations, row, column and overall percentages, Pearson and adjusted residuals, cell contributions, Pearson χ² and likelihood-ratio G². Enable mosaic and association plots under <strong>Plots</strong>. Two-by-two risk summaries take the first sorted column as the event. A zero cell adds 0.5 to all four cells for the odds and relative-risk estimates. Risk differences use Newcombe’s Wilson-based limits.</p>
+<p>Fisher’s test conditions on both margins. Larger tables enumerate feasible counts and sum tables at most as probable as the observed one. Enumeration stops with a message above two million feasible tables or 256 cells. Choose <strong>Monte Carlo with fixed margins</strong> for a seeded approximation. Ordinary stratification reports separate tables. <strong>Cochran–Mantel–Haenszel</strong> tests conditional association across strata and includes a pooled Mantel–Haenszel odds ratio for binary factors.</p>
+<p>McNemar uses discordant pairs and includes the exact conditional binomial test. Cochran Q uses at least three repeated 0/1 columns. Cohen κ supports unweighted, linear and quadratic disagreement weights. Define the ordinal level order on the first rater before using weights.</p>
+<p><strong>Power analysis</strong> solves for required total sample size, achieved power or minimum detectable effect magnitude. Select a design and, where applicable, one or two tails and the second-to-first group size ratio. For a one-sided test the magnitude is in the selected direction. The curves vary N and effect magnitude separately.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One-sample, paired or pooled independent t</td>
+<td>Noncentral t probability integrated over the chi-square residual scale</td>
+</tr>
+<tr class="even">
+<td>Correlation</td>
+<td>Normal approximation using Fisher’s transform and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>N</mi><mo>−</mo><mn>3</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{N-3}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>One or two proportions</td>
+<td>Normal approximation with the arcsine effect <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mo>arcsin</mo><msqrt><msub><mi>p</mi><mn>1</mn></msub></msqrt><mo>−</mo><mo>arcsin</mo><msqrt><msub><mi>p</mi><mn>2</mn></msub></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h=2(\arcsin\sqrt{p_1}-\arcsin\sqrt{p_2})</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Chi-square</td>
+<td>Noncentral χ² with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>N</mi><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda=Nw^2</annotation></semantics></math> and specified degrees of freedom</td>
+</tr>
+<tr class="odd">
+<td>Balanced one-way ANOVA</td>
+<td>Noncentral F with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>N</mi><msup><mi>f</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda=Nf^2</annotation></semantics></math> and equal group sizes</td>
+</tr>
+</tbody>
+</table></div>
+<p>These calculations assume independent units or independent pairs. They do not estimate power for crossed speaker and item effects.</p>
+<h2 id="implementation-and-method-references">Implementation and method references</h2>
+<p>All computations and the interface are in Rust. Source links include <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/explore.rs">ordered summaries</a>, <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/standard.rs">tests</a>, <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/resample.rs">sampling</a>, <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/design.rs">model matrices</a>, <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/omnibus.rs">multivariate inference</a>, <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/contrast.rs">comparisons</a>, <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/categorical.rs">categorical tests</a> and <a href="https://github.com/linguistneo/LingSheets/blob/main/src/stats/power.rs">power</a>.</p>
+<ul>
+<li><a href="https://rdrr.io/cran/nortest/src/R/ad.test.R">Anderson–Darling finite-sample approximation</a> and <a href="https://rdrr.io/cran/nortest/src/R/lillie.test.R">Lilliefors fitted-normal approximation</a>.</li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.brunnermunzel.html">Brunner–Munzel</a>, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html">bootstrap intervals</a> and <a href="https://rdrr.io/cran/WRS2/man/t1way.html">trimmed-mean ANOVA</a>.</li>
+<li><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/mauchly.test.html">Mauchly’s sphericity test</a> and <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.manova.html">multivariate test approximations</a>.</li>
+<li><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html">Multiple testing adjustments</a>, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.dunnett.html">Dunnett</a> and <a href="https://search.r-project.org/CRAN/refmans/PMCMRplus/html/frdAllPairsNemenyiTest.html">Nemenyi</a>.</li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html">Conditional exact tests</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/mantelhaen.test.html">stratified association</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">t-test planning</a> and <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.anova.test.html">ANOVA planning</a>.</li>
+<li>See <a href="/lingsheets/documentation/statistics/reference/#equations-and-references">Statistics</a> for additional references and the <a href="/lingsheets/documentation/statistics/validation/">validation notes</a> for numerical checks.</li>
+</ul>
+<p class="access">Links to the app’s source files and releases require GitHub repository access.</p></div><nav class="neighbors"><a href="/lingsheets/documentation/statistics/reference/"><small>Previous</small><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-left"/></svg> Statistical methods reference</a><a href="/lingsheets/documentation/statistics/procedures/"><small>Next</small>Mixed models and trajectories <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-right"/></svg></a></nav></article></div></main>
+<footer><div class="wrap"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>Linguist Neo</a><a href="/lingsheets/documentation/">Documentation</a><a href="/lingsheets/performance/">Performance</a><a href="https://github.com/linguistneo"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg> GitHub</a></div></footer></body></html>

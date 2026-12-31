@@ -1,0 +1,15 @@
+leaf,tokens,stress
+AA n,1,none
+AA p,75,primary
+AA s,11,secondary
+AE n,1,none
+AE p,111,primary
+IH n,193,none
+IH p,120,primary
+IH s,13,secondary
+IY n,99,none
+IY p,55,primary
+IY s,1,secondary
+UW n,3,none
+UW p,72,primary
+UW s,2,secondary

@@ -1,0 +1,15 @@
+phoneme,tokens,stress
+AA,1,none
+AA,75,primary
+AA,11,secondary
+AE,1,none
+AE,111,primary
+IH,193,none
+IH,120,primary
+IH,13,secondary
+IY,99,none
+IY,55,primary
+IY,1,secondary
+UW,3,none
+UW,72,primary
+UW,2,secondary
