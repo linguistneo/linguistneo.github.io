@@ -2166,3 +2166,71 @@ math[display="block"] {
     margin-left: 6px;
   }
 }
+
+/* Paired measurements in the AcousticsLab validation record */
+.comparison {
+  --pma: #a84a18;
+  background: white;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 14px;
+  margin: 18px 0;
+  font-variant-numeric: tabular-nums;
+}
+.track-controls,
+.track-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-weight: 600;
+}
+.track-controls label {
+  flex: 1 1 190px;
+}
+.track-controls select {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  font: inherit;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #bbd2c8;
+}
+.comparison > svg {
+  display: block;
+  width: 100%;
+  margin: 15px auto 6px;
+  font-size: 12px;
+  fill: var(--body);
+}
+.comparison .lab,
+.track-key span:first-child {
+  color: var(--green);
+}
+.comparison .pma,
+.track-key span:last-child {
+  color: var(--pma);
+}
+.track-key {
+  justify-content: center;
+}
+.track-key span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  border-top: 2px solid;
+  width: 28px;
+  margin-right: 7px;
+}
+.track-key span:last-child::before {
+  border-top-style: dashed;
+}
+.comparison summary {
+  font-weight: 600;
+  color: var(--green);
+  margin-top: 16px;
+  cursor: pointer;
+}

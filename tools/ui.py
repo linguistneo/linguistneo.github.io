@@ -1,4 +1,5 @@
 import json
+from dataclasses import dataclass
 from html import escape as esc
 
 from catalog import kinds, layers, root
@@ -6,9 +7,45 @@ from illustrations import sample
 from scipy import stats
 
 site = "Neolinguistics"
-ls = "/lingsheets/"
-docs = ls + "documentation/"
-perf = ls + "performance/"
+
+
+@dataclass(frozen=True)
+class Product:
+    name: str
+    version: str
+    reference: str
+    reference_icon: str
+
+    @property
+    def url(self):
+        return f"/{self.name.lower()}/"
+
+    @property
+    def docs(self):
+        return self.url + "documentation/"
+
+    @property
+    def extra(self):
+        return self.url + self.reference.lower() + "/"
+
+    @property
+    def index(self):
+        return "search.json" if self.name == "LingSheets" else self.name.lower() + "-search.json"
+
+
+sheets = Product("LingSheets", "1.21.0", "Performance", "gauge")
+write = Product("LingWrite", "2.0.1 preview", "Shortcuts", "type")
+lab = Product("AcousticsLab", "0.6.0", "Validation", "chart-spline")
+products = (sheets, write, lab)
+
+
+def product_for(path):
+    return next((app for app in products if path.startswith(app.url)), sheets)
+
+
+ls = sheets.url
+docs = sheets.docs
+perf = sheets.extra
 git = "https://github.com/linguistneo/releases"
 graph = docs + "graphing/"
 statistics = docs + "statistics/"
@@ -55,41 +92,27 @@ def btn(url, txt, ic="arrow-right", style="solid"):
 
 
 def header(path):
-    fine = path.startswith(ls)
+    app = product_for(path)
     out = '<header><div class="wrap mainnav">' + brand + '<nav id="primary" aria-label="Main">'
-    for l, h in [
-        ("Home", "/"),
-        ("LingSheets", ls),
-        ("LingWrite", "/lingwrite/"),
-        ("AcousticsLab", "/acousticslab/"),
-    ]:
+    for l, h in [("Home", "/"), *((a.name, a.url) for a in products)]:
         cur = ' aria-current="page"' if h == path or h != "/" and path.startswith(h) else ""
         out += f'<a href="{h}"{cur}>{l}</a>'
     out += f'</nav><a class="github" href="{git}">{github}GitHub{ico("arrow-up-right")}</a><button aria-label="Menu" aria-expanded="false" aria-controls="primary" class="nav-trigger">{ico("menu")}</button></div></header>'
-    if fine:
-        out += f'<div class="sub"><div class="wrap"><a href="{ls}" class="product">{icon("LingSheets")}LingSheets</a><nav aria-label="LingSheets">'
-        for l, h in [("Overview", ls), ("Documentation", docs), ("Performance", perf)]:
-            cur = ' aria-current="page"' if h == path or h != ls and path.startswith(h) else ""
+    if path != "/":
+        out += f'<div class="sub"><div class="wrap"><a href="{app.url}" class="product">{icon(app.name)}{app.name}</a><nav aria-label="{app.name}">'
+        for l, h in [("Overview", app.url), ("Documentation", app.docs), (app.reference, app.extra)]:
+            cur = ' aria-current="page"' if h == path or h != app.url and path.startswith(h) else ""
             out += f'<a href="{h}"{cur}>{l}</a>'
-        out += f'</nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog">{ico("search")}<span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox"><form method="dialog"><label>{ico("search")}<input type="search" autofocus autocomplete="off" aria-label="Search LingSheets" placeholder="Search LingSheets…"></label><button aria-label="Close search">{ico("x")}</button></form><div id="matches"></div></dialog>'
+        index = f' data-index="/assets/{app.index}"' if app != sheets else ""
+        out += f'</nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog">{ico("search")}<span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox"{index}><form method="dialog"><label>{ico("search")}<input type="search" autofocus autocomplete="off" aria-label="Search {app.name}" placeholder="Search {app.name}…"></label><button aria-label="Close search">{ico("x")}</button></form><div id="matches"></div></dialog>'
     return out
 
 
 def emit(path, title, summary, body):
     dest = root / path.strip("/")
     dest.mkdir(parents=True, exist_ok=True)
-    favicon = (
-        "site"
-        if path == "/"
-        else next(
-            (
-                n
-                for n in ["LingSheets", "LingWrite", "AcousticsLab"]
-                if path.startswith("/" + n.lower() + "/")
-            ),
-            "site",
-        )
-    )
+    app = product_for(path)
+    favicon = "site" if path == "/" else app.name
     ico_path = favicon + (".svg" if favicon == "site" else ".png")
     (dest / "index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -97,7 +120,7 @@ def emit(path, title, summary, body):
 <link rel="icon" href="/assets/icons/{ico_path}"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>{header(path)}<main id="main">{body}</main>
-<footer><div class="wrap">{brand}<a href="{docs}">Documentation</a><a href="{perf}">Performance</a><a href="{git}">{github} GitHub</a></div></footer></body></html>''')
+<footer><div class="wrap">{brand}<a href="{app.docs}">Documentation</a><a href="{app.extra}">{app.reference}</a><a href="{git}">{github} GitHub</a></div></footer></body></html>''')
 
 
 def window():
@@ -117,54 +140,16 @@ def home():
         "LingSheets, LingWrite and AcousticsLab. Desktop tools for linguistic research.",
         body,
     )
-    for name, art, lead, features in [
-        (
-            "LingWrite",
-            "tree",
-            "An offline word processor for linguists.",
-            [
-                (
-                    "Write in IPA",
-                    "Enter phonetic transcriptions and keep them alongside the surrounding text.",
-                ),
-                (
-                    "Format examples",
-                    "Set grammatical glosses in small caps, draw syntax trees and build Optimality Theory tableaux.",
-                ),
-                (
-                    "Prepare a paper",
-                    "Format a bibliography in the document. Version 2 is a native Rust preview. Keep your original files when moving from 1.5.1.",
-                ),
-            ],
-        ),
-        (
-            "AcousticsLab",
-            "pitch",
-            "Turn speech recordings into a table of phonetic measurements.",
-            [
-                (
-                    "Align a transcript",
-                    "Pair the recording with its transcript or start with a WAV file and a Praat TextGrid.",
-                ),
-                (
-                    "Measure intervals",
-                    "Run mass analysis to collect phonetic measurements across labeled intervals and save the results as a Parquet table.",
-                ),
-                (
-                    "Prepare the data",
-                    "Use Data wrangling to select vowels and normalize formants. Open the resulting table in LingSheets for graphing and analysis.",
-                ),
-            ],
-        ),
-    ]:
-        emit(
-            "/" + name.lower() + "/",
-            name,
-            lead,
-            f"""<div class="wrap productpage"><div class="smallcard {art}">{icon(name)}<h1>{name}</h1><p>{lead}</p><img class="art" src="/assets/media/{art}.svg" alt=""></div><div class="columns">"""
-            + "".join(f"<div><h2>{a}</h2><p>{b}</p></div>" for a, b in features)
-            + f"""</div><div class="actions">{btn(git, "Downloads", "arrow-up-right")}</div></div>""",
-        )
+
+
+def product_overview(app, lead, image, alt, features):
+    name, width, height = image
+    hero = f'<img class="appwindow" fetchpriority="high" src="/assets/interface/{name}.webp" width="{width}" height="{height}" alt="{esc(alt)}">'
+    body = f"""<div class="wrap overview"><section class="feature"><div class="feature-copy">{icon(app.name)}
+    <h1>{app.name}</h1><p>{esc(lead)}</p><div class="actions">{btn(app.docs, "Read the docs", "book-open", "mint")}<a class="lightlink" href="{git}">{ico("download")}Releases</a></div></div>{hero}</section>"""
+    for tag, title, text, url, label, media in features:
+        body += f'<section class="showcase"><div><div class="eyebrow">{tag}</div><h2>{title}</h2><p>{text}</p>{btn(url, label, "arrow-right", "text")}</div>{media}</section>'
+    emit(app.url, app.name, lead, body + "</div>")
 
 
 def little(name, copy, art):

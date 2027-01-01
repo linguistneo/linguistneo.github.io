@@ -1743,5 +1743,101 @@
     0
    ]
   ]
+ ],
+ "al-sample": [
+  1200,
+  800,
+  [
+   [
+    "Use the sample folder for both inputs and choose Parquet.",
+    "start",
+    387,
+    334,
+    0
+   ],
+   [
+    "Review the measurements. Leave FastTrack off for this example.",
+    "click",
+    149,
+    258,
+    0
+   ],
+   [
+    "Run analysis and check that 12 rows were saved.",
+    "click",
+    1085,
+    758,
+    0
+   ],
+   [
+    "Open Data wrangling with the new Parquet file.",
+    "click",
+    916,
+    30,
+    0
+   ],
+   [
+    "Inspect the file to list its columns and labels.",
+    "click",
+    1087,
+    244,
+    0
+   ],
+   [
+    "Under Vowel spacing, select a, i and u.",
+    "click",
+    151,
+    395,
+    0
+   ],
+   [
+    "Export a separate processed file and check the row count.",
+    "click",
+    1084,
+    758,
+    0
+   ]
+  ]
+ ],
+ "lw-gloss": [
+  1120,
+  760,
+  [
+   [
+    "Place the caret on a new line.",
+    "start",
+    259,
+    303,
+    0
+   ],
+   [
+    "Open Insert.",
+    "click",
+    164,
+    48,
+    0
+   ],
+   [
+    "Choose Gloss.",
+    "click",
+    178,
+    312,
+    0
+   ],
+   [
+    "Paste the form, gloss and translation on separate lines.",
+    "type",
+    480,
+    381,
+    0
+   ],
+   [
+    "Choose Apply to format all three lines.",
+    "click",
+    732,
+    453,
+    0
+   ]
+  ]
  ]
 }

@@ -1,4 +1,5 @@
 const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const url = "http://127.0.0.1:4173";
 const width = Number(process.argv[2] || 320);
@@ -7,16 +8,57 @@ const width = Number(process.argv[2] || 320);
   const context = await browser.newContext({ viewport: { width, height: 860 }, reducedMotion: "reduce" });
   const queue = [
     "/",
-    "/lingwrite/",
-    "/acousticslab/",
-    ...fs
-      .readdirSync("lingsheets", { recursive: true })
-      .filter((f) => f.endsWith("index.html"))
-      .map((f) => "/lingsheets/" + f.slice(0, -10).replaceAll("\\", "/")),
+    ...["lingwrite", "acousticslab", "lingsheets"].flatMap((app) =>
+      fs.readdirSync(app, { recursive: true })
+        .filter((f) => f.endsWith("index.html"))
+        .map((f) => "/" + app + "/" + f.slice(0, -10).replaceAll("\\", "/")),
+    ),
   ];
   const errors = [],
     plots = new Set();
   const count = queue.length;
+  async function checkGuide(p, app, query, destination) {
+    const chapters = p.locator(".show-nav");
+    if (await chapters.isVisible()) {
+      await chapters.click();
+      assert(await p.locator("#chapters").isVisible());
+      await p.keyboard.press("Escape");
+      assert.equal(await chapters.getAttribute("aria-expanded"), "false");
+    }
+    await p.keyboard.press("/");
+    await p.locator("#searchbox input").fill(query);
+    const links = p.locator("#matches a");
+    await links.first().waitFor();
+    assert.equal(await links.first().getAttribute("href"), destination);
+    for (const href of await links.evaluateAll((nodes) => nodes.map((node) => node.pathname))) {
+      assert(href.startsWith("/" + app + "/"), href);
+    }
+    await p.keyboard.press("Enter");
+    await p.waitForURL(url + destination);
+  }
+  async function checkComparison(p) {
+    const box = p.locator(".comparison");
+    const controls = box.locator("select");
+    const rows = box.locator("tbody tr");
+    await box.locator("summary").click();
+    assert.equal(await controls.first().locator("option").count(), 30);
+    assert.equal(await controls.last().locator("option").count(), 6);
+    const at60 = await rows.nth(5).locator("td").allTextContents();
+    assert.equal(at60[0], "60%");
+    assert.equal(Number(at60[1]).toFixed(2), "63.32");
+    assert.equal(Number(at60[2]).toFixed(2), "126.72");
+    assert.equal(await box.locator("circle").count(), 17);
+    await controls.first().selectOption("vowels_1 · a");
+    assert.equal(await box.locator("circle").count(), 18);
+    await controls.last().selectOption("Intensity (dB)");
+    assert.equal(await rows.count(), 10);
+    // Praat has no intensity estimate for the first two bins in this recording.
+    assert.equal(await box.locator(".lab circle").count(), 10);
+    assert.equal(await box.locator(".pma circle").count(), 8);
+    assert.deepEqual((await rows.first().locator("td").allTextContents()).slice(2), ["—", "—"]);
+    await controls.first().selectOption("vowels_2 · i");
+    assert.equal(await box.locator("circle").count(), 20);
+  }
   async function worker() {
     const p = await context.newPage();
     let path;
@@ -32,6 +74,15 @@ const width = Number(process.argv[2] || 320);
       path = queue.shift();
       try {
         await p.goto(url + path, { waitUntil: "load" });
+        if (path === "/lingwrite/documentation/") {
+          await checkGuide(p, "lingwrite", "gloss", path + "linguistic-notation/glosses/");
+          await p.goBack();
+        }
+        if (path === "/acousticslab/documentation/") {
+          await checkGuide(p, "acousticslab", "numerical validation", "/acousticslab/validation/");
+          await p.goBack();
+        }
+        if (path === "/acousticslab/validation/") await checkComparison(p);
         const n = await p.locator("figure.chart").count();
         for (let j = 0; j < n; j++) {
           const fig = p.locator("figure.chart").nth(j);

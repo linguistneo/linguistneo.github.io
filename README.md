@@ -10,14 +10,16 @@ Run this command in the site root. Open [the local homepage](http://127.0.0.1:41
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-The documentation, MathML, downloads, fonts and chart previews are hosted here. Search and the interactive viewer fetch local assets over HTTP. Use `/` or Ctrl/Command+K to search while browsing LingSheets. Gallery cards lead to individual examples with a downloadable CSV. The controls on the plots run the LingSheets WebAssembly viewer. A WebP preview stays visible if the viewer is unavailable. The silent demonstrations show native window captures with an animated pointer. They can be paused or stepped and respect reduced motion.
+The documentation, MathML, downloads, fonts and chart previews are hosted here. Search and the interactive viewer fetch local assets over HTTP. Use `/` or Ctrl/Command+K to search the current product’s guide. Gallery cards lead to individual examples with a downloadable CSV. The controls on the plots run the LingSheets WebAssembly viewer. A WebP preview stays visible if the viewer is unavailable. The silent demonstrations show native window captures with an animated pointer. They can be paused or stepped and respect reduced motion.
 
 ## Update the documentation
 
-The guide targets LingSheets 1.21.0 (`ddb56be1c7a65eda57bcadde7a4935c1cf5194e4bcb16bd88c59882a6d1837e9`). Use that revision of the app in a sibling `../LingSheets` directory or set `LINGSHEETS` to its path. The generator reads menu names, graph help, toy data, reference chapters and benchmarks from this checkout. Review chapter excerpts and menu numbers when updating the app revision.
+The generator reads menu names, graph help, toy data, reference chapters and benchmarks from [LingSheets](lingsheets/documentation/) 1.21.0 (`ddb56be1c7a65eda57bcadde7a4935c1cf5194e4bcb16bd88c59882a6d1837e9`). Use that revision of the app in a sibling `../LingSheets` directory or set `LINGSHEETS` to its path. Review chapter excerpts and menu numbers when updating the app revision. The other two guides build from this repository.
 
-- Edit the home, product summaries, demonstration markup in `tools/ui.py`.
-- Edit the documentation structure, beginner lessons, performance commentary and worked analyses in `tools/chapters.py`. Additional statistical derivations live in `tools/table-notes.md`.
+- Edit the home page, shared product navigation and demonstration markup in `tools/ui.py`. The site builder in `tools/build.py` writes one search index per product.
+- Edit the chapter helpers, LingSheets lessons, performance commentary and worked analyses in `tools/chapters.py`. Additional statistical derivations live in `tools/table-notes.md`.
+- Edit the [LingWrite Native 2.0.1 preview guide](lingwrite/documentation/) and [shortcut reference](lingwrite/shortcuts/) in `tools/lingwrite.py`. The editable tree, tableau and BibTeX example live in `assets/data/lingwrite/`.
+- Edit the [Acoustics Laboratory 0.6.0 guide](acousticslab/documentation/) in `tools/acousticslab.py`. Its `sample.zip` is the release sample. The practice table `midpoints.csv` keeps 15 columns from the 12 rows of `measurements_processed.csv` produced by the [command-line lesson](acousticslab/documentation/command-line/sample/).
 - Update tutorials by numeric ID in `tools/graphs.txt`, `tools/layers.txt` and `tools/statistics.txt`. Fields use a vertical bar as the separator. The last field can contain a TeX formula.
 - Update the site styles and browser behavior in `assets/site.css` and `assets/site.js`. The graph setup instructions use `tools/plots.json` generated from `tools/charts.py`.
 
@@ -29,7 +31,32 @@ python3 tools/build.py
 python3 tools/check.py
 ```
 
-The offline check also works without the app checkout. It checks page destinations, anchors, image descriptions, graph payloads, math output and the graph and method counts. Commit the generated pages, assets and source edits together.
+The offline check also works without the app checkout. It checks page destinations, anchors, search indexes, image descriptions, graph payloads, math output and the graph and method counts. It also recomputes the AcousticsLab comparison. Commit the generated pages, assets and source edits together.
+
+## Reproduce the AcousticsLab comparison
+
+The [validation page](acousticslab/validation/) compares Acoustics Laboratory 0.6.0 with Julian Vargo’s [Praat Mass Analyzer](https://github.com/julian-vargo/Praat-Mass-Analyzer) on Praat 6.4.48. The script uses three distinct recordings from Vargo’s test set and the synthetic vowel sample. It verifies that `caught2` duplicates `caught`, then drops the duplicate pair. It sets the script’s command-line variables and leaves the acoustic measurements unchanged.
+
+Run the offline check with Python 3.12 and the standard library. It matches each phone by file, label and boundaries, checks context labels, then recomputes the per-measure, per-column and recorded vowel midpoint tables from both raw exports.
+
+```sh
+python3 tools/validate_acousticslab.py --check
+```
+
+To repeat the measurements on Linux x86-64, supply both executables and the pinned Praat Mass Analyzer checkout. These commands write fresh results to a temporary directory for review.
+
+```sh
+git clone https://github.com/julian-vargo/Praat-Mass-Analyzer.git ../Praat-Mass-Analyzer
+git -C ../Praat-Mass-Analyzer checkout c802863ac480683e13036fe24ce0344739cb04d0
+run=$(mktemp -d)
+cp assets/data/acousticslab/sample.zip "$run/"
+python3 tools/validate_acousticslab.py --data "$run" --pma ../Praat-Mass-Analyzer \
+  --lab /path/to/acoustics-lab --praat /path/to/praat_barren
+python3 tools/validate_acousticslab.py --data "$run" --check
+diff -u assets/data/acousticslab/comparison.csv "$run/comparison.csv"
+```
+
+The [summary CSV](assets/data/acousticslab/comparison.csv) separates recorded and synthetic inputs. The [archive](assets/data/acousticslab/validation.zip) contains both exports, the settings, executable and input hashes, and detailed tables. Keep both files together when updating `tools/validation.py` and `assets/comparison.js`. Review the quoted values and the selected interval against each new run.
 
 ## Refresh the charts
 
@@ -42,11 +69,13 @@ python3 tools/build.py
 python3 tools/check.py
 ```
 
-For a browser check, keep the local server running, install `playwright` and Chromium and run `node tools/browser-check.cjs 320` or `node tools/browser-check.cjs 1320`. Set `CHROMIUM_PATH` to use a system installation. The check loads every route and exercises the viewer controls.
+For a browser check, keep the local server running, install `playwright` and Chromium and run `node tools/browser-check.cjs 320` or `node tools/browser-check.cjs 1320`. Set `CHROMIUM_PATH` to use a system installation. The check loads every route and exercises guide search, the paired measurement chart and the viewer controls.
 
 ## Refresh the interface captures
 
-The checked-in WebP files and `tools/capture/motion.json` are enough to build the site. The native capture step needs the matching app checkout, Cargo and Pillow. Run it from the site root in a disposable directory outside the app. The script copies the application and instruments that copy to run its own UI and README renderer without opening a desktop window. Never run the instrumented executable on personal workbooks.
+The checked-in WebP files and `tools/capture/motion.json` are enough to build the site. The LingWrite frames under `assets/interface/lw-*` use the 2.0.1 native editor rendered offscreen at 1120 × 760. The AcousticsLab frames under `assets/interface/al-*` come from the 0.6.0 walkthrough and alignment window. Keep the frame dimensions, captions and pointer positions in sync with the images.
+
+The following LingSheets capture step needs the matching app checkout, Cargo and Pillow. Run it from the site root in a disposable directory outside the app. The script copies the application and instruments that copy to run its own UI and README renderer without opening a desktop window. Never run the instrumented executable on personal workbooks.
 
 ```sh
 capture_dir=$(mktemp -d)

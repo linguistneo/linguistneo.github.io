@@ -1,0 +1,57 @@
+{
+  "sizes": [],
+  "format": "lingwrite/ot-1",
+  "input": "/kat/",
+  "rows": [
+    {
+      "name": "[kat]",
+      "hand": "",
+      "cells": [
+        "*!",
+        ""
+      ]
+    },
+    {
+      "name": "[ka]",
+      "hand": "☞",
+      "cells": [
+        "",
+        "*"
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "name": "NoCoda",
+      "weight": "3",
+      "tied": false
+    },
+    {
+      "name": "Max",
+      "weight": "1",
+      "tied": false
+    }
+  ],
+  "mode": "stars",
+  "letters": true,
+  "shade": true,
+  "caps": true,
+  "rule": "#30343b",
+  "fill": "#e1e4e8",
+  "forms": {
+    "font": "Doulos SIL",
+    "size": 13.0,
+    "color": "#202124"
+  },
+  "headers": {
+    "font": "Doulos SIL",
+    "size": 13.0,
+    "color": "#202124"
+  },
+  "marks": {
+    "font": "Doulos SIL",
+    "size": 13.0,
+    "color": "#202124"
+  },
+  "width": 85.0
+}

@@ -64,7 +64,7 @@ if (search) {
       .filter((r) => r.score >= 0)
       .sort((a, b) => b.score - a.score || a.i - b.i);
     list.replaceChildren();
-    if (!ranking.length) list.textContent = "No matches. Try a test name, chart type or menu command.";
+    if (!ranking.length) list.textContent = "No matches. Try a chapter name or menu command.";
     for (const r of ranking.slice(0, 40)) {
       const a = document.createElement("a"),
         small = document.createElement("small");
@@ -83,7 +83,7 @@ if (search) {
     if (!pages) {
       list.textContent = "Loading the index…";
       try {
-        pages = await (await fetch("/assets/search.json")).json();
+        pages = await (await fetch(search.dataset.index || "/assets/search.json")).json();
       } catch {
         list.textContent = "Search is unavailable. Browse the chapters from Documentation.";
       }

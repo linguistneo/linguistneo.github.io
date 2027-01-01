@@ -4,6 +4,7 @@ import gzip
 import json
 import re
 import subprocess
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -79,8 +80,19 @@ for path, file in pages.items():
         seen_links[dest, unquote(parts.fragment)].add(path)
     charts.update(doc.xpath("//@data-plot"))
 
-for path, *_ in json.loads((root / "assets/search.json").read_text()):
-    seen_links[path, ""].add("search index")
+for app, index in [("lingsheets", "search.json"), ("lingwrite", "lingwrite-search.json"),
+                   ("acousticslab", "acousticslab-search.json")]:
+    urls = [entry[0] for entry in json.loads((root / "assets" / index).read_text())]
+    prefix = f"/{app}/"
+    expected = {p for p in pages if p.startswith(prefix)}
+    expected.discard("/lingsheets/documentation/statistics/methods/count-regression-poisson-and-negative-binomial/")
+    if len(urls) != len(set(urls)) or set(urls) != expected:
+        problems.append((index, "duplicate, missing or extra search entries", set(urls) ^ expected))
+    for path in urls:
+        seen_links[path, ""].add(index)
+    for path in (prefix, prefix + "documentation/"):
+        seen_links[path, ""].add(index)
+
 for (dest, anchor), origins in seen_links.items():
     file = root / dest.lstrip("/")
     if dest.endswith(".svg") and file.is_file() and dest not in ids:
@@ -107,6 +119,7 @@ for key in charts:
         problems.append((key, "missing plot or preview"))
 if not gzip.decompress((root / "assets/charts/viewer.gz").read_bytes()).startswith(b"\0asm"):
     problems.append(("bad viewer",))
+subprocess.run([sys.executable, root / "tools/validate_acousticslab.py", "--check"], check=True)
 for video in (root / "assets/media").glob("*.mp4"):
     streams = subprocess.check_output(
         ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", str(video)]

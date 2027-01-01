@@ -13,9 +13,12 @@ const base = "http://127.0.0.1:4173";
     if (r.status() >= 400) errors.push(r.url());
   });
   const checked = new Set();
-  const all = fs.readdirSync("lingsheets", { recursive: true }).filter((f) => f.endsWith("index.html"));
-  for (const f of all) {
-    const file = "lingsheets/" + f;
+  const all = ["lingwrite", "acousticslab", "lingsheets"].flatMap((app) =>
+    fs.readdirSync(app, { recursive: true })
+      .filter((f) => f.endsWith("index.html"))
+      .map((f) => app + "/" + f),
+  );
+  for (const file of all) {
     if (!fs.readFileSync(file, "utf8").includes("data-demo=")) continue;
     await page.goto(base + "/" + file);
     for (const fig of await page.locator(".demo").all()) {

@@ -19,6 +19,7 @@ from catalog import (
 )
 from illustrations import sample
 from ui import (
+    btn,
     capture,
     chart,
     demo,
@@ -32,6 +33,7 @@ from ui import (
     perf,
     plots,
     sections,
+    sheets,
     statistics,
 )
 
@@ -56,6 +58,19 @@ def chapter(group, title, lead, body, short=None, words=""):
     url = group + (short or slug(title)) + "/"
     page(url, title, lead, body, group, words=words)
     return url
+
+
+def section(app, path, title, icon, lead):
+    url = app.docs + path + "/"
+    page(url, title, lead, group=app.docs)
+    pages[url]["icon"] = icon
+    return url
+
+
+def guide(app, lead, title, intro, start, label, art, related=None):
+    page(app.docs, "Documentation", lead)
+    url, text = related or (app.extra, app.reference)
+    pages[app.docs]["quick"] = f"""<div class="quick"><div class="eyebrow">Start here</div><h2>{esc(title)}</h2><p>{esc(intro)}</p><div class="actions">{btn(start, label)}{btn(url, text, "arrow-right", "text")}</div><img alt="" src="/assets/media/{art}.svg"></div>"""
 
 
 def ref(group, file, title, lead, short):
@@ -1235,14 +1250,20 @@ pages[config + "hardware/"]["body"] = (
 )
 for k, (name, ic, lead) in sections.items():
     page(docs + k + "/", name, lead, "", docs)
+    pages[docs + k + "/"]["icon"] = ic
 page(
     perf,
     "Performance",
     "Compare opening, regression and first-filter times, then inspect memory use and hardware settings.",
     performance_body,
 )
-page(
-    docs,
-    "Documentation",
+guide(
+    sheets,
     "Learn the spreadsheet with a small vowel dataset, or jump to a specific tool, plot or statistical test.",
+    "Plot your first vowels",
+    "Open the vowel sample, filter by stress and make a vowel plot with reversed formant axes.",
+    category + "open-a-practice-workbook/",
+    "Open the sample",
+    "vowels",
+    related=(graph + "vowels/", "Vowel plots"),
 )
