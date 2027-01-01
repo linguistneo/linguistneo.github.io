@@ -1,16 +1,15 @@
 import json
-import subprocess
 from html import escape as esc
 
 from catalog import kinds, layers, root
 from illustrations import sample
 from scipy import stats
 
-site = "Linguist Neo"
+site = "Neolinguistics"
 ls = "/lingsheets/"
 docs = ls + "documentation/"
 perf = ls + "performance/"
-git = "https://github.com/linguistneo"
+git = "https://github.com/linguistneo/releases"
 graph = docs + "graphing/"
 statistics = docs + "statistics/"
 sections = {
@@ -47,8 +46,7 @@ def icon(n):
     return f'<img class="appicon" alt="" width="56" height="56" src="/assets/icons/{n}.png">'
 
 
-mark = '<svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0a7756"/><path d="M13 10H9V30H13M27 10H31V30H27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27V14H18V16C21 12 26 14 26 19V25Q26 31 20 31V28Q23 28 23 25V19C23 15 18 16 18 20V27Z" fill="#fff"/></svg>'
-(root / "assets/icons/site.svg").write_text(mark)
+mark = (root / "assets/icons/site.svg").read_text().strip()
 brand = f'<a class="brand" href="/">{mark}{site}</a>'
 
 
@@ -102,26 +100,12 @@ def emit(path, title, summary, body):
 <footer><div class="wrap">{brand}<a href="{docs}">Documentation</a><a href="{perf}">Performance</a><a href="{git}">{github} GitHub</a></div></footer></body></html>''')
 
 
-def grid(fill=False):
-    rows = ""
-    for i, (ph, st, d, f1, f2) in enumerate(sample.iloc[:11].values, 2):
-        result = f"<td>{1000 * d:.0f}</td>" if fill and i <= 6 else "<td></td>" if fill else ""
-        rows += f'<tr data-stress="{st}"><th>{i}</th><td>{ph}</td><td>{st}</td><td>{d:.3f}</td><td>{f1:.1f}</td><td>{f2:.1f}</td>{result}</tr>'
-    return f"""<table class="sheet"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th>{"<th>F</th>" if fill else ""}</tr></thead>
-    <tbody><tr><th>1</th><td>phoneme</td><td>stress</td><td>duration</td><td>f1_50</td><td>f2_50</td>{"<td>duration_ms</td>" if fill else ""}</tr>{rows}</tbody></table>"""
-
-
 def window():
-    return f"""<div class="appwindow" role="img" aria-label="LingSheets workbook with the MUHSIC vowel sample and a reversed F2 by F1 scatter plot of primary-stress vowels">
-    <div class="titlebar">{icon("LingSheets")} MUHSIC vowels.lsheet <span>−　□　×</span></div>
-    <div class="appmenu">File　 Edit　 View　 Insert　 Format　 Data　 Statistics　 Graphing　 Help</div>
-    <div class="apptools">{ico("undo-2")}{ico("redo-2")}<i></i>100% ⌄<i></i>General ⌄<i></i> Noto Sans　⌄ {ico("bold")}{ico("italic")}{ico("underline")} <b>A</b> <i></i>{ico("text-align-start")}{ico("filter")}{ico("sigma")}{ico("chart-column")}</div>
-    <div class="workarea"><div class="cells">{grid()}</div><div class="viewpane"><strong>Vowel space</strong><div class="key">{"".join(f'<span style="--k:{color}">{name}</span>' for name, color in zip(["IY", "IH", "AE", "AA", "UW"], ["#7255D9", "#159866", "#F19426", "#DD5068", "#2285EA"]))}</div><img alt="" src="/assets/media/vowels.svg"></div></div>
-    <div class="tabs">＋　 <strong>MUHSIC vowels</strong> <span>757 observations</span></div></div>"""
+    return '<img class="appwindow" fetchpriority="high" src="/assets/interface/hero.webp" width="1220" height="826" alt="A LingSheets workbook and the graph viewer showing a vowel plot grouped by phoneme.">'
 
 
 def home():
-    body = f'''<div class="wrap landing"><div class="intro"><h1>Tools for <em>linguists.</em></h1><p>Desktop apps for working with language data, writing, and speech.</p></div>
+    body = f'''<div class="wrap landing"><div class="intro"><h1>Tools for <em>[lɪŋgwɪsts]</em></h1></div>
     <section class="feature"><div class="feature-copy">{icon("LingSheets")}<h2>LingSheets</h2>
     <p>Explore language data, run statistical tests, and create publication-ready graphs in one spreadsheet.</p>
     <div class="actions">{btn(ls, "Explore LingSheets", "arrow-right", "mint")}<a class="lightlink" href="{docs}">{ico("book-open")}Documentation</a></div></div>
@@ -129,11 +113,11 @@ def home():
     <div class="duo">{little("LingWrite", "Write in IPA, draw syntax trees, and format interlinear glosses.", "tree")}{little("AcousticsLab", "Align transcripts and measure speech from audio recordings.", "pitch")}</div></div>'''
     emit(
         "/",
-        "Tools for linguists",
+        "Tools for [lɪŋgwɪsts]",
         "LingSheets, LingWrite and AcousticsLab. Desktop tools for linguistic research.",
         body,
     )
-    for name, art, lead, features, link, label in [
+    for name, art, lead, features in [
         (
             "LingWrite",
             "tree",
@@ -152,8 +136,6 @@ def home():
                     "Format a bibliography in the document. Version 2 is a native Rust preview. Keep your original files when moving from 1.5.1.",
                 ),
             ],
-            "/releases/tag/v2.0.1",
-            "Get the 2.0.1 preview",
         ),
         (
             "AcousticsLab",
@@ -173,8 +155,6 @@ def home():
                     "Use Data wrangling to select vowels and normalize formants. Open the resulting table in LingSheets for graphing and analysis.",
                 ),
             ],
-            "/releases/latest",
-            "Find a build",
         ),
     ]:
         emit(
@@ -183,7 +163,7 @@ def home():
             lead,
             f"""<div class="wrap productpage"><div class="smallcard {art}">{icon(name)}<h1>{name}</h1><p>{lead}</p><img class="art" src="/assets/media/{art}.svg" alt=""></div><div class="columns">"""
             + "".join(f"<div><h2>{a}</h2><p>{b}</p></div>" for a, b in features)
-            + f"""</div><div class="actions">{btn(git + "/" + name + link, label, "arrow-up-right")}{btn(git + "/" + name, "GitHub", "arrow-up-right", "outline")}</div><p class="muted">GitHub links require access to the {name} repository.</p></div>""",
+            + f"""</div><div class="actions">{btn(git, "Downloads", "arrow-up-right")}</div></div>""",
         )
 
 
@@ -191,29 +171,82 @@ def little(name, copy, art):
     return f"""<a href="/{name.lower()}/" class="smallcard {art}">{icon(name)}<h2>{name}</h2><p>{copy}</p><span>Explore {name} {ico("arrow-right")}</span><img class="art" src="/assets/media/{art}.svg" alt=""></a>"""
 
 
+motion = json.loads((root / "tools/capture/motion.json").read_text())
+
+
+def controls():
+    return f'<button class="expand" type="button" aria-label="Expand view">{ico("maximize-2")}</button>'
+
+
+def capture(key, description):
+    return f'<figure class="capture"><div class="screen"><img src="/assets/interface/{key}.webp" alt="{esc(description)}" loading="lazy"></div><figcaption><span>{esc(description)}</span>{controls()}</figcaption></figure>'
+
+
+def gallery_view(items):
+    first, label, _, description = items[0]
+    options = "".join(
+        f'<button type="button" data-view="{key}" aria-pressed="{str(key == first).lower()}" data-caption="{esc(copy)}">{swatch(color)}{label}</button>'
+        for key, label, color, copy in items
+    )
+    return (
+        f'<div class="gallery-view"><div class="choices">{options}</div>{capture(first, description)}</div>'
+    )
+
+
+def swatch(colors):
+    if not colors:
+        return ""
+    bg, accent = colors.split()
+    return f'<i style="background:{bg};border-left-color:{accent}"></i>'
+
+
+def palettes():
+    return gallery_view(
+        [
+            ("theme-1", "Light", "#f8fcfa #087953", "Light pairs a white sheet with green controls."),
+            ("theme-2", "Dark", "#192421 #80dfb6", "Dark uses pale green accents on a dark sheet."),
+            ("theme-3", "Paper", "#fcf6e9 #956224", "Paper uses warm ivory cells and brown accents."),
+            ("theme-4", "Midnight", "#171a2b #abb5ff", "Midnight pairs a navy sheet with lavender controls."),
+            ("theme-5", "Ocean", "#eff8ff #036b92", "Ocean highlights selected cells in blue."),
+            ("theme-6", "Graphite", "#242528 #d8b56b", "Graphite shows gold accents on charcoal."),
+        ]
+    )
+
+
+def panes():
+    return gallery_view(
+        [
+            ("pane-full", "Dashboard", "", "Sheets, Workflow, Statistics and Viewer share one window."),
+            ("pane-workflow", "Workflow", "", "Recorded operations appear beside the worksheet."),
+            ("hero", "Viewer", "", "View a plot alongside its source columns."),
+            (
+                "split-1",
+                "Side by side",
+                "",
+                "The split divides the worksheet into two views with independent scrolling.",
+            ),
+            (
+                "split-2",
+                "Top and bottom",
+                "",
+                "Scroll through distant rows while keeping the top view in place.",
+            ),
+        ]
+    )
+
+
 def demo(kind):
-    panes = {
-        "duplicate": ("Right-click the sheet tab", "Choose Duplicate", "Rename the new tab"),
-        "color": ("Select A1 to E1", "Choose Text and Fill", "Apply the new colors"),
-        "filter": ("Open the filter on stress", "Keep primary", "Review the visible rows"),
-        "blocks": ("Select the filter block", "Drag it above the model", "Apply workflow and refit"),
-        "fill": ("Select duration in C2", "Enter =C2*1000 in F2", "Fill the formula down"),
-        "select": ("Select the first measurement", "Extend the selection", "Check the selected values"),
-        "sharing": ("Select the cells to protect", "Choose Host only", "Check the protected range"),
-    }
-    a, b, c = panes[kind]
-    pop = {
-        "duplicate": "Rename<br><b>Duplicate</b><br>Save this sheet…",
-        "filter": "stress<br>☑ primary<br>☐ secondary<br>☐ none",
-        "color": "Text　 #087955<br>Fill　　 #D9F5EA<br><b>Apply</b>",
-        "sharing": "Protected ranges<br>B2:D6　 Host only",
-        "fill": "ƒx　 =C2*1000",
-        "select": "D2:E6",
-    }.get(kind, "")
-    inside = f'<div class="simgrid">{grid(kind == "fill")}<div class="rangemark"></div><div class="simtab">＋　<b>MUHSIC vowels</b><span>　 Practice</span></div><div class="popover">{pop}</div></div>'
-    if kind == "blocks":
-        inside = f'<div class="stack">{"".join(f"<div>{ico('grip-vertical')}{ico(ic)}<b>{name}</b><small>{v}</small></div>" for ic, name, v in [("folder-open", "Open", "MUHSIC vowels"), ("sigma", "Linear regression", "f2_50 ~ f1_50"), ("filter", "Filter to view", "stress = primary")])}</div>'
-    return f'''<div class="demo {kind}" data-step="0"><div class="simtitle">{icon("LingSheets")} {"LingBlocks" if kind == "blocks" else "MUHSIC vowels.lsheet"}</div><div class="simclip" aria-hidden="true">{inside}</div><div class="demobar"><button data-play aria-label="Play demonstration">{ico("play")}{ico("pause")}</button><div>{"".join(f"<span>{x}</span>" for x in (a, b, c))}</div><button data-step="0" aria-label="{a}"></button><button data-step="1" aria-label="{b}"></button><button data-step="2" aria-label="{c}"></button></div></div>'''
+    width, height, steps = motion[kind]
+    data = esc(json.dumps(steps, ensure_ascii=False, separators=(",", ":")))
+    return f'''<figure class="demo" data-demo="{kind}" data-steps="{data}">
+    <div class="screen"><img src="/assets/interface/{kind}-0.webp" width="{width}" height="{height}" alt="{esc(steps[0][0])}" loading="lazy">
+    <span class="pointer" aria-hidden="true"><svg viewBox="0 0 32 39"><path d="M2 2 28 23 16 24 22 35 16 38 10 26 2 34Z" fill="#122b27" stroke="white" stroke-width="2.6" stroke-linejoin="round"/></svg></span></div>
+    <figcaption class="demobar">
+    <button data-play type="button" aria-label="Play demonstration">{ico("play")}{ico("pause")}</button>
+    <button type="button" data-delta="-1" aria-label="Previous step">{ico("chevron-left")}</button>
+    <small>1 / {len(steps)}</small>
+    <button type="button" data-delta="1" aria-label="Next step">{ico("chevron-right")}</button>
+    <span>{esc(steps[0][0])}</span>{controls()}</figcaption></figure>'''
 
 
 def chart(key):
@@ -235,19 +268,6 @@ def chart(key):
 plots = json.loads((root / "tools/plots.json").read_text())
 
 
-def video(file, topic):
-    # Each slot is replaced independently. No player is rendered until a file exists.
-    path = root / f"assets/media/{file}.mp4"
-    if path.exists():
-        streams = subprocess.check_output(
-            ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", str(path)]
-        )
-        if streams.strip():
-            raise ValueError(f"Remove audio tracks from {path.name} with ffmpeg -an before building.")
-        return f'<video muted playsinline controls preload="metadata" aria-label="{topic}" src="/assets/media/{file}.mp4"></video>'
-    return f'<div class="video-slot" data-video="{file}">{ico("video")}<b>{topic}</b><span>Video coming soon</span></div>'
-
-
 def metrics():
     return """<div class="tablewrap"><table><thead><tr><th>Tool</th><th>Open</th><th>Fit</th><th>Total</th><th>Peak memory</th></tr></thead>
     <tbody><tr><td><strong>LingSheets 1.21</strong></td><td>1.02 s</td><td>1.09 s</td><td>1.97 s</td><td>20 MiB</td></tr>
@@ -257,10 +277,14 @@ def metrics():
 
 
 def overview():
-    b = f'''<div class="wrap overview"><section class="feature"><div class="feature-copy">{icon("LingSheets")}<h1>LingSheets</h1><p>Reproducible spreadsheets, statistics, and visualization for language research.</p><div class="actions">{btn(docs, "Read the docs", "book-open", "mint")}<a class="lightlink" href="{git}/LingSheets/releases">{ico("download")}Downloads</a></div><small>Downloads require GitHub repository access.</small></div>{window()}</section>
-    <div class="slots">{video("overview", "A tour of LingSheets")}{video("first-analysis", "Your first vowel study")}</div>'''
-    fitted = stats.linregress(sample.f1_50, sample.f2_50)
-    report = f"""<div class="report"><div class="simtitle">{ico("sigma")} Linear regression <small>757 complete rows</small></div><div>Response <b>f2_50</b></div><div>Predictor <b>f1_50</b></div><table><tr><th>Term</th><th>Estimate</th><th>SE</th></tr><tr><td>Intercept</td><td>{fitted.intercept:.3f}</td><td>{fitted.intercept_stderr:.3f}</td></tr><tr><td>f1_50</td><td>{fitted.slope:.3f}</td><td>{fitted.stderr:.3f}</td></tr></table></div>"""
+    b = f'''<div class="wrap overview"><section class="feature"><div class="feature-copy">{icon("LingSheets")}<h1>LingSheets</h1><p>Reproducible spreadsheets, statistics, and visualization for language research.</p><div class="actions">{btn(docs, "Read the docs", "book-open", "mint")}<a class="lightlink" href="{git}">{ico("download")}Downloads</a></div></div>{window()}</section>'''
+    fitted = stats.linregress(sample.duration, sample.f1_50)
+    intercept_p = 2 * stats.t.sf(abs(fitted.intercept / fitted.intercept_stderr), len(sample) - 2)
+
+    def probability(p):
+        return "&lt; 0.001" if p < 0.001 else f"{p:.3f}"
+
+    report = f"""<div class="report"><div class="simtitle">{ico("sigma")} Linear regression <small>{len(sample)} complete rows</small></div><div>Response <b>F1 (Hz)</b></div><div>Predictor <b>Duration (s)</b></div><table><tr><th>Term</th><th>Estimate</th><th>p</th></tr><tr><td>Intercept</td><td>{fitted.intercept:.3f}</td><td>{probability(intercept_p)}</td></tr><tr><td>Duration</td><td>{fitted.slope:.3f}</td><td>{probability(fitted.pvalue)}</td></tr></table></div>"""
     for tag, name, copy, url, media in [
         (
             "Data",
@@ -271,8 +295,8 @@ def overview():
         ),
         (
             "Statistics",
-            "How does F2 change with F1?",
-            f"In the MUHSIC sample, the fitted slope is {fitted.slope:.2f} Hz per Hz. This pooled estimate mixes five vowel categories. Fit your own model, inspect its uncertainty and compare groups.",
+            "How does duration affect F1?",
+            f"Across five vowel categories, an extra 100 ms of duration is associated with a {abs(fitted.slope) / 10:.2f} Hz {'increase' if fitted.slope > 0 else 'decrease'} in predicted F1. This estimate is close to zero relative to its uncertainty.",
             statistics,
             report,
         ),
@@ -285,15 +309,15 @@ def overview():
         ),
         (
             "LingBlocks",
-            "Run the same analysis again.",
+            "Make your analyses reproducible",
             "Move a filter ahead of a model, compare distributions before and after a step, then replay the workflow on another spreadsheet or export readable Rust.",
             docs + "lingblocks/",
             demo("blocks"),
         ),
     ]:
         b += f'<section class="showcase"><div><div class="eyebrow">{tag}</div><h2>{name}</h2><p>{copy}</p>{btn(url, "Explore " + tag, "arrow-right", "text")}</div>{media}</section>'
-    b += f"""<section class="widecopy"><div class="eyebrow">Performance</div><h2>10 million rows, 130 million fields</h2><p>Predict nasalance from duration, F1 and F2 with ordinary least squares on a 1.11 GB synthetic CSV.</p>{metrics()}{btn(perf, "Methods, timings and CPU settings", "arrow-right", "text")}</section>
-    <section class="widecopy"><h2>Statistical accuracy</h2><p>Use Help → Scientific checks in LingSheets to compare 46 values with bundled references. These comparisons cover specific datasets and settings.</p><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Checked</th><th>Max. absolute difference</th></tr></thead><tbody>"""
+    b += f"""<section class="widecopy"><div class="eyebrow">Performance</div><h2>LingSheets saves you time, memory, and computing power</h2><p>Running a linear regression with 10 million rows and 130 million fields, we calculated linear regression run times with one continuous response and three continuous predictors.</p>{metrics().split("<p>")[0]}{btn(perf, "Methods, timings and CPU settings", "arrow-right", "text")}</section>
+    <section class="widecopy"><h2>Statistical Accuracy you can trust</h2><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Checked</th><th>Max. absolute difference</th></tr></thead><tbody>"""
     for a, c, d in [
         ("R · lm", "Speaker and word fixed effects, SEs", "8.33 × 10⁻¹⁷"),
         ("R · glm", "Logistic coefficients and SEs", "7.06 × 10⁻⁸"),

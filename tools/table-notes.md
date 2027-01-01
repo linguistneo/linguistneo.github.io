@@ -1,6 +1,6 @@
 ## Distribution tables
 
-Open the [MUHSIC sample](/assets/data/muhsic.csv), select **Statistics → Explore → Descriptive statistics** and put `f1_50` under **Measurements**. Run once with no split, then split by `phoneme`. Use **Advanced** to request the normality checks and a Q–Q plot. The five split counts should total 757. A pooled shape can reflect the mixture of categories.
+Each numeric measurement has a separate row. Optional categorical splits produce one row per combination of observed levels.
 
 Write $x_{(1)},\ldots,x_{(n)}$ for sorted measurements and $m_r=n^{-1}\sum_i(x_i-\bar x)^r$ for their central moments. The sample SD is $s=\sqrt{nm_2/(n-1)}$.
 
@@ -45,7 +45,7 @@ $$
 
 ## Estimates and equivalence
 
-Filter the sample to IH and IY. In [Independent samples t test](/lingsheets/documentation/statistics/methods/independent-samples-t-test/), compare `f1_50` by `phoneme`. Under **Advanced** choose Welch, a zero null difference and a two-sided confidence level of 95%. Check that IH is first. With all stress levels retained, the difference is about 10.42 Hz. Swapping the groups changes the signs of the estimate and t statistic.
+The independent samples t test estimates a difference in means. Group order determines the sign of the estimate.
 
 The **Difference** column subtracts the specified null from the signed sample contrast. Call the result $\delta$. The usual interval is $\delta\pm t_{1-\alpha/2,\nu}SE$. For pooled variance, use
 
@@ -69,7 +69,7 @@ A large ordinary p-value can occur when a confidence interval is too wide to dec
 
 ## Variance and fitted contrasts
 
-For the [Welch one-way analysis](/lingsheets/documentation/statistics/methods/welch-anova/), choose `f1_50` as the response and `phoneme` as the factor. Clear both filters from the two-group example. Check for five levels, then read the numerator and denominator degrees of freedom. For $k$ levels define $w_j=n_j/s_j^2$, $W=\sum_j w_j$ and $\bar x_w=\sum_jw_j\bar x_j/W$. A zero group variance makes its weight undefined.
+Welch’s one-way analysis compares continuous outcomes across independent discrete groups. Each group needs an estimable variance.
 
 $$
 B=\sum_{j=1}^k\frac{(1-w_j/W)^2}{n_j-1},\qquad \nu_1=k-1,\qquad \nu_2=\frac{k^2-1}{3B}
@@ -123,11 +123,11 @@ otherwise:
     interpolate at the lower and upper probabilities
 ```
 
-The MUHSIC sample lacks speaker IDs. Use row resampling only to practice the controls here. In a speaker-based study, supply a real cluster identifier when resampling whole speakers.
+The resampling unit must match the independent sampling unit. Observations clustered within subjects require a resampling scheme that preserves that dependence.
 
 ## Contingency tables and agreement
 
-Cross-tabulate `phoneme` by `stress`. In the first column of counts for IH, **none** occurs 193 times. The row total is 326, the column total is 297 and the overall count is 757. The row percentage is $100(193/326)$ and the column percentage is $100(193/297)$. Under independence the expectation is $326(297)/757$, about 127.90. The cell has more observations than expected under independence.
+A two-way count table crosses the levels of two discrete variables. Marginal counts determine each expected count under independence.
 
 For observed count $O$, row total $r$, column total $c$ and sample size $N$, use $E=rc/N$. Compute the Pearson residual $R=(O-E)/\sqrt E$, the contribution $R^2$, and the adjusted residual $R/\sqrt{(1-r/N)(1-c/N)}$. Sparse expectations deserve a check against exact or fixed-margin Monte Carlo inference.
 

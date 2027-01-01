@@ -34,6 +34,8 @@ cache.mkdir(exist_ok=True, parents=True)
 def markdown(s):
     if not s:
         return ""
+    s = re.sub(r"\b[A-Z]+ vowels\b", "Vowels", s)
+    s = re.sub(r"bundled [A-Z]+ sample", "bundled vowel sample", s)
     # Keep raw visual components independent of Markdown parsing and heading IDs.
     s = re.sub(r"{\\rm ([\w ]+)}", r"{\\mathrm{\1}}", s)
     components = []
@@ -102,7 +104,7 @@ def navlinks(path):
                 b += f'<a href="{graph}#statistical-layers">Statistical layers</a><a href="{graph}#marks-guides">Marks &amp; guides</a>'
         if op and "family" in pages[path]:
             b += link(path, "current")
-        for c in nav[p]:
+        for c in [] if p == statistics and path in sequence[statistics] else nav[p]:
             b += f'<a {active(c)} href="{c}">{esc(name(c))}</a>'
         b += "</div></details>"
     b += '<div class="navheading">Performance</div>' + row(perf, "gauge")
@@ -141,13 +143,15 @@ def entries(p):
 
 def hub(p):
     if p == docs:
-        out = f"""<div class="quick"><div class="eyebrow">Start here</div><h2>Plot your first vowels</h2><p>Open the MUHSIC sample, filter by stress and make a vowel plot with reversed formant axes.</p><div class="actions">{btn(category + "open-a-practice-workbook/", "Open the sample")}{btn(graph + "vowels/", "Vowel plots", "arrow-right", "text")}</div><img alt="" src="/assets/media/vowels.svg"></div><h2>Chapters</h2><div class="sectionlist">"""
+        out = f"""<div class="quick"><div class="eyebrow">Start here</div><h2>Plot your first vowels</h2><p>Open the vowel sample, filter by stress and make a vowel plot with reversed formant axes.</p><div class="actions">{btn(category + "open-a-practice-workbook/", "Open the sample")}{btn(graph + "vowels/", "Vowel plots", "arrow-right", "text")}</div><img alt="" src="/assets/media/vowels.svg"></div><h2>Chapters</h2><div class="sectionlist">"""
         for k, (title, ic, desc) in sections.items():
             out += f'<a href="{docs + k}/">{ico(ic)}<div><strong>{esc(title)}</strong><p>{desc}</p></div>{ico("chevron-right")}</a>'
         return out + "</div>"
     if p not in nav:
         return ""
     if p in gallery:
+        if p == statistics:
+            return entries(p) + '<h2 id="guides">Reference guides</h2>' + guide_list(p)
         paths = nav[p]
         short = paths[:4]
         out = (
@@ -155,10 +159,7 @@ def hub(p):
             + "".join(link(x) for x in short)
             + f'<a href="#guides">All guides {ico("chevron-down")}</a></div>'
         )
-        if p == statistics:
-            out += f'<p>For prediction on new observations, see <a href="{statistics}machine-learning/">Machine learning</a>. For a first analysis, start with <a href="{statistics}methods/descriptive-statistics/">Descriptive statistics</a>.</p>'
-        else:
-            out += '<p>Choose a graph for an interactive example and a downloadable CSV. Jump to <a href="#statistical-layers">statistical layers</a> or <a href="#marks-guides">marks and guides</a>.</p>'
+        out += '<p>Each example includes the graph editor, an interactive plot and a downloadable CSV. Jump to <a href="#statistical-layers">statistical layers</a> or <a href="#marks-guides">marks and guides</a>.</p>'
         return out + entries(p) + '<h2 id="guides">All guides</h2>' + guide_list(p)
     return ("<h2>More on performance</h2>" if p == perf else "") + guide_list(p)
 
@@ -172,6 +173,8 @@ def guide_list(p):
 
 def neighbors(p):
     g = pages[p]["group"]
+    if g == statistics and p in sequence[g]:
+        return f'<nav class="neighbors"><a href="{statistics}#catalog">{ico("arrow-left")} Method finder</a></nav>'
     paths = sequence[g] if p in sequence[g] else nav.get(g, [])
     if p not in paths:
         return ""
@@ -189,7 +192,7 @@ def layout(path, info, body):
         crumbs += ico("chevron-right") + link(docs)
     if g and g != docs:
         crumbs += ico("chevron-right") + link(g)
-    if family:
+    if family and g != statistics:
         crumbs += ico("chevron-right") + f'<a href="{g}#{slug(family)}">{esc(family)}</a>'
     lead = esc(info["lead"])
     title = esc(info["title"])
@@ -210,6 +213,8 @@ def layout(path, info, body):
 
 def rewrite(a, here):
     href = html.unescape(a[1])
+    if href.lower().startswith("https://github.com/linguistneo"):
+        return f'href="{git}"'
     if href.startswith(("http:", "https:", "mailto:", "/")):
         return a[0]
     file, _, fragment = href.partition("#")
@@ -221,11 +226,10 @@ def rewrite(a, here):
         target = refs[Path(file).stem]
     elif file.startswith("../benchmarks/") and (root / "assets/data" / Path(file).name).exists():
         target = "/assets/data/" + Path(file).name
-    elif file.endswith("muhsic_vowels_sample.csv"):
-        target = "/assets/data/muhsic.csv"
+    elif file.endswith("_vowels_sample.csv"):
+        target = "/assets/data/vowels.csv"
     else:
-        rel = file[3:] if file.startswith("../") else "markdowns/" + file
-        target = git + "/LingSheets/blob/main/" + rel
+        target = git
     if fragment:
         bare = re.sub("^16[a-f]--", "", fragment)
         if not file and bare not in ids[here]:
@@ -239,7 +243,7 @@ def rewrite(a, here):
             )
         if bare in ids.get(target, []):
             target += "#" + bare
-        elif target.startswith("https://"):
+        elif target.startswith("https://") and target != git:
             target += "#" + fragment
         elif target in ids:
             found = next((i for i in ids[target] if slug(i) == slug(bare)), None)
@@ -262,8 +266,6 @@ def build():
     ]
     for url, info in pages.items():
         body = re.sub(r'href="([^"]+)"', lambda m: rewrite(m, url), rendered[url])
-        if 'href="https://github.com/linguistneo/' in body:
-            body += '<p class="access">Links to the app’s source files and releases require GitHub repository access.</p>'
         emit(url, info["title"] + " · LingSheets", info["lead"], layout(url, info, body))
         if info["group"]:
             search.append(
@@ -280,10 +282,23 @@ def build():
                     + plain(body)[:450],
                 ]
             )
+    # Keep existing bookmarks to the former combined count-model page useful.
+    former = statistics + "methods/count-regression-poisson-and-negative-binomial/"
+    choices = "".join(
+        link(url)
+        for family, url, key in gallery[statistics]
+        if key in {"s9", "s103", "s104", "s105", "s106", "s107"}
+    )
+    emit(
+        former,
+        "Count regression · LingSheets",
+        "Choose the fitted count distribution.",
+        f'<div class="wrap productpage"><h1>Count regression</h1><p>Choose the distribution shown under Count family.</p><div class="chiplinks">{choices}</div></div>',
+    )
     (root / "assets/search.json").write_text(
         json.dumps(search, ensure_ascii=False, separators=(",", ":")) + "\n"
     )
-    print(len(pages) + 4, "pages built")
+    print(len(pages) + 4, "documentation routes built")
 
 
 if __name__ == "__main__":

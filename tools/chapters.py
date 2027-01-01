@@ -4,7 +4,6 @@ from collections import defaultdict
 from html import escape as esc
 from shutil import copyfile
 
-import pandas as pd
 from catalog import (
     families,
     helptext,
@@ -19,8 +18,22 @@ from catalog import (
     tests,
 )
 from illustrations import sample
-from scipy import stats as scipy
-from ui import chart, demo, docs, graph, ico, metrics, perf, plots, sections, statistics
+from ui import (
+    capture,
+    chart,
+    demo,
+    docs,
+    gallery_view,
+    graph,
+    ico,
+    metrics,
+    palettes,
+    panes,
+    perf,
+    plots,
+    sections,
+    statistics,
+)
 
 pages = {}
 nav = defaultdict(list)
@@ -55,20 +68,36 @@ def part(file, start=1, end=None):
     s = re.sub(r"^!\[.*?\]\(.*?\)\s*$", "", s, flags=re.M)
     s = re.sub(r"<img[^>]*>", "", s)
     s = re.sub(r"^## 1\.6[a-f] · ", "## ", s, flags=re.M)
+    if file == "GUIDE":
+        s = re.sub(r"^While the repository is private,.*$", "", s, flags=re.M)
+        s = re.sub(
+            r"## Build the current Windows app.*?## Try a dataset",
+            "## Downloads\n\n[Public releases](https://github.com/linguistneo/releases)\n\n## Try a dataset",
+            s,
+            flags=re.S,
+        )
+        s = s.replace("from [its own repository](../toy%20data)", "from the data repository")
     return s.strip()
 
 
-def download(file="muhsic.csv", title="Download the MUHSIC sample"):
+def download(file="vowels.csv", title="Download the vowel sample"):
     return f'<a class="download" download href="/assets/data/{file}">{ico("download")}{title}</a>'
 
 
-def lesson(title, lead, steps, check, mode=None):
+def lesson(title, lead, steps, check, mode):
+    topics = {
+        "paste": "Paste special",
+        "freeze": "Freeze headings",
+        "comment": "Add a comment",
+        "image": "Insert an image",
+    }
     sequence = "\n".join(f"{j}. {txt}" for j, txt in enumerate(steps.split("|"), 1))
     chapter(
         category,
         title,
         lead,
-        (demo(mode) + "\n\n" if mode else "")
+        "\n\n".join((f"## {topics[m]}\n\n" if m in topics else "") + demo(m) for m in mode.split())
+        + "\n\n"
         + "## In the workbook\n\n"
         + sequence
         + "\n\n## Check your work\n\n"
@@ -81,14 +110,14 @@ def lesson(title, lead, steps, check, mode=None):
 lesson(
     "Open a practice workbook",
     "Start with five columns of vowel measurements.",
-    "Choose **File → Toy Data → MUHSIC vowels · 757-row sample**. You can also download the CSV below and press **Ctrl+O**.|Check the first row. A is phoneme, B is stress, C is duration in seconds and D and E are midpoint F1 and F2 in Hz.|Use **Save As** to save a native `.lsheet` workbook. Use a fresh name for experiments.",
+    "Choose **File → Toy Data → Vowels · 757-row sample**. You can also download the CSV below and press **Ctrl+O**.|Check the first row. A is phoneme, B is stress, C is duration in seconds and D and E are midpoint F1 and F2 in Hz.|Use **Save As** to save a native `.lsheet` workbook. Use a fresh name for experiments.",
     "Row 2 begins with IH and primary. The last observation is on row 758. For a temporary practice workbook choose **Help → Tutorial**. Finishing or leaving the tour discards its practice edits.",
-    "select",
+    "open",
 )
 lesson(
     "Duplicate a sheet or workbook",
     "Keep an untouched version before trying a transformation.",
-    "Right-click the **MUHSIC vowels** tab at the bottom. Choose **Duplicate**.|Right-click the new tab, choose **Rename** and call it Practice. Drag the tab next to the original.|To make an independent file containing every sheet, choose **File → Make a copy**. Pick a different name. To export one tab use **Save this sheet…** on its menu.",
+    "Right-click the **Vowels** tab at the bottom. Choose **Duplicate**.|Right-click the new tab, choose **Rename** and call it Practice. Drag the tab next to the original.|To make an independent file containing every sheet, choose **File → Make a copy**. Pick a different name. To export one tab use **Save this sheet…** on its menu.",
     "Change one cell on Practice, then return to the original tab. Its value should be unchanged. A workbook copy includes rows hidden by a filter.",
     "duplicate",
 )
@@ -111,14 +140,14 @@ lesson(
     "Convert one duration to milliseconds and repeat it down a column.",
     "Enter `duration_ms` in F1 and `=C2*1000` in F2. Press Enter.|Select F2 and drag the small green handle down to F6. Inspect each formula. For a number series select two starting values before dragging. Hold Ctrl to repeat the pattern.|Copy F2:F6. Select G2 and press **Ctrl+Shift+V** for values only. **Edit → Paste special** also offers formulas, formatting, comments, contents, transpose and skip blanks.",
     "F2 and G2 both display 178. Edit C2 temporarily. Only F2 recalculates. Restore C2. Copy special can place formula text on the system clipboard.",
-    "fill",
+    "fill paste",
 )
 lesson(
     "Rows, columns and frozen headers",
     "Make room for new data and keep the headings visible.",
     "Click a column letter or row number. Drag across headings or Shift-click to extend. Right-click to insert or delete the selected range. Clear filters before structural edits.|Drag a divider to resize. Double-click to reset or enter a size in **Format**.|Choose **View → Freeze rows and columns** and freeze the first row and first column. Use **Ctrl+0** to reset zoom.",
     "Scroll down and to the right. Phoneme names and the heading row should stay visible. For separate scroll positions choose **View → Split worksheet**.",
-    "select",
+    "column freeze",
 )
 lesson(
     "Write a formula",
@@ -127,6 +156,7 @@ lesson(
     "The first ratio is 1. The next compares C3 with C2. Start formula text with an apostrophe to store it literally. See the [function index]("
     + category
     + "formulas/).",
+    "formula",
 )
 lesson(
     "Find and replace",
@@ -135,25 +165,35 @@ lesson(
     "Use Undo before continuing. Under a filter, selection-based replacements skip hidden rows. See [regular expressions]("
     + data_url
     + "regex/) to practice first.",
+    "find",
 )
 lesson(
     "IPA, comments and images",
     "Annotate observations without overwriting a measurement.",
     "Choose **Insert → Special characters** or **Ctrl+Shift+U**. Search IPA or Unicode and insert a symbol in a spare cell.|Right-click a measurement and choose **Add comment**. Hover over its corner to read the note.|Select a cell, then **Insert → Image in cell** for PNG, JPEG or BMP. Use **Insert in cell** in the graph editor for a chart snapshot.",
     "Embedded objects preserve the underlying value. Save as `.lsheet` and reopen to verify the note and object. Pictures are resized to at most 720 pixels on the long edge. Keep the original for printing.",
+    "symbols comment image",
 )
 chapter(
     category,
     "Save, undo and recover",
     "Understand the session journal, backups and native saves.",
-    part("DATA", 111, 123) + "\n\n" + part("DATA", 145, 152) + "\n\n" + part("INTEGRATION", 55, 62),
+    demo("saving")
+    + "\n\n## Recover an interrupted session\n\n"
+    + demo("recovery")
+    + "\n\n"
+    + part("DATA", 111, 123)
+    + "\n\n"
+    + part("DATA", 145, 152)
+    + "\n\n"
+    + part("INTEGRATION", 55, 62),
     "save-and-recover",
 )
 chapter(
     category,
     "Grid and keyboard reference",
     "Look up common shortcuts and toolbar commands.",
-    part("GUIDE", 107, 148),
+    capture("keys", "Keyboard shortcuts and current bindings.") + "\n\n" + part("GUIDE", 107, 148),
     "shortcuts",
 )
 ref(
@@ -167,8 +207,8 @@ chapter(
     data_url,
     "Filter from a heading",
     "Show only primary-stress tokens, then add an inclusive range for F1.",
-    demo("filter")
-    + "\n\nIn the MUHSIC sample, open B, deselect all and check **primary**. Expect 433 data rows. Add an F1 range of 200 through 600 Hz on D. Clear D to return to the 433 rows.\n\n"
+    demo("heading")
+    + "\n\nIn the vowel sample, open B, deselect all and check **primary**. Expect 433 data rows. Add an F1 range of 200 through 600 Hz on D. Clear D to return to the 433 rows.\n\n"
     + part("DATA", 68, 81),
     "column-filters",
 )
@@ -176,8 +216,12 @@ chapter(
     data_url,
     "Combine and save filters",
     "Decide whether to hide observations or remove them from the working copy.",
-    part("DATA", 159, 182)
-    + '\n\n## Try an equation\n\nUse the sample and enter the expression below in **Use an equation instead**. Verify that each visible token has primary stress and a duration of at least 100 ms.\n\n```\nAND([stress]="primary";[duration]>=0.1)\n```\n\n'
+    demo("filter")
+    + "\n\n## Filter from the toolbar\n\nSelect a cell, then click the funnel in the top bar. **View matches** keeps the heading and all matching observations.\n\n"
+    + part("DATA", 159, 182)
+    + "\n\n## Try an equation\n\n"
+    + demo("equation")
+    + '\n\nUse the sample and enter the expression below in **Use an equation instead**. Verify that each visible token has primary stress and a duration of at least 100 ms.\n\n```\nAND([stress]="primary";[duration]>=0.1)\n```\n\n'
     + download(),
     "advanced-filters",
 )
@@ -188,6 +232,9 @@ chapter(
     "Regular expressions",
     "Try a pattern against all 757 phoneme labels. Matching groups light up as you type.",
     lab
+    + "\n\n"
+    + demo("regex")
+    + "\n\n"
     + r"""
 
 This practice box uses the browser’s regular expression engine and recognizes an initial `(?i)` flag. The examples use syntax shared with LingSheets. Check advanced expressions in the app.
@@ -262,12 +309,19 @@ for name, lead, a, b, key in [
         "parquet",
     ),
 ]:
-    chapter(data_url, name, lead, part("DATA", a, b), key)
+    example = {
+        "variables": capture("variables", "Variable types, levels and missing values."),
+        "dropdowns": demo("dropdown"),
+        "join": demo("combine"),
+        "reshape": demo("reshape"),
+        "recode": demo("recode-menu"),
+    }.get(key, "")
+    chapter(data_url, name, lead, example + "\n\n" + part("DATA", a, b), key)
 chapter(
     data_url,
     "What-if analysis",
     "Find an input, satisfy constraints or compare named scenarios.",
-    part("STATISTICS", 35, 42),
+    demo("what-if") + "\n\n" + part("STATISTICS", 35, 42),
     "what-if",
 )
 
@@ -280,10 +334,10 @@ chapter(
 
 ## Record the steps
 
-1. Save a fresh copy of the MUHSIC sample. Open **View → Panes → Workflow**. Open **Statistics → Regression → Linear regression**. Fit f2_50 on f1_50. The initial model uses 757 rows.
+1. Save a fresh copy of the vowel sample. Open **View → Panes → Workflow**. Open **Statistics → Regression → Linear regression**. Fit a continuous response using duration as the predictor. The initial model uses 757 rows.
 2. Return to the input sheet. With **Data → Filter to view** keep primary stress. Open **File → View LingBlocks**. In the recorded sequence the model ran before the filter.
 3. Drag the filter above the model, checking that both refer to the input tab. Uncheck a step to skip it or press Escape to cancel a drag. Choose **Apply workflow**.
-4. Inspect the refitted result. With the input filter in place the sample has 433 observations. Compare the fits in the [statistics walkthrough](/lingsheets/documentation/statistics/worked-example/).
+4. Inspect the refitted result. With the input filter in place the sample has 433 observations. The [linear regression reference](/lingsheets/documentation/statistics/methods/linear-regression/) describes the coefficient table.
 
 ## Drafts and history
 
@@ -295,14 +349,16 @@ chapter(
     blocks,
     "Inspect before and after",
     "Review the input distribution, missing values and changed rows at a single step.",
-    part("DATA", 82, 87) + "\n\n" + part("DATA", 145, 152),
+    demo("inspect") + "\n\n" + part("DATA", 82, 87) + "\n\n" + part("DATA", 145, 152),
     "inspect",
 )
 chapter(
     blocks,
     "Export reproducible Rust",
     "Choose between the current draft and the actions already applied to the sheet.",
-    r"""
+    demo("rust")
+    + "\n\n"
+    + r"""
 ## Pick the source
 
 | What you need | Command | What it includes |
@@ -317,7 +373,7 @@ chapter(
 Look for the input path, any Parquet selection and the `step!` calls with their comments. Read the control flow in this order. This is pseudocode for the practice workflow.
 
 ```
-input ← open original MUHSIC CSV
+input ← open original vowel CSV
 sheet ← select input tab 1
 visible ← filter sheet where stress equals "primary"
 result ← regress f2_50 on f1_50 using visible rows
@@ -356,14 +412,16 @@ chapter(
     sharing,
     "Host or join a sheet",
     "Prepare a separate sheet if you need to keep any rows private.",
-    part("DATA", 25, 37),
+    demo("host") + "\n\n" + part("DATA", 25, 37) + "\n\n## Join with an invitation\n\n" + demo("joiner"),
     "host-and-join",
 )
 chapter(
     sharing,
     "Cursors and connections",
     "Locate collaborators, manage cursor visibility and check synchronization.",
-    part("DATA", 38, 43)
+    capture("host-4", "Host controls for collaborator permissions, cursor visibility and connection status.")
+    + "\n\n"
+    + part("DATA", 38, 43)
     + "\n\n## Reconnect safely\n\nSave local changes first. Confirm that the host is still running, the address belongs to the intended network and the current invitation is valid. If sorting or another structural operation ended sharing, compare unsynced edits before joining the replacement session.",
     "cursors",
 )
@@ -378,7 +436,9 @@ chapter(
     sharing,
     "Share an extract or figure",
     "Choose what to send when a live connection is unnecessary.",
-    """## Send only visible rows
+    capture("tabs-5", "Figure dimensions and export controls in the graph editor.")
+    + "\n\n"
+    + """## Send only visible rows
 
 Create a separate non-native extract with **Export visible rows only**. Reopen it and check the columns, row count and first and last records. A normal workbook save keeps hidden rows. A live invitation sends every cell on the selected sheet.
 
@@ -395,7 +455,17 @@ chapter(
     config,
     "Appearance and layout",
     "Choose a theme, change fonts and recover hidden controls.",
-    """## Personalize the interface
+    demo("appearance-menu")
+    + "\n\n## Built-in palettes\n\nCompare the same worksheet and plot in six built-in themes. **System** follows the operating system. **Create a theme** lets you pair a custom background with an accent.\n\n"
+    + palettes()
+    + "\n\n## Panes and splits\n\n"
+    + panes()
+    + "\n\n**View → Panes** controls which tools share the window. Drag a pane header to swap positions and a divider to change the available space. **View → Split worksheet** gives two independently scrollable views of the same data.\n\n"
+    + demo("panes")
+    + "\n\n"
+    + demo("split")
+    + "\n\n"
+    + """## Personalize the interface
 
 1. Open **View → Appearance**. Choose the theme, accent and default font. Use a local TTF or OTF file to add a font, then choose **Save changes**. Check IPA coverage before sharing a workbook.
 2. Under **Workspace** arrange the formula bar, grid, status bar, sheet tabs and column headings. Switch column letters to numbers here. **Top icons**, **Toolbar controls** and **Menus** each have separate lists. Drag handles to reorder components.
@@ -409,21 +479,23 @@ chapter(
     config,
     "Files and recovery",
     "Choose a file format and plan room for temporary files, backups and native objects.",
-    part("GUIDE", 171, 211),
+    capture("save", "Native formats, exports and backup settings.") + "\n\n" + part("GUIDE", 171, 211),
     "files",
 )
 chapter(
     config,
     "Projects and working directories",
     "Set a working folder and override the destinations for History, LingBlocks, Source, Models and Graphs.",
-    part("DATA", 7, 24),
+    demo("locations") + "\n\n" + part("DATA", 7, 24),
     "working-directories",
 )
 chapter(
     config,
     "Shortcuts and global options",
     "Review account preferences, automatic model refresh, compute devices and display choices.",
-    """## Keyboard and display
+    capture("keys", "Choose a command to modify a keyboard shortcut.")
+    + "\n\n"
+    + """## Keyboard and display
 
 Open **Help → Keyboard shortcuts**. Select the command and press its new binding. Try it in a blank workbook. Use **View → Minimize toolbar** for extra space and **View → Panes → Sheets only** to return to the grid.
 
@@ -518,7 +590,22 @@ for title, lead, start, end, short in [
         "export": "g18",
         "templates": "g66",
     }[short]
-    chapter(graph, title, lead, chart(key) + "\n\n" + text[text.index(start) : text.index(end)], short)
+    example = {
+        "editor": demo("graph") + "\n\n" + demo("tabs"),
+        "style": capture("tabs-2", "Style controls for the active graph.") + "\n\n" + demo("layers"),
+        "vowels": capture("g0", "Vowel plot controls and data ellipse."),
+        "maps": capture("g54", "Coordinate fields for a point map."),
+        "sampling": capture("tabs-1", "Row selection and sampling controls."),
+        "export": capture("tabs-5", "File formats and export size."),
+        "templates": capture("tabs-6", "Graph template controls."),
+    }[short]
+    chapter(
+        graph,
+        title,
+        lead,
+        example + "\n\n" + chart(key) + "\n\n" + text[text.index(start) : text.index(end)],
+        short,
+    )
 ref(
     graph,
     "GRAPHS",
@@ -528,61 +615,15 @@ ref(
 )
 
 
-# Recompute practice results from the unmodified sample. Never substitute the benchmark fixtures.
-def fit_table():
-    table = "| Selection | n | Intercept | F1 slope | Slope SE | 95% slope interval | R² |\n|---|---|---|---|---|---|---|\n"
-    for name, df in [("All tokens", sample), ("Primary", sample[sample.stress == "primary"])]:
-        r = scipy.linregress(df.f1_50, df.f2_50)
-        d = scipy.t.ppf(0.975, len(df) - 2) * r.stderr
-        table += f"|{name}|{len(df)}|{r.intercept:.3f}|{r.slope:.4f}|{r.stderr:.4f}|{r.slope - d:.4f} to {r.slope + d:.4f}|{r.rvalue**2:.4f}|\n"
-    return table
-
-
 chapter(
     statistics,
-    "Fit and check a model",
-    "Use midpoint F1 to predict F2, then move the stress filter and compare the estimates.",
-    download()
-    + r"""
-
-## Prepare and fit
-
-1. Open the sample. Confirm that the first row contains the five headings. Clear existing filters. Under **Statistics → Regression → Linear regression** select **Frequentist**.
-2. Choose E (f2_50) as the response and D (f1_50) as the sole predictor. Keep an intercept and ordinary errors. Leave groups and weights empty. Choose **Run analysis**.
-3. Check N, the two coefficient rows and R². On the source sheet use **Data → Filter to view** to keep primary stress. Run as a new analysis so the first table remains available.
-
-## Values to check
-
-"""
-    + fit_table()
-    + r"""
-These reference values use ordinary least squares with an intercept on the downloaded CSV. The slope estimates the expected F2 change per Hz of F1. Multiply it by 100 to describe a 100 Hz change. The intercept refers to zero F1, outside the sample. The two fits share observations and do not form an independent two-sample test.
-
-## Reproduce the calculation
-
-```
-for subset in [all tokens, primary stress only]:
-    x, y ← finite pairs of F1 and F2
-    dx, dy ← x − mean(x), y − mean(y)
-    slope ← sum(dx * dy) / sum(dx²)
-    intercept ← mean(y) − slope * mean(x)
-    residual ← y − intercept − slope * x
-    variance ← sum(residual²) / (length(x) − 2)
-    SE ← sqrt(variance / sum(dx²))
-    limits ← slope ± t_quantile(0.975, length(x) − 2) * SE
-    R² ← 1 − sum(residual²) / sum(dy²)
-```
-
-## Check the model
-
-"""
-    + chart("g0")
-    + r"""
-
-This figure shows the full sample with the conventional reversed formant axes. The regression puts F1 on the predictor side. Color reveals five clusters. Inspect residuals, check influential observations, then compare a fit including phoneme. The sample lacks speaker IDs. These classical intervals assume independent errors and do not account for repeated speakers.
-
-"""
-    + part("STATISTICS", 47, 78),
+    "Model controls",
+    "Find a model in the Statistics menu and inspect its result pane.",
+    demo("regression")
+    + "\n\nThe [linear regression reference]("
+    + statistics
+    + "methods/linear-regression/) lists the model inputs, output and equations.\n\n"
+    + capture("o3", "The Statistics pane displays saved output alongside the result sheet."),
     "worked-example",
 )
 chapter(
@@ -741,7 +782,7 @@ chapter(
 )
 performance_title = "Performance"
 performance_body = (
-    """## 10 million rows, 130 million fields
+    """## LingSheets saves you time, memory, and computing power\n\nRunning a linear regression with 10 million rows and 130 million fields, we calculated linear regression run times with one continuous response and three continuous predictors.
 
 The 1.21 benchmark fits `nasalance ~ duration + f1 + f2` with an intercept to a 1,105,975,969-byte synthetic CSV. The Linux x86-64 worker used an AMD EPYC 9V74. The applicable Rayon, data.table, OpenMP and OpenBLAS pools used four threads. These are the project’s published measurements.
 
@@ -793,7 +834,7 @@ def records(file, n, cols):
 
 graph_notes = records("graphs.txt", 117, 4)
 layer_notes = records("layers.txt", 22, 5)
-test_notes = records("statistics.txt", 82, 6)
+test_notes = records("statistics.txt", len(methods), 6)
 gallery = defaultdict(list)
 sequence = defaultdict(list)
 
@@ -805,6 +846,127 @@ def add_entry(hub, kind, i, title, family, lead, body, words=""):
     gallery[hub].append((family, path, kind + str(i)))
     sequence[hub].append(path)
     pages[path]["family"] = family
+
+
+def graph_fields(a, layer):
+    k = a["kind"]
+    group_axis = k in (
+        5,
+        6,
+        7,
+        8,
+        12,
+        15,
+        46,
+        49,
+        58,
+        62,
+        63,
+        68,
+        69,
+        70,
+        71,
+        84,
+        85,
+        86,
+        88,
+        89,
+        105,
+        109,
+        110,
+        111,
+        112,
+        116,
+    )
+    numeric = "Continuous numeric measurement"
+    typ = {
+        "X": "Discrete category or identifier" if group_axis else numeric,
+        "Y": numeric,
+        "Z": "Numeric depth coordinate",
+        "Color by group": "Discrete category or identifier",
+        "Fields": {66: "Ordered list of columns of any type", 72: "Two or more discrete stages"}.get(
+            k, "Two or more numeric columns"
+        ),
+        "Continuous color": "Numeric intensity",
+        "Point size": "Nonnegative numeric magnitude",
+        "Point labels": "Text labels",
+        "Text from column": "Text or a discrete label",
+        "Destination": "Discrete destination ID",
+        "Predicted class": "Discrete label in the observed class set",
+        "Parent": "Discrete parent ID",
+        "Error bars": "Interval or dispersion setting",
+        "Angle": "Numeric direction in radians",
+        "Length": "Nonnegative numeric distance",
+        "Lower": "Numeric lower bound",
+        "Upper": "Numeric upper bound",
+        "Upper limit": "Numeric upper bound",
+        "Lower limit": "Numeric lower bound",
+        "End": "Numeric endpoint at or after the start",
+        "End X": "Numeric destination coordinate",
+        "End Y": "Numeric destination coordinate",
+        "U": "Horizontal vector component",
+        "V": "Vertical vector component",
+        "W": "Depth vector component",
+        "Coefficient": "Real multiplier",
+        "Exponent": "Real power",
+        "Intercept": "Real additive constant",
+        "Vertical line": "Numeric X position",
+        "Horizontal line": "Numeric Y position",
+    }
+    if k in (54, 55, 56, 57, 59, 60, 61, 64, 65):
+        typ.update(X="Longitude in decimal degrees", Y="Latitude in decimal degrees")
+    if k in (58, 62, 63, 116):
+        typ["X"] = "Discrete key matching a boundary feature"
+    if k in (68, 69, 70, 71, 85, 86, 88, 89, 112):
+        typ["Y"] = "Nonnegative numeric weight"
+    if k in (90, 91, 107):
+        typ.update(X="Numeric direction", Y="Nonnegative numeric radius")
+    if k in (92, 113):
+        typ.update({c: "Nonnegative component of a positive total" for c in ("X", "Y", "C")})
+    if k in (82, 83):
+        typ.update(X="Ordered numeric position", Y="Numeric opening value")
+    if k == 99:
+        typ.update({c: "Integer intensity from 0 to 255" for c in ("Red", "Green", "Blue")})
+    if k in (100, 101):
+        typ.update(X="Continuous prediction score", Y="Binary observed class, 0 or 1")
+    if k in (102, 103):
+        typ.update(Y="Probability greater than 0 and at most 1")
+    if k == 104:
+        typ.update(X="Nonnegative follow-up time", Y="Binary event indicator, 0 or 1")
+    if k == 115:
+        typ["X"] = "Ordered day index"
+    if k in (105, 111):
+        typ["Y"] = "Numeric start position"
+    optional = {
+        "Color by group",
+        "Parent",
+        "Error bars",
+        "Horizontal line",
+        "Vertical line",
+        "Point labels",
+        "Point size",
+        "Continuous color",
+    }
+    if k in [24, 25]:
+        optional.discard("Point labels")
+    if k in [16, 55, 61, 64, 75]:
+        optional.discard("Point size")
+    if k in [11, 39, 59]:
+        optional.discard("Continuous color")
+    if (
+        not group_axis
+        and k < 54
+        and k not in (9, 10, 13, 17, 18, 19, 20, 32, 36, 37, 44, 45)
+        and layer is None
+    ):
+        optional.add("X")
+        typ["X"] += " or row order when omitted"
+    table = "| Control | Status | Value type |\n|---|---|---|\n"
+    for name in a["fields"]:
+        table += f"| {name} | {'Optional' if name in optional else 'Required'} | {typ.get(name, numeric)} |\n"
+    if k in (9, 13, 34, 35, 36, 106):
+        table += "| Bins | Optional | Positive integer |\n"
+    return table
 
 
 def graph_entry(i, is_layer=False):
@@ -834,32 +996,35 @@ def graph_entry(i, is_layer=False):
         hint = "Toggle the ellipses and change their level. Drag to pan and use + or − to zoom."
     elif i in [9, 13, 34, 35, 36, 106]:
         hint = "Change Bins and compare the result. Drag to pan and use + or − to zoom."
+    main = (
+        key,
+        "Editor",
+        "",
+        f"{title} · {('layer settings' if is_layer else 'graph settings')} and preview in LingSheets.",
+    )
+    menu = (
+        ("layers-2", "Layer menu", "", "Available statistical layers.")
+        if is_layer and family == "Statistical layers"
+        else ("layers-1", "Add feature", "", "Geoms → Add feature.")
+    )
+    if not is_layer:
+        menu = ("graph-3", "Graph menu", "", "Primary graph type menu.")
     body = (
-        chart(key)
+        gallery_view([main, menu])
+        + "\n\n## Inputs\n\n"
+        + choice
+        + "\n\n"
+        + graph_fields(a, i if is_layer else None)
+    )
+    body += (
+        "\n## Interactive plot\n\n"
+        + chart(key)
         + "\n\n"
         + f'<div class="plot-actions">{download(a["csv"], "Example CSV")}<small>{hint}</small></div>'
     )
-    dataset = a["src"] + (" · 757-row sample" if a["src"] == "MUHSIC vowels" else "")
-    body += f"\n\n## Prepare the data\n\nStart with **File → Toy Data → {dataset}**. {a['prep']} The example CSV above already contains the fields for this plot."
     if not is_layer and i in [58, 62, 63, 116]:
         body += "\n\n" + download("washington-grid.geojson", "Grid boundaries · GeoJSON")
-    body += (
-        "\n\n## Set up the graph\n\nOpen the CSV, choose **Graphing → New graph** and open the graph editor with **Ctrl+Shift+G** if needed. "
-        + choice
-        + "\n\n| Control | Field or value |\n|---|---|\n"
-    )
-    for label, value in a["fields"].items():
-        body += f"| {label} | `{value}` |\n"
-    if a["reverse"]:
-        body += "| Axes | Reverse X and Y |\n"
-    if not is_layer and i in [9, 13, 34, 35, 36, 106]:
-        body += "| Bins | " + str(a["bins"]) + " |\n"
-    body += (
-        "\n## Adjust the preview\n\n"
-        + controls
-        + "\n\n**Rows → All rows** keeps the full example for the final plot. The preview reads at most 640 rows per geom. Select **Generate final graph** and check the reported sample before comparing results.\n\n## Read the result\n\n"
-        + meaning
-    )
+    body += "\n\n## Controls\n\n" + controls + "\n\n## Interpretation\n\n" + meaning
     if eq:
         body += "\n\n$$\n" + eq.strip("$") + "\n$$"
     if not is_layer and i in (9, 13, 36, 34, 35, 42, 48, 52, 106):
@@ -875,13 +1040,14 @@ def graph_entry(i, is_layer=False):
             106: "form a rectangular count grid\ntrace equal-count contours within neighboring cells",
         }[i]
         body += "\n\n```\nfor each plotted series:\n    " + code.replace("\n", "\n    ") + "\n```"
-    body += (
-        "\n\n## Save and reuse\n\nChoose **Export → SVG** for a scalable figure. Use **Templates** to save the styling. To restore the variable mappings and layers too, enable **Also load graph type, layers, labels and column settings**. See [sampling]("
-        + graph
-        + "sampling/) and [export options]("
-        + graph
-        + "export/)."
+    example = "".join(
+        f"<tr><td>{esc(name)}</td><td>{esc(value)}</td></tr>" for name, value in a["fields"].items()
     )
+    if a["reverse"]:
+        example += "<tr><td>Axes</td><td>Reverse X and Y</td></tr>"
+    if not is_layer and i in (9, 13, 34, 35, 36, 106):
+        example += f"<tr><td>Bins</td><td>{a['bins']}</td></tr>"
+    body += f'\n\n<div class="example"><details><summary>Sample data and column mapping</summary><p>{esc(a["src"])} · {esc(a["prep"])}</p><div class="tablewrap"><table><thead><tr><th>Control</th><th>Example value</th></tr></thead><tbody>{example}</tbody></table></div></details></div>'
     add_entry(graph, kind, i, title, family, lead, body, " ".join(a["fields"].values()))
 
 
@@ -893,55 +1059,16 @@ for family, ids in layer_families.items():
         graph_entry(i, True)
 
 
-# Worked examples and links from each statistics method.
-def toy(i):
-    f = sample.f1_50
-    a, b = [sample[sample.phoneme == q].f1_50 for q in ("IH", "IY")]
-    by = [d.f1_50 for _, d in sample.groupby("phoneme")]
-    if i == 3:
-        return fit_table()
-    if i in (28, 46, 11, 12, 45, 50, 51, 65, 66, 70):
-        rows = ["| Phoneme | N | Mean F1 (Hz) | SD | Median |", "| --- | --- | --- | --- | --- |"]
-        for ph, d in sample.groupby("phoneme", sort=False):
-            t = d.f1_50
-            rows.append(f"| {ph} | {len(t)} | {t.mean():.2f} | {t.std():.2f} | {t.median():.2f} |")
-        if i == 11:
-            r = scipy.f_oneway(*by)
-            rows.append(
-                f"\nFor all 757 tokens the one-way check gives F(4, 752) = {r.statistic:.3f}. This teaching fit assumes independent observations."
-            )
-        return "\n".join(rows)
-    if i == 29:
-        return f"The mean F1 is {f.mean():.3f} Hz. Against 400 Hz the sample gives t = {scipy.ttest_1samp(f, 400).statistic:.4f} with 756 df."
-    if i == 30:
-        r = scipy.ttest_ind(a, b, equal_var=False)
-        return f"IH appears first (n = 326) and IY second (n = 155). The F1 difference is {a.mean() - b.mean():.3f} Hz. Expect Welch t = {r.statistic:.4f}, df = {r.df:.2f} and two-sided p = {r.pvalue:.4f}."
-    if i in (24, 42):
-        return f"The 757 F1 and F2 pairs give Pearson r = {sample.f1_50.corr(sample.f2_50):.5f} and Spearman ρ = {sample.f1_50.corr(sample.f2_50, method='spearman'):.5f}. Neither coefficient separates vowel categories."
-    if i in (37, 48, 49):
-        table = pd.crosstab(sample.phoneme, sample.stress)
-        return (
-            "| Phoneme | None | Primary | Secondary |\n|---|---|---|---|\n"
-            + "\n".join(f"| {k} | {a} | {b} | {c} |" for k, (a, b, c) in table.iterrows())
-            + "\n\nCheck the full counts before restricting to two levels. Rare secondary-stress cells warrant particular care."
-        )
-    if i == 39:
-        return f"IY occurs 155 times out of 757, a proportion of {155 / 757:.4f}. The exact two-sided test against 0.2 gives p = {scipy.binomtest(155, 757, 0.2).pvalue:.4f}."
-    if i == 40:
-        return f"Equal proportions imply 151.4 tokens per category. The five counts give χ² = {scipy.chisquare(list(counts.values())).statistic:.3f} on 4 df."
-    if i == 77:
-        return "The sample has no missing entries. On a duplicate, clear C2 and D3. Expect two incomplete records and 755 complete records across the five columns."
-    if i in (0, 1):
-        return f"The pooled F1 mean is {f.mean():.3f} Hz. " + (
-            f"The first standardized value is {(f[0] - f.mean()) / f.std():.4f}."
-            if i == 0
-            else f"Using F1 and F2 the pooled average spacing is {((f / 0.5 + sample.f2_50 / 1.5) / 2).mean():.4f} Hz."
-        )
-    return ""
-
-
 codes = {
-    30: """a, b ← F1 for IH, F1 for IY
+    2: """for each combination of group keys:
+    estimate the mean vector and covariance from complete rows
+    if the fit is undefined, retain the rows with an unscored reason
+    otherwise, for each measurement vector:
+        solve S z = x − mean
+        distance_squared ← dot(x − mean, z)
+        flagged ← distance_squared > chi_square_quantile(q, dimensions)
+        emit the row unless exclusion is enabled and flagged""",
+    30: """a, b ← observations in the first and second groups
 v1, v2 ← variance(a)/size(a), variance(b)/size(b)
 t ← (mean(a) − mean(b) − null) / sqrt(v1+v2)
 df ← (v1+v2)² / (v1²/(size(a)−1) + v2²/(size(b)−1))
@@ -985,111 +1112,127 @@ evaluate fitted means and pointwise intervals on grid""",
 def test_entry(i):
     title = methods[i]
     family = section_of(i, tests)
-    route = "Statistics → " + (family + " → " if i < 80 else "") + title
-    if i < 2:
-        route = "Data → Linguistics → Normalization → " + title
-    lead, variables, options, read, formula = test_notes[i]
-    norms = i in [0, 1]
-    output = (
-        "Review the destination, then apply the normalization."
-        if norms
-        else "Choose **Run analysis**. Open the result sheet, or use **View → Panes → Statistics** to return to a saved result."
-    )
-    if i >= 80:
-        output = "Run the model. Reopen its linked results under **View → Panes → Statistics**."
-    if i == 79:
-        output = (
-            "Run with the full results sheet first. Enable exclusion only after reviewing the flagged rows."
+    lead, fields, options, result, equation = test_notes[i]
+    route = f"Statistics → {family} → {title}"
+    if i in [2, 79]:
+        route = f"Data → Linguistics → {title}"
+    if i in tests["Normalization"]:
+        route = f"Data → Linguistics → Normalization → {title}"
+    if i in [80, 81]:
+        route = f"Statistics → {title}"
+    if i in tests["Machine learning"]:
+        route = f"Statistics → Machine learning → Models → {title}"
+    if i == 9 or i >= 103:
+        route = (
+            "Statistics → Regression → Count regression → "
+            + [
+                "Poisson",
+                "Negative binomial (NB2)",
+                "Zero-inflated Poisson",
+                "Zero-inflated NB2",
+                "Hurdle Poisson",
+                "Hurdle NB2",
+            ][0 if i == 9 else i - 102]
         )
-    body = f"""<div class="route">{ico("mouse-pointer-2")}<span>{esc(route)}</span></div>
+    body = f'<div class="route">{ico("mouse-pointer-2")}<span>{esc(route)}</span></div>\n\n'
+    main = (f"s{i}", "Inputs", "", f"{title} in LingSheets.")
+    views = [main]
+    if i in tests["Machine learning"]:
+        views = [
+            (f"variables{i}", "Variables", "", f"Inputs for {title.lower()}."),
+            (main[0], "Models", "", f"{title} selected in the Models tab."),
+        ]
+    if (root / f"assets/interface/advanced{i}.webp").exists():
+        views.append((f"advanced{i}", "Advanced", "", f"{title} · advanced settings."))
+    if i == 3:
+        views.append(("regression-2", "Menu", "", "Menu location for linear regression."))
+    body += gallery_view(views) if len(views) > 1 else capture(main[0], main[3])
+    if i == 2 or i in tests["Normalization"]:
+        animation = demo("outliers" if i == 2 else "normalize")
+        body += (
+            '\n\n<div class="example"><details><summary>Show the menu path</summary>'
+            + animation
+            + "</details></div>"
+        )
+    body += "\n\n## Inputs\n\n| Field | Status | Type and constraints |\n|---|---|---|\n"
+    for field in fields.split(";"):
+        label, definition = field.split(":", 1)
+        status = "Optional" if label.startswith("?") else "Required"
+        body += f"| {label.lstrip('?')} | {status} | {definition} |\n"
+    body += f"\n{options}\n\n## Output\n\n{result}\n\n"
+    if i == 2:
+        body += r"""| Column | Meaning |
+|---|---|
+| D² | Squared distance in the covariance metric. |
+| Upper-tail p | Probability of a distance at least this large under the chi-square reference. |
+| Sig. | Significance marker for the upper-tail probability. |
+| Outlier · D² > cutoff | Boolean flag, or an unscored reason. The column heading includes the numeric cutoff. |
 
-## Set up the analysis
+"""
+    if i in [3, 4]:
+        body += r"""| Column | Meaning |
+|---|---|
+| Estimate | Fitted coefficient for the indicated term, conditional on the other terms. |
+| SE | Estimated standard deviation of the coefficient estimate. |
+| p | Tail probability for the test of a zero coefficient under the selected frequentist model. |
+| Interval | Lower and upper confidence limits for the coefficient. |
 
-1. {variables}
-2. {options}
-3. {output}
+"""
+    label = {
+        2: "Distances and flags with exclusion disabled. The two-dimensional cutoff at 0.975 is 7.3778.",
+        3: "Linear regression results with one continuous predictor.",
+        4: "Logistic regression results for a binary response.",
+    }.get(i, f"{title} · sample results.")
+    body += capture(f"o{i}", label) + "\n\n"
+    body += "## Calculation\n\n$$\n" + equation + "\n$$"
+    if i == 2:
+        body += r"""
 
-## Read the output
+For $d$ columns, $S$ is the sample covariance within the current group. The cutoff at probability $q$ is $F^{-1}_{\chi^2_d}(q)$. A row is flagged only when its squared distance exceeds that cutoff. Equality retains the row."""
+    if i == 3:
+        body += r"""
 
-{read}
-
-## Calculation
+The design matrix $X$ contains the intercept and predictor terms. For the ordinary least-squares fit with independent, equal-variance errors, the residual variance and estimated coefficient covariance are
 
 $$
-{formula}
+s^2=\frac{\sum_i(y_i-\hat y_i)^2}{n-\operatorname{rank}(X)},\qquad
+\widehat{\operatorname{Var}}(\hat\beta)=s^2(X^\top X)^{-1}.
+$$"""
+    if i == 4:
+        body += r"""
+
+Here $p_i$ is the probability of a 1. For independent observations the log likelihood is
+
+$$
+\ell(\beta)=\sum_i \big[y_i\log p_i + (1-y_i)\log(1-p_i)\big].
 $$"""
     if i in codes:
         body += "\n\n```\n" + codes[i] + "\n```"
-    worked = toy(i)
-    if worked:
-        body += (
-            "\n\n## Check with MUHSIC\n\n"
-            + worked
-            + "\n\n"
-            + download()
-            + "\n\nThese calculations illustrate the controls. Token-level tests assume independent cases. The sample has no speaker identifier."
-        )
-    extra = ""
-    if i in (26, 27):
-        extra = part("STATISTICS", 86, 115)
-    if i in (28, 46, 77):
-        extra = part("CLASSICAL", 30, 39)
-    if i in (29, 30, 31, 32, 33, 47, 62, 64):
-        extra = part("CLASSICAL", 40, 64)
-    if i in (11, 12, 35, 44, 45, 52, 53, 67, 68, 69, 70):
-        extra = part("CLASSICAL", 65, 83)
-    if i in (37, 38, 39, 40, 48, 49, 71, 72, 73, 75):
-        extra = part("CLASSICAL", 108, 115)
-    if i == 74:
-        extra = part("CLASSICAL", 116, 127)
-    if i in [41, 54]:
-        extra = (
-            "## Additional output\n\n"
-            + part("STATISTICS", 134 if i == 41 else 135, 134 if i == 41 else 135)
-            .strip("| ")
-            .split("|")[-1]
-            .strip()
-        )
-    if i == 79:
-        extra = part("PROCEDURES").split("## Convex hull density removal")[-1].split("## Rust console")[0]
-    if i in [0, 1, 2, 13]:
-        extra = part("STATISTICS", 143, 172)
-    if i in (3, 4, 9):
-        extra = part("INTEGRATION", 5, 33)
-    if i in (24, 25, 42, 43):
-        extra = part("STATISTICS", 295, 313)
-    if i in (20, 21, 19, 59):
-        extra = part("STATISTICS", 194, 202)
-    if i in (80, 81):
-        extra = part("STATISTICS", 23 if i == 80 else 29, 28 if i == 80 else 34)
-    if extra:
-        body += "\n\n" + extra
-    for cluster, section in [
-        ((28, 46, 77), "distribution-tables"),
-        ((29, 30, 31, 63), "estimates-and-equivalence"),
-        ((11, 12, 35, 44, 45, 52, 53, 67, 68, 69, 70), "variance-and-fitted-contrasts"),
-        ((37, 38, 39, 40, 48, 49, 71, 72, 73, 75), "contingency-tables-and-agreement"),
-        ((32, 33, 34, 36, 47, 55, 57, 58, 62, 64), "bootstrap-intervals"),
-    ]:
-        if i in cluster:
-            body += "\n\n[See the calculation step by step](" + statistics + "table-notes/#" + section + ")"
-    body += (
-        "\n\n## Related reference\n\n[Settings and result tables]("
-        + statistics
-        + "settings/) · [Equations and diagnostics]("
-        + statistics
-        + "equations/) · [Comparisons and effect sizes]("
-        + statistics
-        + "comparisons/) · [Model options]("
-        + statistics
-        + "reference/)"
+    add_entry(
+        statistics,
+        "s",
+        i,
+        title,
+        family,
+        lead,
+        body,
+        " ".join(x.split(":")[0].strip("?") for x in fields.split(";")),
     )
-    add_entry(statistics, "s", i, title, family, lead, body)
 
 
 for family, ids in tests.items():
     for i in ids:
         test_entry(i)
+pages[category + "formulas/"]["body"] = (
+    capture("functions", "Function search, arguments and formula syntax.")
+    + "\n\n"
+    + pages[category + "formulas/"]["body"]
+)
+pages[config + "hardware/"]["body"] = (
+    capture("hardware", "Device selection and compute settings.")
+    + "\n\n"
+    + pages[config + "hardware/"]["body"]
+)
 for k, (name, ic, lead) in sections.items():
     page(docs + k + "/", name, lead, "", docs)
 page(

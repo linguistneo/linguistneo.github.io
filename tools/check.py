@@ -19,6 +19,9 @@ ids = {}
 problems = []
 seen_links = defaultdict(set)
 charts = set()
+methods = set()
+recordings = set()
+motions = json.loads((root / "tools/capture/motion.json").read_text())
 math = 0
 for path, file in pages.items():
     raw = file.read_text()
@@ -32,11 +35,42 @@ for path, file in pages.items():
         problems.append((path, "unwrapped content"))
     if len(doc.xpath("//h1")) != 1 or not doc.xpath("//title"):
         problems.append((path, "heading or title"))
-    if doc.xpath("//audio|//video[not(@muted)]|//img[not(@alt)]"):
-        problems.append((path, "unexpected audio or missing alt text"))
+    if doc.xpath("//img[not(@alt)]"):
+        problems.append((path, "missing alt text"))
     if re.search(r'<!--component|class="math (?:inline|display)"|<p>\||\$\$', raw):
         problems.append((path, "unprocessed Markdown"))
     math += len(doc.xpath("//math"))
+    if doc.xpath("//video|//audio"):
+        problems.append((path, "unexpected media player"))
+    for url in doc.xpath("//@href[starts-with(.,'https://github.com/linguistneo')]"):
+        if url != "https://github.com/linguistneo/releases":
+            problems.append((path, "outdated product link", url))
+    for key in doc.xpath("//@data-view"):
+        seen_links["/assets/interface/" + key + ".webp", ""].add(path)
+    for key in doc.xpath("//@data-demo"):
+        recordings.add(key)
+        w, h, steps = motions[key]
+        for n, (_, action, x, y, count) in enumerate(steps):
+            if not (0 <= x < w and 0 <= y < h):
+                problems.append((path, key, "pointer outside window", n))
+            stem = f"/assets/interface/{key}-{n}"
+            for frame in range(1, count + 1) if count else [0]:
+                seen_links[stem + (f"-{frame}" if frame else "") + ".webp", ""].add(path)
+    if "/methods/" in path and not path.endswith("/count-regression-poisson-and-negative-binomial/"):
+        methods.add(path)
+        if doc.xpath("//article//h2/text()") != ["Inputs", "Output", "Calculation"] or not doc.xpath(
+            "//article//math"
+        ):
+            problems.append((path, "missing method details"))
+        if not doc.xpath(
+            '//article//img[starts-with(@src,"/assets/interface/s") or starts-with(@src,"/assets/interface/variables")]'
+        ) or not doc.xpath('//article//img[starts-with(@src,"/assets/interface/o")]'):
+            problems.append((path, "missing method interface"))
+    for plot in doc.xpath("//article//@data-plot"):
+        if any(p in path for p in ["/graphs/", "/layers/"]) and not doc.xpath(
+            f'//article//img[@src="/assets/interface/{plot}.webp"]'
+        ):
+            problems.append((path, "missing native graph editor"))
     for href in doc.xpath("//@href | //@src"):
         parts = urlsplit(href)
         if parts.scheme in ("https", "http", "mailto"):
@@ -59,10 +93,12 @@ for (dest, anchor), origins in seen_links.items():
     ):
         problems.append((min(origins), "missing link", dest + ("#" + anchor if anchor else "")))
 
-for group, n in [("graphs", 117), ("layers", 22), ("methods", 82)]:
-    actual = sum(f"/{group}/" in p for p in pages)
+for group, n in [("graphs", 117), ("layers", 22), ("methods", 108)]:
+    actual = len(methods) if group == "methods" else sum(f"/{group}/" in p for p in pages)
     if actual != n:
         problems.append((group, actual, "expected", n))
+if recordings != motions.keys():
+    problems.append(("missing demonstrations", recordings ^ motions.keys()))
 if charts != set(json.loads((root / "tools/plots.json").read_text())):
     problems.append(("charts and manifest disagree",))
 for key in charts:

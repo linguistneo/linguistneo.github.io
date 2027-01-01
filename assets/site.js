@@ -118,37 +118,202 @@ if (search) {
     }
   });
 }
+// A capture keeps the full window at its native aspect ratio. Moving the figure
+// preserves the current demonstration frame and playback state in the dialog.
+for (const fig of $$(".demo,.capture")) {
+  const screen = $(".screen", fig),
+    button = $(".expand", fig);
+  const open = () => {
+    if (fig.closest("dialog")) return;
+    const box = document.createElement("dialog"),
+      placeholder = document.createElement("div");
+    box.className = "enlarged";
+    box.setAttribute("aria-label", $("img", fig).alt);
+    box.innerHTML =
+      '<div><button type="button" class="scale">Actual size</button><button type="button" class="close">Close ×</button></div><div class="viewport"></div>';
+    placeholder.style.height = fig.offsetHeight + "px";
+    fig.replaceWith(placeholder);
+    $(".viewport", box).append(fig);
+    document.body.append(box);
+    $(".scale", box).onclick = (e) => {
+      e.target.textContent = box.classList.toggle("native") ? "Fit view" : "Actual size";
+    };
+    $(".close", box).onclick = () => box.close();
+    box.onclick = (e) => {
+      if (e.target === box) box.close();
+    };
+    box.onclose = () => {
+      placeholder.replaceWith(fig);
+      box.remove();
+      button.focus({ preventScroll: true });
+    };
+    box.showModal();
+    if (innerWidth < 700) $(".scale", box).click();
+  };
+  button.onclick = open;
+  screen.onclick = () => {
+    if (!fig.closest("dialog")) open();
+  };
+}
+for (const gallery of $$(".gallery-view")) {
+  const choices = $$("button[data-view]", gallery);
+  for (const choice of choices)
+    choice.onclick = () => {
+      choices.forEach((b) => b.setAttribute("aria-pressed", String(b === choice)));
+      const img = $("img", gallery);
+      img.src = `/assets/interface/${choice.dataset.view}.webp`;
+      img.alt = $("figcaption span", gallery).textContent = choice.dataset.caption;
+    };
+}
 for (const el of $$(".demo")) {
-  const play = $("[data-play]", el);
-  const step = (i) => (el.dataset.step = i);
-  let timer,
-    paused = reduced.matches;
-  function stop() {
-    clearInterval(timer);
-    el.classList.remove("playing");
-    play.setAttribute("aria-label", "Play demonstration");
+  const steps = JSON.parse(el.dataset.steps),
+    img = $("img", el),
+    cursor = $(".pointer", el);
+  const play = $("[data-play]", el),
+    caption = $(".demobar span", el),
+    count = $("small", el);
+  const w = +img.getAttribute("width"),
+    h = +img.getAttribute("height");
+  const frame = (i, j = 0) => "/assets/interface/" + el.dataset.demo + "-" + i + (j ? "-" + j : "") + ".webp";
+  const cache = new Map();
+  let visible = false,
+    paused = reduced.matches,
+    current = 0,
+    animation,
+    lastTime = 0,
+    elapsed = 0,
+    part = 0;
+  function preload(index) {
+    const n = steps[index][4];
+    for (let j = n ? 1 : 0; j <= n; j++) {
+      const url = frame(index, j);
+      if (cache.has(url)) continue;
+      const image = new Image();
+      cache.set(url, image);
+      image.src = url;
+    }
   }
-  function start() {
-    stop();
-    el.classList.add("playing");
-    play.setAttribute("aria-label", "Pause demonstration");
-    timer = setInterval(() => step((+el.dataset.step + 1) % 3), 2400);
+  function point(x, y) {
+    cursor.style.left = (x / w) * 100 + "%";
+    cursor.style.top = (y / h) * 100 + "%";
+  }
+  function show(index, j = 0) {
+    const [text, action, x, y, n] = steps[index];
+    current = index;
+    const url = frame(index, j || n);
+    if (img.getAttribute("src") !== url) img.src = url;
+    el.dataset.step = String(index);
+    count.textContent = index + 1 + " / " + steps.length;
+    caption.textContent = text;
+    img.alt = steps[0][0] + (index ? " " + text : "");
+    point(x, y);
+    cursor.dataset.action = action;
+    cursor.classList.toggle("down", action === "hold");
+    if (["click", "right", "hold"].includes(action) && !reduced.matches) {
+      cursor.animate(
+        [{ transform: "scale(1)" }, { transform: "scale(.79)", offset: 0.22 }, { transform: "scale(1)" }],
+        { duration: 300 },
+      );
+      cursor.animate(
+        [
+          { opacity: 1, transform: "scale(.35)" },
+          { opacity: 0, transform: "scale(1.75)" },
+        ],
+        { duration: 550, pseudoElement: "::after", easing: "ease-out" },
+      );
+    }
+  }
+  // Move to the egui hit point, then show the result. Drag frames follow
+  // the actual capture sequence, including LingBlocks' spring settling time.
+  function tick(now) {
+    animation = requestAnimationFrame(tick);
+    elapsed += Math.min(60, now - (lastTime || now));
+    lastTime = now;
+    const [, , x, y] = steps[current],
+      next = (current + 1) % steps.length;
+    const [text, action, tx, ty, n] = steps[next];
+    const hold =
+      current === steps.length - 1
+        ? 3050
+        : current === 0
+          ? 1350
+          : action === "drag"
+            ? 260
+            : action === "pause"
+              ? 200
+              : 1680;
+    if (elapsed < hold) return;
+    const url = frame(next, n ? 1 : 0);
+    const ready = cache.get(url);
+    if (!ready?.complete) {
+      preload(next);
+      elapsed = hold;
+      return;
+    }
+    const ms =
+      action === "drag"
+        ? n * 36
+        : action === "start" || action === "pause"
+          ? 0
+          : action === "key" || action === "type"
+            ? 220
+            : 660;
+    const t = ms ? Math.min(1, (elapsed - hold) / ms) : 1;
+    if (n) {
+      const j = Math.max(1, Math.ceil(t * n));
+      if (!cache.get(frame(next, j))?.complete) {
+        elapsed = hold + (ms * (j - 1)) / n;
+        return;
+      }
+      if (j !== part) {
+        img.src = frame(next, j);
+        part = j;
+      }
+      const k = Math.min(1, j / (el.dataset.demo === "blocks" ? 25 : n));
+      point(x + (tx - x) * k, y + (ty - y) * k);
+    } else if (t < 1) {
+      const k = t * t * (3 - 2 * t);
+      point(x + (tx - x) * k, y + (ty - y) * k);
+      caption.textContent = text;
+    }
+    if (t === 1) {
+      show(next);
+      elapsed = part = 0;
+      preload((next + 1) % steps.length);
+      if (steps[(next + 2) % steps.length][4]) preload((next + 2) % steps.length);
+    }
+  }
+  function update() {
+    cancelAnimationFrame(animation);
+    lastTime = 0;
+    const active = visible && !paused && !document.hidden;
+    el.classList.toggle("playing", active);
+    play.setAttribute("aria-label", active ? "Pause demonstration" : "Play demonstration");
+    if (active) {
+      preload((current + 1) % steps.length);
+      animation = requestAnimationFrame(tick);
+    } else if (!visible) cache.clear();
   }
   play.onclick = () => {
-    paused = el.classList.contains("playing");
-    paused ? stop() : start();
+    paused = !paused;
+    update();
   };
-  $$(".demobar button[data-step]", el).forEach(
-    (b) =>
-      (b.onclick = () => {
-        paused = true;
-        stop();
-        step(b.dataset.step);
-      }),
-  );
-  new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) stop();
-    else if (!paused) start();
+  for (const button of $$("[data-delta]", el))
+    button.onclick = () => {
+      paused = true;
+      update();
+      elapsed = part = 0;
+      show((current + Number(button.dataset.delta) + steps.length) % steps.length);
+    };
+  point(...steps[0].slice(2, 4));
+  document.addEventListener("visibilitychange", update);
+  reduced.addEventListener("change", () => {
+    paused = reduced.matches;
+    update();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
   }).observe(el);
 }
 for (const form of $$(".filterbar")) {

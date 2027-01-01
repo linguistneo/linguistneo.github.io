@@ -1,9 +1,9 @@
-"""Decorative site art and the MUHSIC miniatures in the silent grid demos."""
+"""Product illustrations and the vowel plot on the documentation index."""
 
 import pandas as pd
 from catalog import root, source
 
-sample = pd.read_csv(root / "assets/data/muhsic.csv")
+sample = pd.read_csv(root / "assets/data/vowels.csv")
 media = root / "assets/media"
 media.mkdir(exist_ok=True)
 
@@ -36,10 +36,6 @@ def scatter():
             if 51 < x(a) < 418 and 18 < y(b) < 230:
                 body += f'<circle cx="{x(a):.1f}" cy="{y(b):.1f}" r="3.35" fill="{color}" opacity=".82"/>'
     svg("vowels", 440, 287, body)
-    body = ""
-    for j in range(29):
-        body += f'<path d="M-90 {329 + j * 6} C187 {192 + j * 9} 325 {515 - j * 5} 577 {252 + j * 3} S 956 {-86 + j * 6} 1260 {179 - j * 11}" stroke="#80EDBD" stroke-opacity=".16" fill="none" stroke-width="1"/>'
-    svg("contours", 1180, 400, body)
     tree = '<g stroke="#7496DF" stroke-width="1.8" fill="none"><path d="M140 39L72 81M149 39L195 81M190 108L154 156M203 108L245 156M70 108V156M244 181V218M150 181V218M70 181V218"/></g>'
     for a, b, s in [
         (145, 30, "S"),

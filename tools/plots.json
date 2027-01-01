@@ -1,6 +1,6 @@
 {
  "g0": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -75,7 +75,7 @@
   "bins": 18
  },
  "g5": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
   "fields": {
    "X": "phoneme",
@@ -90,7 +90,7 @@
   "bins": 18
  },
  "g6": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
   "fields": {
    "X": "phoneme",
@@ -105,7 +105,7 @@
   "bins": 18
  },
  "g7": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
   "fields": {
    "X": "phoneme",
@@ -133,7 +133,7 @@
   "bins": 18
  },
  "g9": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f1_50"
@@ -146,7 +146,7 @@
   "bins": 28
  },
  "g10": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f1_50"
@@ -159,7 +159,7 @@
   "bins": 28
  },
  "g11": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
   "fields": {
    "X": "F2",
@@ -174,7 +174,7 @@
   "bins": 15
  },
  "g12": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count all tokens in the 757-row sample.",
   "fields": {
    "X": "phoneme"
@@ -187,7 +187,7 @@
   "bins": 18
  },
  "g13": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f1_50"
@@ -215,7 +215,7 @@
   "bins": 18
  },
  "g15": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
   "fields": {
    "X": "phoneme",
@@ -229,7 +229,7 @@
   "bins": 18
  },
  "g16": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Convert duration to milliseconds. Keep the first 28 tokens per vowel at or below 300 ms.",
   "fields": {
    "X": "f2_50",
@@ -245,7 +245,7 @@
   "bins": 18
  },
  "g17": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f1_50"
@@ -258,7 +258,7 @@
   "bins": 28
  },
  "g18": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Convert duration to milliseconds. Keep the first 28 tokens per vowel at or below 300 ms.",
   "fields": {
    "X": "f2_50",
@@ -290,7 +290,7 @@
   "bins": 18
  },
  "g20": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Convert duration to milliseconds. Keep the first 28 tokens per vowel at or below 300 ms.",
   "fields": {
    "X": "f2_50",
@@ -306,7 +306,7 @@
   "bins": 18
  },
  "g21": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Average F2 and F1 for each phoneme. Arrange the centroids in perimeter order, starting at IY.",
   "fields": {
    "X": "f2_50",
@@ -337,7 +337,7 @@
   "bins": 18
  },
  "g23": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Average F2 and F1 for each phoneme. Arrange the centroids in perimeter order, starting at IY.",
   "fields": {
    "X": "f2_50",
@@ -351,7 +351,7 @@
   "bins": 18
  },
  "g24": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Average F2 and F1 for each phoneme. Arrange the centroids in perimeter order, starting at IY.",
   "fields": {
    "X": "f2_50",
@@ -366,7 +366,7 @@
   "bins": 18
  },
  "g25": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Average F2 and F1 for each phoneme. Arrange the centroids in perimeter order, starting at IY.",
   "fields": {
    "X": "f2_50",
@@ -381,7 +381,7 @@
   "bins": 18
  },
  "g26": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Calculate mean F2 and F1 per vowel. Use the overall sample means as a common origin.",
   "fields": {
    "X": "startF2",
@@ -398,7 +398,7 @@
   "bins": 18
  },
  "g27": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Calculate mean F2 and F1 per vowel. Use the overall sample means as a common origin.",
   "fields": {
    "X": "startF2",
@@ -479,7 +479,7 @@
   "bins": 18
  },
  "g32": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f1_50"
@@ -492,7 +492,7 @@
   "bins": 28
  },
  "g33": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -506,7 +506,7 @@
   "bins": 22
  },
  "g34": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -520,7 +520,7 @@
   "bins": 22
  },
  "g35": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -534,7 +534,7 @@
   "bins": 22
  },
  "g36": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f1_50"
@@ -547,7 +547,7 @@
   "bins": 28
  },
  "g37": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f1_50"
@@ -575,7 +575,7 @@
   "bins": 18
  },
  "g39": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
   "fields": {
    "X": "F2",
@@ -590,7 +590,7 @@
   "bins": 15
  },
  "g40": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Draw each vowel’s central 50% range on both axes using the first and third quartiles within the vowel.",
   "fields": {
    "X": "f2_50",
@@ -607,7 +607,7 @@
   "bins": 18
  },
  "g41": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Calculate mean F2 and F1 per vowel. Use the overall sample means as a common origin.",
   "fields": {
    "X": "startF2",
@@ -624,7 +624,7 @@
   "bins": 18
  },
  "g42": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Round both formants to the nearest 100 Hz to create repeated coordinates.",
   "fields": {
    "X": "F2",
@@ -638,7 +638,7 @@
   "bins": 18
  },
  "g43": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Calculate mean F2 and F1 per vowel. Use the overall sample means as a common origin.",
   "fields": {
    "X": "startF2",
@@ -655,7 +655,7 @@
   "bins": 18
  },
  "g44": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "duration",
@@ -671,7 +671,7 @@
   "bins": 28
  },
  "g45": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f1_50"
@@ -684,7 +684,7 @@
   "bins": 28
  },
  "g46": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
   "fields": {
    "X": "phoneme",
@@ -698,7 +698,7 @@
   "bins": 18
  },
  "g47": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -727,7 +727,7 @@
   "bins": 18
  },
  "g49": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Keep durations through 0.4 seconds to inspect the main distribution. Clear this cutoff before drawing conclusions about the long tail.",
   "fields": {
    "X": "phoneme",
@@ -741,7 +741,7 @@
   "bins": 18
  },
  "g50": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Round both formants to the nearest 100 Hz to create repeated coordinates.",
   "fields": {
    "X": "F2",
@@ -771,7 +771,7 @@
   "bins": 18
  },
  "g52": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -785,7 +785,7 @@
   "bins": 22
  },
  "g53": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -976,7 +976,7 @@
   "bins": 18
  },
  "g66": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the displayed fields in order. Take the first 20 rows and set the page size to 10.",
   "fields": {
    "Fields": "phoneme, stress, duration, f1_50, f2_50"
@@ -989,7 +989,7 @@
   "bins": 18
  },
  "g67": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the displayed fields in order. Take the first four tokens per vowel and standardize the three numeric fields using their sample SDs.",
   "fields": {
    "Fields": "duration, f1_50, f2_50",
@@ -1003,7 +1003,7 @@
   "bins": 18
  },
  "g68": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens for each phoneme and stress pair. Each row represents a combination with positive count.",
   "fields": {
    "X": "phoneme",
@@ -1018,7 +1018,7 @@
   "bins": 18
  },
  "g69": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens for each phoneme and stress pair. Each row represents a combination with positive count. Append the first letter of stress to each vowel so leaf labels are unique.",
   "fields": {
    "X": "leaf",
@@ -1033,7 +1033,7 @@
   "bins": 18
  },
  "g70": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens for each phoneme and stress pair. Each row represents a combination with positive count. Append the first letter of stress to each vowel so leaf labels are unique.",
   "fields": {
    "X": "leaf",
@@ -1048,7 +1048,7 @@
   "bins": 18
  },
  "g71": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens for each phoneme and stress pair. Each row represents a combination with positive count. Append the first letter of stress to each vowel so leaf labels are unique.",
   "fields": {
    "X": "leaf",
@@ -1063,7 +1063,7 @@
   "bins": 18
  },
  "g72": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the displayed fields in order.",
   "fields": {
    "Fields": "phoneme, stress"
@@ -1076,7 +1076,7 @@
   "bins": 18
  },
  "g73": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the displayed fields in order. Take the first 17 tokens per vowel and standardize the three numeric fields using their sample SDs.",
   "fields": {
    "Fields": "duration, f1_50, f2_50"
@@ -1089,7 +1089,7 @@
   "bins": 18
  },
  "g74": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the displayed fields in order. Take the first 17 tokens per vowel and standardize the three numeric fields using their sample SDs.",
   "fields": {
    "Fields": "duration, f1_50, f2_50"
@@ -1102,7 +1102,7 @@
   "bins": 18
  },
  "g75": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Convert duration to milliseconds. Keep the first 28 tokens per vowel at or below 300 ms.",
   "fields": {
    "X": "f2_50",
@@ -1119,7 +1119,7 @@
   "bins": 18
  },
  "g76": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
   "fields": {
    "X": "a",
@@ -1134,7 +1134,7 @@
   "bins": 18
  },
  "g77": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Split each square along a diagonal. Repeat shared vertices so each three rows describe one triangle.",
   "fields": {
    "X": "a",
@@ -1149,7 +1149,7 @@
   "bins": 18
  },
  "g78": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Stack seven slices at depth d = 0…6 and multiply heights by exp(−((d−3)/2)²). This volume illustrates the layout, with depth assigned for display.",
   "fields": {
    "X": "a",
@@ -1165,7 +1165,7 @@
   "bins": 18
  },
  "g79": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Stack seven slices at depth d = 0…6 and multiply heights by exp(−((d−3)/2)²). This volume illustrates the layout, with depth assigned for display.",
   "fields": {
    "X": "a",
@@ -1181,7 +1181,7 @@
   "bins": 18
  },
  "g80": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Stack seven slices at depth d = 0…6 and multiply heights by exp(−((d−3)/2)²). This volume illustrates the layout, with depth assigned for display. Use every second grid line and a vertical component of 0.9.",
   "fields": {
    "X": "a",
@@ -1199,7 +1199,7 @@
   "bins": 18
  },
  "g81": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Stack seven slices at depth d = 0…6 and multiply heights by exp(−((d−3)/2)²). This volume illustrates the layout, with depth assigned for display. Use every second grid line and a vertical component of 0.9.",
   "fields": {
    "X": "a",
@@ -1251,7 +1251,7 @@
   "bins": 18
  },
  "g84": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages. Subtract the mean count across the five vowels to obtain signed contributions.",
   "fields": {
    "X": "phoneme",
@@ -1265,7 +1265,7 @@
   "bins": 18
  },
  "g85": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
   "fields": {
    "X": "phoneme",
@@ -1279,7 +1279,7 @@
   "bins": 18
  },
  "g86": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
   "fields": {
    "X": "phoneme",
@@ -1293,7 +1293,7 @@
   "bins": 18
  },
  "g87": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages. Number the rows from zero. Set the maximum to the largest count and the target to the five-group mean.",
   "fields": {
    "X": "index",
@@ -1307,7 +1307,7 @@
   "bins": 18
  },
  "g88": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
   "fields": {
    "X": "phoneme",
@@ -1321,7 +1321,7 @@
   "bins": 18
  },
  "g89": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
   "fields": {
    "X": "phoneme",
@@ -1335,7 +1335,7 @@
   "bins": 18
  },
  "g90": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Center F2 and F1. Convert the pair to an angle in degrees and the distance from the center.",
   "fields": {
    "X": "angle",
@@ -1349,7 +1349,7 @@
   "bins": 18
  },
  "g91": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Center F2 and F1. Convert the pair to an angle in degrees and the distance from the center. Average distance in each 30° sector.",
   "fields": {
    "X": "angle",
@@ -1363,7 +1363,7 @@
   "bins": 18
  },
  "g92": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Convert duration to milliseconds for a third positive coordinate. These mixed units illustrate the geometry only. Use comparable parts for a substantive composition.",
   "fields": {
    "X": "f1_50",
@@ -1378,7 +1378,7 @@
   "bins": 18
  },
  "g93": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use F1 / 500 and (F2 − 1500) / 500 as normalized display coordinates. These tokens have no electrical interpretation.",
   "fields": {
    "X": "R",
@@ -1392,7 +1392,7 @@
   "bins": 18
  },
  "g94": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add 30 times the height to F1 to make the grid deformation visible.",
   "fields": {
    "X": "F2",
@@ -1409,7 +1409,7 @@
   "bins": 18
  },
  "g95": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add 30 times the height to F1 to make the grid deformation visible.",
   "fields": {
    "X": "F2",
@@ -1426,7 +1426,7 @@
   "bins": 18
  },
  "g96": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add 30 times the height to F1 to make the grid deformation visible.",
   "fields": {
    "X": "F2",
@@ -1443,7 +1443,7 @@
   "bins": 18
  },
  "g97": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
   "fields": {
    "X": "F2",
@@ -1458,7 +1458,7 @@
   "bins": 18
  },
  "g98": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add a positive vertical drift of |min(v)| + 0.1 so traces cross the grid.",
   "fields": {
    "X": "F2",
@@ -1474,7 +1474,7 @@
   "bins": 18
  },
  "g99": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Divide heights by the maximum to get h. Use 255h, 220√h and 190 − 110h as channels.",
   "fields": {
    "X": "F2",
@@ -1491,7 +1491,7 @@
   "bins": 18
  },
  "g100": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Code IY as 1 and other tokens as 0. Use F2 as a ranking score. This example reuses the sample and cannot estimate performance on new speakers.",
   "fields": {
    "X": "f2_50",
@@ -1505,7 +1505,7 @@
   "bins": 18
  },
  "g101": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Code IY as 1 and other tokens as 0. Use F2 as a ranking score. This example reuses the sample and cannot estimate performance on new speakers.",
   "fields": {
    "X": "f2_50",
@@ -1519,7 +1519,7 @@
   "bins": 18
  },
  "g102": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Split consecutive tokens into blocks of 20, including the last partial block. Compare each F1 mean to the full sample mean with a two-sided one-sample t test and calculate their log₂ ratio. Reusing a sample reference is for plotting practice only.",
   "fields": {
    "X": "log2_ratio",
@@ -1533,7 +1533,7 @@
   "bins": 18
  },
  "g103": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Split consecutive tokens into blocks of 20, including the last partial block. Compare each F1 mean to the full sample mean with a two-sided one-sample t test and calculate their log₂ ratio. Reusing a sample reference is for plotting practice only.",
   "fields": {
    "X": "block",
@@ -1547,7 +1547,7 @@
   "bins": 18
  },
  "g104": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Treat each observed vowel ending as an event at its duration. Set event to 1 throughout so the full curve reduces to the empirical survival function.",
   "fields": {
    "X": "duration",
@@ -1561,7 +1561,7 @@
   "bins": 18
  },
  "g105": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Concatenate the first 18 durations in file order. Use the running total as the end and subtract duration for the start. This is a constructed sequence in seconds.",
   "fields": {
    "X": "phoneme",
@@ -1576,7 +1576,7 @@
   "bins": 18
  },
  "g106": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -1590,7 +1590,7 @@
   "bins": 22
  },
  "g107": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Center F2 and F1. Convert the pair to an angle in degrees and the distance from the center.",
   "fields": {
    "X": "angle",
@@ -1604,7 +1604,7 @@
   "bins": 18
  },
  "g108": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences. Add a positive vertical drift of |min(v)| + 0.1 so traces cross the grid.",
   "fields": {
    "X": "F2",
@@ -1620,7 +1620,7 @@
   "bins": 18
  },
  "g109": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Code IY as 1 and other tokens as 0. Use F2 as a ranking score. This example reuses the sample and cannot estimate performance on new speakers. Predict 1 when F2 is at least 2100 Hz and leave the optional count blank.",
   "fields": {
    "X": "observed",
@@ -1634,7 +1634,7 @@
   "bins": 18
  },
  "g110": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Compute one mean F1 per vowel with a separate 95% Student t interval. Treat the intervals as a layout exercise when speakers repeat.",
   "fields": {
    "X": "phoneme",
@@ -1650,7 +1650,7 @@
   "bins": 18
  },
  "g111": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Concatenate the first 18 durations in file order. Use the running total as the end and subtract duration for the start. This is a constructed sequence in seconds.",
   "fields": {
    "X": "phoneme",
@@ -1665,7 +1665,7 @@
   "bins": 18
  },
  "g112": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Count tokens per vowel, largest group first. Sorted groups illustrate the layout and do not represent successive stages.",
   "fields": {
    "X": "phoneme",
@@ -1679,7 +1679,7 @@
   "bins": 18
  },
  "g113": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Convert duration to milliseconds for a third positive coordinate. These mixed units illustrate the geometry only. Use comparable parts for a substantive composition.",
   "fields": {
    "X": "f1_50",
@@ -1694,7 +1694,7 @@
   "bins": 18
  },
  "g114": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Bin midpoint F2 and F1 into a 15 × 15 grid. Smooth the counts with a Gaussian kernel of 1.15 cells. The download includes the grid indices and both finite differences.",
   "fields": {
    "X": "a",
@@ -1709,7 +1709,7 @@
   "bins": 18
  },
  "g115": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Number the sample rows from day zero in file order. This constructed calendar shows how the display wraps across weeks.",
   "fields": {
    "X": "day",
@@ -1738,7 +1738,7 @@
   "bins": 18
  },
  "l0": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -1753,7 +1753,7 @@
   "bins": 18
  },
  "l1": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -1768,7 +1768,7 @@
   "bins": 18
  },
  "l2": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -1796,7 +1796,7 @@
   "bins": 18
  },
  "l4": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -1810,7 +1810,7 @@
   "bins": 18
  },
  "l5": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -1824,7 +1824,7 @@
   "bins": 18
  },
  "l6": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Use the 757-row sample. Keep the original order and the headings in row 1.",
   "fields": {
    "X": "f2_50",
@@ -1852,7 +1852,7 @@
   "bins": 18
  },
  "l8": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Convert duration to milliseconds, keep values below 400 ms and round a second copy to the nearest 100 ms.",
   "fields": {
    "X": "ms",
@@ -2020,7 +2020,7 @@
   "bins": 18
  },
  "l20": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Keep the first 28 observations per vowel through 300 ms to inspect individual hull edges.",
   "fields": {
    "X": "f2_50",
@@ -2035,7 +2035,7 @@
   "bins": 18
  },
  "l21": {
-  "src": "MUHSIC vowels",
+  "src": "Vowels",
   "prep": "Take the mean F1 and F2 for each phoneme and keep its name alongside the pair.",
   "fields": {
    "X": "f2_50",

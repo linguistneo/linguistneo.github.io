@@ -1,0 +1,1747 @@
+{
+ "open": [
+  980,
+  660,
+  [
+   [
+    "Open the built-in practice workbook.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open File.",
+    "click",
+    31,
+    46,
+    0
+   ],
+   [
+    "Point to Toy Data.",
+    "hover",
+    49,
+    197,
+    0
+   ],
+   [
+    "Choose the 757-row vowel sample.",
+    "click",
+    360,
+    310,
+    0
+   ]
+  ]
+ ],
+ "duplicate": [
+  980,
+  660,
+  [
+   [
+    "Make a working copy of a single sheet.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Right-click the Vowels tab.",
+    "right",
+    78,
+    642,
+    0
+   ],
+   [
+    "Choose Duplicate. Both tabs are available.",
+    "click",
+    121,
+    564,
+    0
+   ],
+   [
+    "Right-click the copy.",
+    "right",
+    168,
+    643,
+    0
+   ],
+   [
+    "Choose Rename.",
+    "click",
+    213,
+    534,
+    0
+   ],
+   [
+    "Enter a name for the new tab.",
+    "click",
+    317,
+    127,
+    0
+   ],
+   [
+    "Confirm the new name.",
+    "click",
+    303,
+    165,
+    0
+   ]
+  ]
+ ],
+ "select": [
+  980,
+  660,
+  [
+   [
+    "Select a range and move its contents.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Drag from D2 to E6.",
+    "hold",
+    440,
+    204,
+    0
+   ],
+   [
+    "Drag from D2 to E6.",
+    "drag",
+    547,
+    318,
+    10
+   ],
+   [
+    "D2:E6 is selected.",
+    "pause",
+    547,
+    318,
+    0
+   ],
+   [
+    "Drag the top border two columns to the right.",
+    "hold",
+    425,
+    192,
+    0
+   ],
+   [
+    "Drag the top border two columns to the right.",
+    "drag",
+    649,
+    192,
+    10
+   ],
+   [
+    "Release to move the range to F2:G6.",
+    "pause",
+    649,
+    192,
+    0
+   ],
+   [
+    "Click Undo to restore the original range.",
+    "click",
+    35,
+    82,
+    0
+   ]
+  ]
+ ],
+ "color": [
+  980,
+  660,
+  [
+   [
+    "Format the heading row.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select A1 through E1.",
+    "hold",
+    106,
+    177,
+    0
+   ],
+   [
+    "Select A1 through E1.",
+    "drag",
+    561,
+    177,
+    10
+   ],
+   [
+    "Open the font list on the toolbar.",
+    "click",
+    341,
+    83,
+    0
+   ],
+   [
+    "Choose Arial.",
+    "click",
+    338,
+    172,
+    0
+   ],
+   [
+    "Click Bold.",
+    "click",
+    459,
+    82,
+    0
+   ],
+   [
+    "Open Text color and type size.",
+    "click",
+    582,
+    82,
+    0
+   ],
+   [
+    "Set Text to #087955.",
+    "click",
+    387,
+    167,
+    0
+   ],
+   [
+    "Set Fill to #D9F5EA.",
+    "click",
+    385,
+    333,
+    0
+   ],
+   [
+    "Apply both colors to the selected headings.",
+    "click",
+    294,
+    504,
+    0
+   ]
+  ]
+ ],
+ "fill": [
+  980,
+  660,
+  [
+   [
+    "Fill a column with a relative formula.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Name column F.",
+    "click",
+    661,
+    176,
+    0
+   ],
+   [
+    "Press Enter to move to F2.",
+    "key",
+    661,
+    176,
+    0
+   ],
+   [
+    "Multiply seconds by 1,000.",
+    "click",
+    666,
+    206,
+    0
+   ],
+   [
+    "Press Enter to calculate.",
+    "key",
+    666,
+    206,
+    0
+   ],
+   [
+    "Select the formula in F2.",
+    "click",
+    666,
+    206,
+    0
+   ],
+   [
+    "Drag the fill handle down to F6.",
+    "hold",
+    725,
+    217,
+    0
+   ],
+   [
+    "Drag the fill handle down to F6.",
+    "drag",
+    725,
+    317,
+    10
+   ],
+   [
+    "Each row now refers to its own duration.",
+    "pause",
+    725,
+    317,
+    0
+   ],
+   [
+    "Check the adjusted formula in F6.",
+    "click",
+    668,
+    316,
+    0
+   ]
+  ]
+ ],
+ "freeze": [
+  980,
+  660,
+  [
+   [
+    "Keep headings in view while scrolling.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open View.",
+    "click",
+    121,
+    46,
+    0
+   ],
+   [
+    "Choose Freeze rows and columns.",
+    "click",
+    200,
+    324,
+    0
+   ],
+   [
+    "Keep one column on the left.",
+    "click",
+    442,
+    100,
+    0
+   ],
+   [
+    "Keep one row at the top.",
+    "click",
+    417,
+    134,
+    0
+   ],
+   [
+    "Apply both settings.",
+    "click",
+    310,
+    195,
+    0
+   ]
+  ]
+ ],
+ "formula": [
+  980,
+  660,
+  [
+   [
+    "Calculate the mean of a numeric column.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select an empty cell.",
+    "click",
+    671,
+    205,
+    0
+   ],
+   [
+    "Click in the formula bar.",
+    "click",
+    238,
+    117,
+    0
+   ],
+   [
+    "Press Enter to evaluate the expression.",
+    "key",
+    241,
+    117,
+    0
+   ],
+   [
+    "Select the result to see the formula again.",
+    "click",
+    671,
+    205,
+    0
+   ],
+   [
+    "Open the function reference.",
+    "click",
+    146,
+    120,
+    0
+   ]
+  ]
+ ],
+ "find": [
+  980,
+  660,
+  [
+   [
+    "Replace one match in the selected column.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Edit.",
+    "click",
+    74,
+    46,
+    0
+   ],
+   [
+    "Choose Find and replace.",
+    "click",
+    125,
+    348,
+    0
+   ],
+   [
+    "Limit the search to the selection.",
+    "click",
+    526,
+    257,
+    0
+   ],
+   [
+    "Find IH.",
+    "click",
+    364,
+    127,
+    0
+   ],
+   [
+    "Enter the replacement symbol.",
+    "click",
+    373,
+    189,
+    0
+   ],
+   [
+    "Check the highlighted match.",
+    "click",
+    311,
+    317,
+    0
+   ],
+   [
+    "Replace one occurrence.",
+    "click",
+    397,
+    341,
+    0
+   ]
+  ]
+ ],
+ "symbols": [
+  980,
+  660,
+  [
+   [
+    "Insert a phonetic symbol in an empty cell.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select F2.",
+    "click",
+    671,
+    205,
+    0
+   ],
+   [
+    "Open Insert.",
+    "click",
+    175,
+    46,
+    0
+   ],
+   [
+    "Choose Special characters.",
+    "click",
+    226,
+    244,
+    0
+   ],
+   [
+    "Select the velar nasal.",
+    "click",
+    328,
+    270,
+    0
+   ],
+   [
+    "Press Enter to commit the symbol.",
+    "key",
+    664,
+    206,
+    0
+   ]
+  ]
+ ],
+ "comment": [
+  980,
+  660,
+  [
+   [
+    "Add a note to a measurement.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select a measurement.",
+    "click",
+    441,
+    206,
+    0
+   ],
+   [
+    "Open Insert.",
+    "click",
+    175,
+    46,
+    0
+   ],
+   [
+    "Choose Comment.",
+    "click",
+    196,
+    274,
+    0
+   ],
+   [
+    "Type the note.",
+    "click",
+    356,
+    134,
+    0
+   ],
+   [
+    "Apply the note.",
+    "click",
+    461,
+    181,
+    0
+   ],
+   [
+    "Point at the cell to read it.",
+    "hover",
+    441,
+    206,
+    0
+   ]
+  ]
+ ],
+ "saving": [
+  980,
+  660,
+  [
+   [
+    "Keep a native workbook and an original copy.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open File.",
+    "click",
+    31,
+    46,
+    0
+   ],
+   [
+    "Choose Save as.",
+    "click",
+    53,
+    268,
+    0
+   ],
+   [
+    "Keep the LSHEET format.",
+    "click",
+    302,
+    124,
+    0
+   ],
+   [
+    "Enable Copy original.",
+    "click",
+    461,
+    378,
+    0
+   ],
+   [
+    "Choose a location to save the file.",
+    "hover",
+    337,
+    451,
+    0
+   ]
+  ]
+ ],
+ "filter": [
+  980,
+  660,
+  [
+   [
+    "Show only rows with primary stress.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select a cell in the stress column.",
+    "click",
+    222,
+    205,
+    0
+   ],
+   [
+    "Click the funnel on the toolbar.",
+    "click",
+    714,
+    83,
+    0
+   ],
+   [
+    "Keep Equals and enter primary.",
+    "click",
+    349,
+    279,
+    0
+   ],
+   [
+    "Show the 433 matches and the heading row.",
+    "click",
+    224,
+    400,
+    0
+   ]
+  ]
+ ],
+ "heading": [
+  980,
+  660,
+  [
+   [
+    "Filter a column by its distinct values.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open the arrow in heading B.",
+    "click",
+    267,
+    150,
+    0
+   ],
+   [
+    "Deselect all values.",
+    "click",
+    402,
+    185,
+    0
+   ],
+   [
+    "Check primary.",
+    "click",
+    469,
+    253,
+    0
+   ],
+   [
+    "Apply the column filter.",
+    "click",
+    310,
+    362,
+    0
+   ]
+  ]
+ ],
+ "dropdown": [
+  980,
+  660,
+  [
+   [
+    "Offer a choice of values for one column.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select the stress column.",
+    "click",
+    222,
+    206,
+    0
+   ],
+   [
+    "Open Data.",
+    "click",
+    296,
+    46,
+    0
+   ],
+   [
+    "Review the three existing values.",
+    "click",
+    350,
+    51,
+    0
+   ],
+   [
+    "Create a dropdown for column B.",
+    "click",
+    334,
+    347,
+    0
+   ]
+  ]
+ ],
+ "equation": [
+  980,
+  660,
+  [
+   [
+    "Match two conditions in one expression.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Data.",
+    "click",
+    296,
+    46,
+    0
+   ],
+   [
+    "Choose Filter to view.",
+    "click",
+    331,
+    112,
+    0
+   ],
+   [
+    "Switch to an equation.",
+    "click",
+    270,
+    365,
+    0
+   ],
+   [
+    "Enter both conditions inside AND.",
+    "type",
+    302,
+    255,
+    0
+   ],
+   [
+    "View only rows that pass both conditions.",
+    "click",
+    224,
+    311,
+    0
+   ]
+  ]
+ ],
+ "blocks": [
+  1030,
+  754,
+  [
+   [
+    "Move the filter before the regression.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open View.",
+    "click",
+    121,
+    46,
+    0
+   ],
+   [
+    "Open the LingBlocks editor.",
+    "click",
+    167,
+    263,
+    0
+   ],
+   [
+    "Drag View matches above Linear regression.",
+    "hold",
+    356,
+    307,
+    0
+   ],
+   [
+    "Drag View matches above Linear regression.",
+    "drag",
+    341,
+    251,
+    32
+   ],
+   [
+    "Release. The regression now uses the filtered rows.",
+    "pause",
+    341,
+    251,
+    0
+   ],
+   [
+    "Select the filter to inspect its expression.",
+    "click",
+    356,
+    261,
+    0
+   ],
+   [
+    "Apply the reordered workflow.",
+    "click",
+    890,
+    643,
+    0
+   ]
+  ]
+ ],
+ "inspect": [
+  1030,
+  745,
+  [
+   [
+    "Review the effect of one operation.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select the View matches block.",
+    "click",
+    356,
+    307,
+    0
+   ],
+   [
+    "Compare the rows before and after this step.",
+    "click",
+    381,
+    101,
+    0
+   ]
+  ]
+ ],
+ "rust": [
+  1030,
+  745,
+  [
+   [
+    "Inspect the Rust source of a workflow.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open File.",
+    "click",
+    31,
+    46,
+    0
+   ],
+   [
+    "Open the recorded steps.",
+    "click",
+    82,
+    576,
+    0
+   ],
+   [
+    "View the source for the enabled blocks.",
+    "click",
+    483,
+    100,
+    0
+   ],
+   [
+    "Use Save Rust source to export the draft.",
+    "hover",
+    157,
+    103,
+    0
+   ]
+  ]
+ ],
+ "panes": [
+  1030,
+  745,
+  [
+   [
+    "Add a docked workflow beside the sheet.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open View.",
+    "click",
+    121,
+    46,
+    0
+   ],
+   [
+    "Point to Panes.",
+    "hover",
+    125,
+    79,
+    0
+   ],
+   [
+    "Show the Workflow pane.",
+    "click",
+    373,
+    180,
+    0
+   ]
+  ]
+ ],
+ "host": [
+  980,
+  770,
+  [
+   [
+    "Choose the access level before starting a session.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open File.",
+    "click",
+    31,
+    46,
+    0
+   ],
+   [
+    "Choose Host server.",
+    "click",
+    67,
+    379,
+    0
+   ],
+   [
+    "Limit the initial invitation to viewing.",
+    "click",
+    448,
+    165,
+    0
+   ],
+   [
+    "Start a session on this computer.",
+    "click",
+    252,
+    371,
+    0
+   ]
+  ]
+ ],
+ "joiner": [
+  980,
+  660,
+  [
+   [
+    "Connect with an invitation from the host.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open File.",
+    "click",
+    31,
+    46,
+    0
+   ],
+   [
+    "Choose Join server.",
+    "click",
+    62,
+    373,
+    0
+   ]
+  ]
+ ],
+ "sharing": [
+  980,
+  795,
+  [
+   [
+    "Protect a range after starting a session.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "With B2:D6 selected, open File.",
+    "click",
+    31,
+    46,
+    0
+   ],
+   [
+    "Open Host server.",
+    "click",
+    67,
+    379,
+    0
+   ],
+   [
+    "Start a local session.",
+    "click",
+    252,
+    371,
+    0
+   ],
+   [
+    "Use the current selection for Protected ranges.",
+    "click",
+    381,
+    536,
+    0
+   ],
+   [
+    "Restrict changes to the host.",
+    "click",
+    465,
+    610,
+    0
+   ]
+  ]
+ ],
+ "graph": [
+  1220,
+  826,
+  [
+   [
+    "Open the graph editor and view graph types.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Graphing.",
+    "click",
+    442,
+    47,
+    0
+   ],
+   [
+    "Choose Graph editor.",
+    "click",
+    461,
+    80,
+    0
+   ],
+   [
+    "Open Primary graph type.",
+    "click",
+    258,
+    193,
+    0
+   ],
+   [
+    "Point to Two continuous.",
+    "hover",
+    274,
+    316,
+    0
+   ],
+   [
+    "Choose Line to update the preview.",
+    "click",
+    480,
+    346,
+    0
+   ]
+  ]
+ ],
+ "tabs": [
+  1220,
+  826,
+  [
+   [
+    "Explore the graph editor tabs.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Check row filters and the preview sample.",
+    "click",
+    157,
+    111,
+    0
+   ],
+   [
+    "Choose the appearance of the marks.",
+    "click",
+    205,
+    112,
+    0
+   ],
+   [
+    "Set titles, scales and axis direction.",
+    "click",
+    252,
+    111,
+    0
+   ],
+   [
+    "Adjust category keys.",
+    "click",
+    311,
+    112,
+    0
+   ],
+   [
+    "Choose a format and dimensions.",
+    "click",
+    376,
+    112,
+    0
+   ],
+   [
+    "Manage the design for future graphs.",
+    "click",
+    112,
+    146,
+    0
+   ]
+  ]
+ ],
+ "layers": [
+  1220,
+  826,
+  [
+   [
+    "Find statistical layers in the graph editor.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Add feature in Geoms.",
+    "click",
+    140,
+    377,
+    0
+   ],
+   [
+    "Point to Statistical layers.",
+    "hover",
+    138,
+    632,
+    0
+   ]
+  ]
+ ],
+ "regression": [
+  1000,
+  828,
+  [
+   [
+    "Find the linear model in Statistics.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Statistics.",
+    "click",
+    361,
+    46,
+    0
+   ],
+   [
+    "Point to Regression.",
+    "hover",
+    368,
+    380,
+    0
+   ],
+   [
+    "Choose Linear regression.",
+    "click",
+    633,
+    147,
+    0
+   ]
+  ]
+ ],
+ "appearance-menu": [
+  980,
+  790,
+  [
+   [
+    "Find the theme and font controls.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open View.",
+    "click",
+    121,
+    46,
+    0
+   ],
+   [
+    "Choose Appearance.",
+    "click",
+    153,
+    201,
+    0
+   ]
+  ]
+ ],
+ "outliers": [
+  1000,
+  762,
+  [
+   [
+    "Find multivariate outlier removal.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Data.",
+    "click",
+    296,
+    46,
+    0
+   ],
+   [
+    "Point to Linguistics.",
+    "hover",
+    367,
+    631,
+    0
+   ],
+   [
+    "Choose Mahalanobis outlier removal.",
+    "click",
+    702,
+    630,
+    0
+   ]
+  ]
+ ],
+ "regex": [
+  980,
+  770,
+  [
+   [
+    "Filter labels with a regular expression.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select a cell in the first column.",
+    "click",
+    96,
+    205,
+    0
+   ],
+   [
+    "Open Filter to view from the toolbar.",
+    "click",
+    714,
+    83,
+    0
+   ],
+   [
+    "Open the comparison list.",
+    "click",
+    199,
+    280,
+    0
+   ],
+   [
+    "Scroll to the text conditions.",
+    "hover",
+    215,
+    435,
+    0
+   ],
+   [
+    "Choose Regex matches.",
+    "click",
+    237,
+    425,
+    0
+   ],
+   [
+    "Enter ^(IH|IY)$ to match both labels.",
+    "click",
+    362,
+    279,
+    0
+   ],
+   [
+    "The 481 matches share one heading row.",
+    "click",
+    224,
+    400,
+    0
+   ]
+  ]
+ ],
+ "combine": [
+  980,
+  790,
+  [
+   [
+    "Match observations to another table.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Data.",
+    "click",
+    296,
+    46,
+    0
+   ],
+   [
+    "Open Join two spreadsheets by column.",
+    "click",
+    401,
+    429,
+    0
+   ],
+   [
+    "Inspect the available row matching rules.",
+    "click",
+    323,
+    333,
+    0
+   ]
+  ]
+ ],
+ "reshape": [
+  980,
+  790,
+  [
+   [
+    "Stack matching columns into a longer sheet.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Data.",
+    "click",
+    296,
+    46,
+    0
+   ],
+   [
+    "Open Reshape to long and inspect the heading pattern.",
+    "click",
+    343,
+    460,
+    0
+   ]
+  ]
+ ],
+ "recode-menu": [
+  980,
+  790,
+  [
+   [
+    "Create new values from a condition.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Select an input column.",
+    "click",
+    216,
+    205,
+    0
+   ],
+   [
+    "Open Data.",
+    "click",
+    296,
+    46,
+    0
+   ],
+   [
+    "Choose Recode.",
+    "click",
+    312,
+    614,
+    0
+   ],
+   [
+    "Add a condition for the selected field.",
+    "click",
+    232,
+    392,
+    0
+   ]
+  ]
+ ],
+ "what-if": [
+  980,
+  790,
+  [
+   [
+    "Inspect the tools for varying inputs.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Data.",
+    "click",
+    296,
+    46,
+    0
+   ],
+   [
+    "Point to What-if analysis.",
+    "hover",
+    335,
+    80,
+    0
+   ],
+   [
+    "Open Goal Seek.",
+    "click",
+    588,
+    79,
+    0
+   ]
+  ]
+ ],
+ "normalize": [
+  980,
+  785,
+  [
+   [
+    "Inspect the available normalization methods.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open Data.",
+    "click",
+    296,
+    46,
+    0
+   ],
+   [
+    "Point to Linguistics.",
+    "hover",
+    317,
+    657,
+    0
+   ],
+   [
+    "Open the list of normalizers.",
+    "hover",
+    601,
+    718,
+    0
+   ]
+  ]
+ ],
+ "paste": [
+  980,
+  735,
+  [
+   [
+    "Inspect the paste options for copied cells.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "With C2:C6 selected, open Edit.",
+    "click",
+    74,
+    46,
+    0
+   ],
+   [
+    "Copy the selection.",
+    "click",
+    78,
+    184,
+    0
+   ],
+   [
+    "Choose an empty destination.",
+    "click",
+    678,
+    205,
+    0
+   ],
+   [
+    "Open Edit again.",
+    "click",
+    74,
+    46,
+    0
+   ],
+   [
+    "Point to Paste special.",
+    "hover",
+    106,
+    276,
+    0
+   ],
+   [
+    "Use Values only to leave the formatting behind.",
+    "hover",
+    321,
+    307,
+    0
+   ]
+  ]
+ ],
+ "recovery": [
+  980,
+  735,
+  [
+   [
+    "Inspect recoverable sessions.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open File.",
+    "click",
+    31,
+    46,
+    0
+   ],
+   [
+    "Review the local journal for interrupted sessions.",
+    "click",
+    106,
+    141,
+    0
+   ]
+  ]
+ ],
+ "column": [
+  980,
+  735,
+  [
+   [
+    "Insert an empty column.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Click the heading for column C.",
+    "click",
+    332,
+    151,
+    0
+   ],
+   [
+    "Open Insert.",
+    "click",
+    175,
+    46,
+    0
+   ],
+   [
+    "Point to Insert column.",
+    "hover",
+    203,
+    171,
+    0
+   ],
+   [
+    "Insert a new column after C.",
+    "click",
+    395,
+    203,
+    0
+   ]
+  ]
+ ],
+ "image": [
+  980,
+  735,
+  [
+   [
+    "Insert an image without replacing the cell value.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Choose the target cell.",
+    "click",
+    669,
+    207,
+    0
+   ],
+   [
+    "Open Insert.",
+    "click",
+    175,
+    46,
+    0
+   ],
+   [
+    "Use Image in cell to select a file.",
+    "hover",
+    207,
+    80,
+    0
+   ]
+  ]
+ ],
+ "locations": [
+  980,
+  735,
+  [
+   [
+    "Review the folders for a project.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open File.",
+    "click",
+    31,
+    46,
+    0
+   ],
+   [
+    "Choose Project & save locations.",
+    "click",
+    110,
+    80,
+    0
+   ],
+   [
+    "Use Browse to choose a folder.",
+    "hover",
+    798,
+    172,
+    0
+   ]
+  ]
+ ],
+ "split": [
+  980,
+  735,
+  [
+   [
+    "Show two views of one sheet.",
+    "start",
+    456,
+    332,
+    0
+   ],
+   [
+    "Open View.",
+    "click",
+    121,
+    46,
+    0
+   ],
+   [
+    "Point to Split worksheet.",
+    "hover",
+    158,
+    140,
+    0
+   ],
+   [
+    "Choose Side by side.",
+    "click",
+    368,
+    170,
+    0
+   ]
+  ]
+ ]
+}

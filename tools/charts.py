@@ -23,13 +23,13 @@ def load(name):
     return pd.read_csv(next((source / "toy data").glob(name + "*.csv"))).dropna()
 
 
-v = load("muhsic_vowels_sample")
-v.to_csv(data / "muhsic.csv", index=False)
+v = load("*_vowels_sample")
+v.to_csv(data / "vowels.csv", index=False)
 p = load("pitch_countour")
 w = load("washington")
 n = load("us_spanish")
 t = load("venezuelan")
-vowels = "MUHSIC vowels"
+vowels = "Vowels"
 pitch = "Pitch contours"
 wash = "Washington map"
 liquid = "Venezuelan liquid trajectories"

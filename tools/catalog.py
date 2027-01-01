@@ -33,9 +33,25 @@ layer_families = {
 }
 methods = labels("src/stats.rs", "METHODS") + labels("src/stats/lab.rs", "NAMES")[:2]
 tests = groups("src/ui/classical.rs", "CATALOG")
-tests["Phonetics"] = [0, 1]
+tests["Normalization"] = [99, 1, 0, 100, 101, 102]
 tests["Linked models"] = [80, 81]
 learners = labels("src/ml.rs", "METHODS")
+
+
+methods[9] = "Poisson regression"
+methods += learners + [
+    "Gerstman normalization",
+    "Nearey 1",
+    "Nearey 2",
+    "Watt and Fabricius normalization",
+    "Negative binomial regression",
+    "Zero-inflated Poisson regression",
+    "Zero-inflated negative binomial regression",
+    "Hurdle Poisson regression",
+    "Hurdle negative binomial regression",
+]
+tests["Machine learning"] = list(range(82, 99))
+tests["Regression"][5:5] = range(103, 108)
 
 
 def check(items, sections):
@@ -45,7 +61,7 @@ def check(items, sections):
 check(kinds, families)
 check(layers, layer_families)
 check(methods, tests)
-assert len(kinds) == len(helptext) == 117 and len(methods) == 82 and len(learners) == 17
+assert len(kinds) == len(helptext) == 117 and len(methods) == 108 and len(learners) == 17
 
 
 def slug(s):
