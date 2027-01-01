@@ -100,9 +100,14 @@ def header(path):
     out += f'</nav><a class="github" href="{git}">{github}GitHub{ico("arrow-up-right")}</a><button aria-label="Menu" aria-expanded="false" aria-controls="primary" class="nav-trigger">{ico("menu")}</button></div></header>'
     if path != "/":
         out += f'<div class="sub"><div class="wrap"><a href="{app.url}" class="product">{icon(app.name)}{app.name}</a><nav aria-label="{app.name}">'
-        for l, h in [("Overview", app.url), ("Documentation", app.docs), (app.reference, app.extra)]:
-            cur = ' aria-current="page"' if h == path or h != app.url and path.startswith(h) else ""
-            out += f'<a href="{h}"{cur}>{l}</a>'
+        tabs = [("Overview", app.url), ("Documentation", app.docs)]
+        if app != write:
+            tabs.append((app.reference, app.extra))
+        # LingWrite keeps its original shortcuts URL within Documentation.
+        current = app.docs if path == write.extra else path
+        for label, url in tabs:
+            cur = ' aria-current="page"' if url == current or url != app.url and current.startswith(url) else ""
+            out += f'<a href="{url}"{cur}>{label}</a>'
         index = f' data-index="/assets/{app.index}"' if app != sheets else ""
         out += f'</nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog">{ico("search")}<span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox"{index}><form method="dialog"><label>{ico("search")}<input type="search" autofocus autocomplete="off" aria-label="Search {app.name}" placeholder="Search {app.name}…"></label><button aria-label="Close search">{ico("x")}</button></form><div id="matches"></div></dialog>'
     return out

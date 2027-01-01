@@ -87,6 +87,12 @@ const width = Number(process.argv[2] || 320);
           assert.equal(await p.locator('[data-demo="lw-rank"]').count(), 1);
         }
         if (path.startsWith("/lingwrite/")) {
+          const tabs = p.locator('.sub nav[aria-label="LingWrite"] a');
+          assert.deepEqual(await tabs.allTextContents(), ["Overview", "Documentation"]);
+          if (path !== "/lingwrite/") {
+            assert.equal(await p.locator('#chapters a[href="/lingwrite/shortcuts/"]').count(), 1);
+            assert.equal(await p.locator('.sub nav a[aria-current="page"]').innerText(), "Documentation");
+          }
           const sizes = await p.locator('img[src^="/assets/interface/lw-"]').evaluateAll((images) =>
             Promise.all(images.map(async (image) => {
               image.loading = "eager";
@@ -97,6 +103,12 @@ const width = Number(process.argv[2] || 320);
           for (const dimensions of sizes) assert.deepEqual(dimensions, [2460, 1640]);
         }
         if (path === "/lingwrite/documentation/") {
+          const shortcuts = p.locator('.sectionlist a[href="/lingwrite/shortcuts/"]');
+          assert.equal(await shortcuts.locator("strong").innerText(), "Keyboard shortcuts");
+          await shortcuts.click();
+          await p.waitForURL(url + "/lingwrite/shortcuts/");
+          assert.equal(await p.locator("h1").innerText(), "Keyboard shortcuts");
+          await p.goBack();
           await checkGuide(p, "lingwrite", "gloss", path + "linguistic-notation/glosses/");
           await p.goBack();
         }
@@ -104,7 +116,14 @@ const width = Number(process.argv[2] || 320);
           const panel = p.locator(".acoustics .feature");
           assert.equal(await panel.evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(237, 169, 17)");
           assert(await p.locator(".report").evaluate((el) => el.scrollWidth <= el.clientWidth));
-          assert.equal(await p.locator('.showcase p a[href="/lingsheets/"]').count(), 1);
+          assert.deepEqual(await p.locator(".showcase h2").allTextContents(), [
+            "Measure millions of sounds at unprecedented speed",
+            "Turn transcripts into force-aligned TextGrids",
+            "Prepare your data for sharing and publication",
+            "Numerical accuracy for comparison with Praat-based phonetics",
+          ]);
+          assert.equal(await p.locator(".showcase h2 + p").count(), 3);
+          assert.equal(await p.locator(".showcase h2 + a").getAttribute("href"), "/acousticslab/validation/");
         }
         if (path === "/acousticslab/documentation/data-wrangling/") {
           assert.equal(await p.locator('.prose a[href="/lingsheets/"]').count(), 1);

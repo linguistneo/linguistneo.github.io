@@ -98,6 +98,8 @@ def navlinks(path):
         + row(app.docs, "book-open")
     )
     for p in nav[app.docs]:
+        if p == app.extra:
+            continue  # The sidebar already lists the reference below the chapter groups.
         ic = pages[p]["icon"]
         op = p in (path, group)
         b += f'''<details {"open" if op else ""}><summary><a {active(p)} href="{p}">{ico(ic)}{esc(name(p))}</a>{ico("chevron-down")}</summary><div>'''
@@ -196,7 +198,7 @@ def layout(path, info, body):
     family = info.get("family")
     app = product_for(path)
     crumbs = f'<a href="{app.url}">{app.name}</a>'
-    if path not in (app.docs, app.extra) and g != app.extra:
+    if g == app.docs or (path not in (app.docs, app.extra) and g != app.extra):
         crumbs += ico("chevron-right") + link(app.docs)
     if g and g != app.docs:
         crumbs += ico("chevron-right") + link(g)

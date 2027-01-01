@@ -458,7 +458,9 @@ page(
 ## Custom bindings
 
 **Tools → Keyboard shortcuts** (Ctrl+/) assigns a key combination to a command. **Clear** disables a binding. **Restore defaults** resets the list.""",
+    group=write.docs,
 )
+pages[write.extra]["icon"] = write.reference_icon
 
 page(
     write.docs,

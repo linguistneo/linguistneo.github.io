@@ -400,7 +400,7 @@ footer .brand svg {
   outline: 3px solid white;
   outline-offset: 4px;
 }
-.writing .showcase h2 + .button {
+.showcase h2 + .button {
   margin-top: 16px;
 }
 .writing .eyebrow,
@@ -429,11 +429,6 @@ footer .brand svg {
 .acoustics .report {
   background: #eda911;
   color: #060936;
-}
-.acoustics .showcase p a {
-  color: var(--green);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .acoustics .report th,
 .acoustics .feature-copy p {
