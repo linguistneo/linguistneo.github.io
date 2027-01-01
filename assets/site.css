@@ -367,6 +367,62 @@ footer .brand svg {
 .lightlink:hover {
   color: var(--mint);
 }
+/* The AcousticsLab sheet ranges from #ffcb3a to #fdb515. */
+.overview.acoustics .feature,
+.acoustics .report {
+  background: #eda911;
+  color: #060936;
+}
+.acoustics .showcase p a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.acoustics .report th,
+.acoustics .feature-copy p {
+  color: #302608;
+}
+.acoustics .feature .appicon {
+  filter: drop-shadow(0 2px 3px #67380033);
+}
+.acoustics .feature .appwindow {
+  border-color: #b88015;
+  box-shadow: 0 18px 40px #63360644, 0 0 0 6px #fff6d03b;
+}
+.acoustics .report table {
+  margin-top: 0;
+  font-variant-numeric: tabular-nums;
+}
+.acoustics .report .simtitle {
+  border-bottom: 1px solid #06093640;
+  margin-bottom: 8px;
+}
+@media (max-width: 460px) {
+  .acoustics .report :is(td, th) {
+    padding: 5px 3px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+.acoustics .demobar,
+.acoustics .feature .button {
+  background: #060936;
+  color: #fff;
+}
+.acoustics .feature .button:hover {
+  background: #002676;
+}
+.acoustics .lightlink {
+  color: #060936;
+}
+.acoustics .lightlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.acoustics .feature a:focus-visible {
+  outline: 3px solid #060936;
+  outline-offset: 4px;
+}
 .button.outline {
   border: 1px solid var(--line);
   background: white;
@@ -430,10 +486,6 @@ footer .brand svg {
 .smallcard .appicon {
   width: 52px;
   margin-bottom: 16px;
-}
-.pitch .appicon {
-  width: 47px;
-  margin: 3px 0 18px 0;
 }
 .smallcard h2 {
   font-size: 34px;
@@ -1935,10 +1987,6 @@ math[display="block"] {
     width: 41px;
     margin: 0 0 12px -3px;
   }
-  .pitch .appicon {
-    width: 37px;
-    margin: 3px 0 13px;
-  }
   .smallcard p {
     max-width: 69%;
     margin: 7px 0 13px;
@@ -2227,6 +2275,11 @@ math[display="block"] {
 }
 .track-key span:last-child::before {
   border-top-style: dashed;
+}
+.comparison .track-summary {
+  text-align: center;
+  font-size: 14px;
+  margin: 12px 0 0;
 }
 .comparison summary {
   font-weight: 600;

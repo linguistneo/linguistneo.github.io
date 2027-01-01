@@ -19,7 +19,7 @@ The generator reads menu names, graph help, toy data, reference chapters and ben
 - Edit the home page, shared product navigation and demonstration markup in `tools/ui.py`. The site builder in `tools/build.py` writes one search index per product.
 - Edit the chapter helpers, LingSheets lessons, performance commentary and worked analyses in `tools/chapters.py`. Additional statistical derivations live in `tools/table-notes.md`.
 - Edit the [LingWrite Native 2.0.1 preview guide](lingwrite/documentation/) and [shortcut reference](lingwrite/shortcuts/) in `tools/lingwrite.py`. The editable tree, tableau and BibTeX example live in `assets/data/lingwrite/`.
-- Edit the [Acoustics Laboratory 0.6.0 guide](acousticslab/documentation/) in `tools/acousticslab.py`. Its `sample.zip` is the release sample. The practice table `midpoints.csv` keeps 15 columns from the 12 rows of `measurements_processed.csv` produced by the [command-line lesson](acousticslab/documentation/command-line/sample/).
+- Edit the [AcousticsLab guide](acousticslab/documentation/) in `tools/acousticslab.py`. Its `sample.zip` is the release sample. The practice table `midpoints.csv` keeps 15 columns from the 12 rows of `measurements_processed.csv` produced by the [command-line lesson](acousticslab/documentation/command-line/sample/).
 - Update tutorials by numeric ID in `tools/graphs.txt`, `tools/layers.txt` and `tools/statistics.txt`. Fields use a vertical bar as the separator. The last field can contain a TeX formula.
 - Update the site styles and browser behavior in `assets/site.css` and `assets/site.js`. The graph setup instructions use `tools/plots.json` generated from `tools/charts.py`.
 
@@ -35,7 +35,7 @@ The offline check also works without the app checkout. It checks page destinatio
 
 ## Reproduce the AcousticsLab comparison
 
-The [validation page](acousticslab/validation/) compares Acoustics Laboratory 0.6.0 with Julian Vargo’s [Praat Mass Analyzer](https://github.com/julian-vargo/Praat-Mass-Analyzer) on Praat 6.4.48. The script uses three distinct recordings from Vargo’s test set and the synthetic vowel sample. It verifies that `caught2` duplicates `caught`, then drops the duplicate pair. It sets the script’s command-line variables and leaves the acoustic measurements unchanged.
+The [validation page](acousticslab/validation/) compares the Praat compatibility profile of AcousticsLab (0.6.0 source revision `4edd081a2b20de53e48a07ba0c2f529139572931d2e1008ffd6da8c557ebaadd`) with Julian Vargo’s [Praat Mass Analyzer](https://github.com/julian-vargo/Praat-Mass-Analyzer) on Praat 6.4.48. The script uses three distinct recordings from Vargo’s test set and the synthetic vowel sample. It verifies that `caught2` duplicates `caught`, then drops the duplicate pair. It sets the script’s command-line variables and leaves the acoustic measurements unchanged.
 
 Run the offline check with Python 3.12 and the standard library. It matches each phone by file, label and boundaries, checks context labels, then recomputes the per-measure, per-column and recorded vowel midpoint tables from both raw exports.
 
@@ -73,7 +73,7 @@ For a browser check, keep the local server running, install `playwright` and Chr
 
 ## Refresh the interface captures
 
-The checked-in WebP files and `tools/capture/motion.json` are enough to build the site. The LingWrite frames under `assets/interface/lw-*` use the 2.0.1 native editor rendered offscreen at 1120 × 760. The AcousticsLab frames under `assets/interface/al-*` come from the 0.6.0 walkthrough and alignment window. Keep the frame dimensions, captions and pointer positions in sync with the images.
+The checked-in WebP files and `tools/capture/motion.json` are enough to build the site. The LingWrite frames under `assets/interface/lw-*` use the 2.0.1 native editor rendered offscreen at 1120 × 760. The AcousticsLab frames under `assets/interface/al-*` use the desktop app’s rendered pages with its bundled styles at 1200 × 800. Run the sample in the Praat compatibility profile, then export the processed file as CSV. Keep the frame dimensions, captions and pointer positions in sync with the images.
 
 The following LingSheets capture step needs the matching app checkout, Cargo and Pillow. Run it from the site root in a disposable directory outside the app. The script copies the application and instruments that copy to run its own UI and README renderer without opening a desktop window. Never run the instrumented executable on personal workbooks.
 

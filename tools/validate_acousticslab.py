@@ -90,6 +90,10 @@ def measure(args, work):
         require(version.strip().startswith(expected), f"Expected {expected}, got {version}")
     subprocess.run([lab, "ma", "--write-defaults", "analysis.json"], cwd=work, check=True)
     config = json.loads((work / "analysis.json").read_text())
+    require(
+        config.get("measurement_profile") == "praat",
+        "Use the AcousticsLab build with the Praat compatibility measurement profile.",
+    )
     config.update(input_folder="input", textgrid_folder="input", output_file_path="lab.csv")
     settings = configure(script, work, config)
     (work / "analysis.json").write_text(json.dumps(config, indent=2) + "\n")
@@ -100,6 +104,7 @@ def measure(args, work):
         [praat, "--no-pref-files", "--run", work / "run.praat", "1", "1", "1"], cwd=work, check=True
     )
     manifest = {
+        "lab_profile": config["measurement_profile"],
         "pma_revision": PMA,
         "pma_settings": settings,
         "linux_binary_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (lab, praat)},
@@ -211,13 +216,18 @@ def main():
     parser.add_argument("--data", type=Path, default=DATA, help="directory containing sample.zip")
     parser.add_argument("--check", action="store_true", help="check the published results offline")
     parser.add_argument("--pma", type=Path, help=f"Praat-Mass-Analyzer checkout at {PMA}")
-    parser.add_argument("--lab", type=Path, help="path to acoustics-lab 0.6.0")
+    parser.add_argument("--lab", type=Path, help="path to acoustics-lab 0.6.0 with measurement profiles")
     parser.add_argument("--praat", type=Path, help="path to praat_barren 6.4.48 (Linux)")
     args = parser.parse_args()
     archive = args.data / "validation.zip"
     summary_path = args.data / "comparison.csv"
     if args.check:
         with ZipFile(archive) as z:
+            require(
+                json.loads(z.read("analysis.json")).get("measurement_profile")
+                == json.loads(z.read("reference.json")).get("lab_profile") == "praat",
+                "Expected the Praat compatibility profile",
+            )
             results, tables = compare({name: z.read(name) for name in ("lab.csv", "pma.csv")})
             for name, data in tables.items():
                 require(data == z.read(name), f"{name} results changed")

@@ -1,5 +1,6 @@
 """Check the generated site offline, including anchors, data links and chart payloads."""
 
+import csv
 import gzip
 import json
 import re
@@ -8,6 +9,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile
 
 from lxml import etree, html
 
@@ -120,6 +122,28 @@ for key in charts:
 if not gzip.decompress((root / "assets/charts/viewer.gz").read_bytes()).startswith(b"\0asm"):
     problems.append(("bad viewer",))
 subprocess.run([sys.executable, root / "tools/validate_acousticslab.py", "--check"], check=True)
+
+# Keep the accuracy statements tied to the archived finite pairs, including
+# shared unvoiced positions. A reproducible archive can still be the wrong build.
+data = root / "assets/data/acousticslab"
+with (data / "comparison.csv").open() as stream:
+    measures = {(row["dataset"], row["measure"]): row for row in csv.DictReader(stream)}
+with ZipFile(data / "validation.zip") as archive:
+    for row in csv.DictReader(archive.read("recorded-midpoints.csv").decode().splitlines()):
+        measures[row["dataset"], row["measure"]] = row
+for dataset, key, n, pairs, limit in [
+    ("recorded", "f0", 162, 81, 0.01),
+    *(("recorded", f"f{i}", 162, 162, 0.01) for i in range(1, 4)),
+    *(("synthetic", f"f{i}", 108, 108, 0.00005) for i in range(6)),
+    *(("recorded_vowels", f"f{i}_50", 9, 9, 0.0002) for i in range(1, 4)),
+]:
+    row = measures[dataset, key]
+    counts = tuple(int(row[k]) for k in ("total", "paired", "lab_only", "pma_only"))
+    if counts != (n, pairs, 0, 0) or not float(row["max_absolute"]) < limit:
+        problems.append(("AcousticsLab", dataset, key, "review accuracy statement and paired counts"))
+    if dataset == "recorded" and not float(row["mean_absolute"]) < 0.0002:
+        problems.append(("AcousticsLab", dataset, key, "review mean absolute difference"))
+
 for video in (root / "assets/media").glob("*.mp4"):
     streams = subprocess.check_output(
         ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", str(video)]

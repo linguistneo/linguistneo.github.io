@@ -60,9 +60,9 @@ def chapter(group, title, lead, body, short=None, words=""):
     return url
 
 
-def section(app, path, title, icon, lead):
+def section(app, path, title, icon, lead, body=""):
     url = app.docs + path + "/"
-    page(url, title, lead, group=app.docs)
+    page(url, title, lead, body, group=app.docs)
     pages[url]["icon"] = icon
     return url
 

@@ -45,17 +45,19 @@ const width = Number(process.argv[2] || 320);
     assert.equal(await controls.last().locator("option").count(), 6);
     const at60 = await rows.nth(5).locator("td").allTextContents();
     assert.equal(at60[0], "60%");
-    assert.equal(Number(at60[1]).toFixed(2), "63.32");
+    assert.equal(Number(at60[1]).toFixed(2), "126.72");
     assert.equal(Number(at60[2]).toFixed(2), "126.72");
-    assert.equal(await box.locator("circle").count(), 17);
+    assert(Math.abs(Number(at60[3])) < 0.0001);
+    assert.match(await box.locator(".track-summary").innerText(), /8 of 9 positions paired/);
+    assert.equal(await box.locator("circle").count(), 16);
     await controls.first().selectOption("vowels_1 · a");
     assert.equal(await box.locator("circle").count(), 18);
     await controls.last().selectOption("Intensity (dB)");
     assert.equal(await rows.count(), 10);
-    // Praat has no intensity estimate for the first two bins in this recording.
-    assert.equal(await box.locator(".lab circle").count(), 10);
+    // Neither tool has an intensity estimate for the first two bins in this recording.
+    assert.equal(await box.locator(".lab circle").count(), 8);
     assert.equal(await box.locator(".pma circle").count(), 8);
-    assert.deepEqual((await rows.first().locator("td").allTextContents()).slice(2), ["—", "—"]);
+    assert.deepEqual((await rows.first().locator("td").allTextContents()).slice(1), ["—", "—", "—"]);
     await controls.first().selectOption("vowels_2 · i");
     assert.equal(await box.locator("circle").count(), 20);
   }
@@ -77,6 +79,16 @@ const width = Number(process.argv[2] || 320);
         if (path === "/lingwrite/documentation/") {
           await checkGuide(p, "lingwrite", "gloss", path + "linguistic-notation/glosses/");
           await p.goBack();
+        }
+        if (path === "/acousticslab/") {
+          const panel = p.locator(".acoustics .feature");
+          assert.equal(await panel.evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(237, 169, 17)");
+          assert(await p.locator(".report").evaluate((el) => el.scrollWidth <= el.clientWidth));
+          assert.equal(await p.locator('.showcase p a[href="/lingsheets/"]').count(), 1);
+        }
+        if (path === "/acousticslab/documentation/data-wrangling/") {
+          assert.equal(await p.locator('.prose a[href="/lingsheets/"]').count(), 1);
+          assert.equal(await p.locator(".prose .lessons a").count(), 4);
         }
         if (path === "/acousticslab/documentation/") {
           await checkGuide(p, "acousticslab", "numerical validation", "/acousticslab/validation/");

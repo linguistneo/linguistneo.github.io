@@ -7,26 +7,40 @@
   const [phone, measure] = box.querySelectorAll("select");
   const svg = box.querySelector("svg");
   const rows = box.querySelector("tbody");
+  const summary = box.querySelector(".track-summary");
   for (const name of Object.keys(tracks)) phone.add(new Option(name));
   phone.value = "audio2_8 · UW1";
   for (const name of Object.keys(tracks[phone.value])) measure.add(new Option(name));
-  const format = (v) => (v === null ? "—" : v.toFixed(4));
+  const format = (v) => (v === null ? "—" : v.toFixed(6));
 
   function draw() {
     const pair = tracks[phone.value][measure.value];
     const [lab, praat] = pair;
     const values = pair.flat().filter((v) => v !== null);
+    let total = 0, count = 0;
     rows.replaceChildren();
     lab.forEach((a, i) => {
       const b = praat[i];
+      const difference = a === null || b === null ? null : a - b;
+      if (difference !== null) {
+        total += Math.abs(difference);
+        count++;
+      }
       const tr = rows.insertRow();
       for (const text of [
         (i + 1) * 10 + "%",
         format(a),
         format(b),
-        format(a === null || b === null ? null : a - b),
+        format(difference),
       ]) tr.insertCell().textContent = text;
     });
+
+    const unit = measure.value.includes("Hz") ? "Hz" : "dB";
+    const mean = count ? total / count : null;
+    const result = mean > 0 && mean < 0.000001 ? "< 0.000001" : format(mean);
+    summary.textContent = count
+      ? `${count} of ${lab.length} positions paired · Mean absolute difference ${result} ${unit}`
+      : "No paired values for this interval.";
 
     const width = Math.max(250, svg.clientWidth);
     const height = width < 480 ? 208 : 255;

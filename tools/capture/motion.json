@@ -1756,45 +1756,52 @@
     0
    ],
    [
-    "Review the measurements. Leave FastTrack off for this example.",
+    "Choose Measurements and keep Praat compatibility.",
     "click",
-    149,
-    258,
+    151,
+    254,
     0
    ],
    [
     "Run analysis and check that 12 rows were saved.",
     "click",
-    1085,
-    758,
+    1100,
+    762,
     0
    ],
    [
     "Open Data wrangling with the new Parquet file.",
     "click",
-    916,
-    30,
+    922,
+    31,
     0
    ],
    [
     "Inspect the file to list its columns and labels.",
     "click",
-    1087,
-    244,
+    1089,
+    239,
     0
    ],
    [
     "Under Vowel spacing, select a, i and u.",
     "click",
     151,
-    395,
+    497,
     0
    ],
    [
-    "Export a separate processed file and check the row count.",
+    "Choose Export and select CSV for the processed table.",
     "click",
-    1084,
-    758,
+    151,
+    529,
+    0
+   ],
+   [
+    "Save the processed file and check for 12 rows.",
+    "click",
+    1078,
+    762,
     0
    ]
   ]

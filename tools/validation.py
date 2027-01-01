@@ -17,17 +17,22 @@ with ZipFile(DATA / "validation.zip") as archive:
 
 
 def preview():
-    body = f'<div class="report"><div class="simtitle">{ico("chart-spline")} Pitch comparison</div><table><tr><th>Input</th><th>Paired</th><th>Mean absolute difference</th></tr>'
+    body = f"""<div class="report"><div class="simtitle">{ico("chart-spline")} Pitch comparison</div>
+    <table><tr><th>Input</th><th>Pitch pairs</th><th>Mean absolute difference (Hz)</th></tr>"""
     for key, title in [("recorded", "Speech"), ("synthetic", "Synthetic vowels")]:
         r = results[key, "f0"]
-        body += f"""<tr><td>{title}</td><td>{r["paired"]} / {r["total"]}</td><td>{float(r["mean_absolute"]):.4g} Hz</td></tr>"""
+        body += f"""<tr><td>{title}</td><td>{r["paired"]}</td><td>{float(r["mean_absolute"]):.6f}</td></tr>"""
     return body + "</table></div>"
 
 
 def comparison(dataset):
     def number(value):
         n = float(value)
-        return f"{n:,.2f}" if abs(n) >= 0.1 else f"{n:.3g}"
+        if n == 0:
+            return "0"
+        if abs(n) < 0.000001:
+            return f"{n:.3g}"
+        return f"{n:,.2f}" if abs(n) >= 0.1 else f"{n:.6f}"
 
     rows = [
         "| Measure | Pairs / total | Bias | Mean abs. | Median abs. | Max. abs. |",
@@ -85,13 +90,14 @@ def tracks():
         for field, title in names.items():
             cols = [f"{field}_{p}" for p in range(10, 101, 10) if f"{field}_{p}" in row]
             series[label][title] = [
-                [round(float(r[c]), 6) if r[c] else None for c in cols] for r in [row, b[key]]
+                [float(r[c]) if r[c] else None for c in cols] for r in [row, b[key]]
             ]
     data = escape(json.dumps(series, ensure_ascii=False, separators=(",", ":")))
     return f"""<div class="comparison" data-tracks="{data}" hidden>
     <div class="track-controls"><label>Phone interval<select></select></label><label>Measurement<select></select></label></div>
     <svg role="img" aria-label="AcousticsLab and Praat Mass Analyzer tracks"></svg>
     <div class="track-key"><span>AcousticsLab</span><span>Praat Mass Analyzer</span></div>
+    <p class="track-summary" aria-live="polite"></p>
     <details><summary>Show values and differences</summary><div class="tablewrap"><table><thead><tr><th>Position</th><th>AcousticsLab</th><th>Praat Mass Analyzer</th><th>Difference</th></tr></thead><tbody></tbody></table></div></details>
     </div><script defer src="/assets/comparison.js"></script>"""
 
@@ -99,16 +105,18 @@ def tracks():
 page(
     lab.extra,
     "Numerical validation",
-    "How closely does AcousticsLab 0.6.0 agree with Julian Vargo’s Praat Mass Analyzer on the same phone intervals?",
-    f"""## What agreed
+    "The Praat compatibility profile reproduced Praat Mass Analyzer’s pitch and first three formants to within 0.01 Hz on the tested recordings.",
+    f"""## Accuracy on the test recordings
 
-Both tools returned **30 matching intervals** with the same phone, word and neighbor labels. On the twelve synthetic vowels the mean absolute pitch difference was **0.0055 Hz**. On the three speech recordings it was **23.34 Hz** where both returned pitch, and the programs differed on whether to report pitch at 34 of 162 positions.
+AcousticsLab and [Julian Vargo’s Praat Mass Analyzer](https://github.com/julian-vargo/Praat-Mass-Analyzer) returned **30 matching phone intervals**. The phone, word and neighboring labels matched in every row.
 
-For a study that combines outputs, check voicing decisions and large track jumps on your own recordings first. The comparison measures agreement with a second implementation. Neither program supplies ground truth.
+On the recorded speech, both tools made the same voicing decision at **all 162 pitch positions**. They returned 81 pitch estimates and left the same 81 positions blank. The mean absolute difference between the paired estimates was **{float(results["recorded", "f0"]["mean_absolute"]):.6f} Hz**. Each of F1, F2 and F3 had a mean absolute difference below 0.0002 Hz across all 162 positions.
+
+To use these settings, choose **Mass analysis → Measurements → Measurement profile → Praat compatibility**. The tables measure numerical agreement with Praat Mass Analyzer on this sample. They do not establish the true vocal fold frequency or vocal tract resonances of a speaker.
 
 ## Inspect one interval
 
-In `audio2`, the vowel **UW1** illustrates a near-octave split. At 60% AcousticsLab reports 63.32 Hz and Praat Mass Analyzer reports 126.72 Hz. Compare it with `vowels_1`, the first synthetic *a*. Gaps indicate missing estimates. Intensity positions mark the end of each averaging bin.
+Start with **UW1** in `audio2_8`. At 60% of the vowel, both tools report **126.72 Hz**. The lines overlap wherever estimates are close. The filled point marks AcousticsLab and the ring marks Praat Mass Analyzer. Expand **Show values and differences** for more precision. Gaps mark missing estimates. For intensity, each position marks the end of an averaging bin.
 
 {tracks()}
 
@@ -122,9 +130,9 @@ Three distinct mono WAVs at 44.1 kHz from [Vargo’s test dataset](https://githu
 
 {comparison("recorded")}
 
-- **Pitch coverage.** Both tools returned a value at 79 positions, AcousticsLab alone at 32 and Praat Mass Analyzer alone at 2. Both left 49 blank. Treating blanks as zero would change the comparison.
-- **Formant tracking.** Half the F1 differences were below 0.46 Hz, but a few were large. At 90% of D in `audio2`, the estimates were 294.83 and 1,748.21 Hz. Inspect consonants and transitions before interpreting a pooled average as a vowel result.
-- **Harmonicity.** At 20% of Y in `audio1`, the exports give −0.77 and −224.59 dB. We retained this finite pair. It contributes to the large gap between the median and mean.
+- **Jitter and shimmer** use waveform pulses located across the recording. Both programs found enough cycles at the same 45 positions for jitter and 32 for shimmer. A blank indicates that the measurement was unavailable.
+- **Harmonicity** depends on how the programs handle Praat’s −200 dB silence code. AcousticsLab marks silent frames as missing before interpolation. Vargo’s script checks the interpolated value for the code. This leaves 26 extra values in the script’s export. Applying the AcousticsLab rule to Praat’s original frames gives the same 68 usable positions and a mean absolute difference of 0.00501 dB. The table shows the unmodified exports.
+- **Zero crossings** count both rising and falling crossings in AcousticsLab. On these inputs, the [script’s command](https://github.com/julian-vargo/Praat-Mass-Analyzer/blob/{PMA}/mass_analyzer.praat#L745-L801) with quoted direction flags returned the rising count in Praat 6.4.48. Use a consistent direction rule when comparing counts.
 
 ### Recorded vowel midpoints
 
@@ -132,7 +140,7 @@ For a vowel plot, narrow the same speech data to **one midpoint per vowel**. The
 
 {comparison("recorded_vowels")}
 
-F2 differed by less than 5 Hz at all nine midpoints. F1 was more sensitive to a single phone. Switch the chart to `audio2_6` and **F1**. At 50%, AcousticsLab reports 367.88 Hz and Praat Mass Analyzer reports 240.46 Hz. That pair accounts for most of the absolute F1 difference in this subset.
+Both tools returned F1, F2 and F3 for all nine vowels. The largest absolute difference across these 27 estimates was below 0.0002 Hz. Seven of the nine midpoints had a pitch estimate in both exports.
 
 ### Synthetic vowels
 
@@ -140,18 +148,16 @@ The [practice recording]({lab.docs}getting-started/sample/) is a three-second, 1
 
 {comparison("synthetic")}
 
-RMS amplitude agreed to within $2 \\times 10^{{-15}}$ on the synthetic bins. For intensity, Praat Mass Analyzer left the first two and last two bins of the recording blank. The intensity comparison uses the 116 remaining pairs.
-
-AcousticsLab counted more zero crossings on all 30 phones. On the first *a* the counts were 656 and 328. Keep the tool and version with these values. A single conversion factor would miss the variation across the speech recordings.
+Both programs returned pitch and F1–F5 at all 108 positions. Their estimates agreed within 0.00005 Hz. Both left the first two and last two intensity bins blank, leaving 116 paired measurements.
 
 ## Method and scope
 
-1. We ran the Linux x64 release of **Acoustics Laboratory 0.6.0** and **[Praat 6.4.48](https://github.com/praat/praat/releases/tag/v6.4.48)** with Vargo’s [mass_analyzer.praat at {PMA[:8]}](https://github.com/julian-vargo/Praat-Mass-Analyzer/blob/{PMA}/mass_analyzer.praat). Both read the same four WAV and TextGrid pairs. The driver sets Vargo’s command-line variables above the main script. It leaves the measurement code intact.
-2. We used channel 1, word tier 1, phone tier 2, one worker, all shared measurement options, phone whitespace cleanup and no phone filter. Pitch bounds were 50–500 Hz. The fixed Burg ceiling was 5,500 Hz with a 25 ms window. FastTrack was off. Both used 12 MFCCs and a voiced/unvoiced cost of 0.14.
+1. We ran the Linux x64 build of **AcousticsLab 0.6.0 with measurement profiles** (source revision `4edd081a2b20`) and **[Praat 6.4.48](https://github.com/praat/praat/releases/tag/v6.4.48)** with Vargo’s [mass_analyzer.praat at {PMA[:8]}](https://github.com/julian-vargo/Praat-Mass-Analyzer/blob/{PMA}/mass_analyzer.praat). The archive includes executable hashes and the exact settings. Both tools read the same four WAV and TextGrid pairs. The driver sets Vargo’s command-line variables above the main script. It leaves the measurement code intact.
+2. We used channel 1, word tier 1, phone tier 2, one worker, all shared measurement options, phone whitespace cleanup and no phone filter. The Praat compatibility profile uses whole-recording pitch tracking. Pitch bounds were 50–500 Hz and the voiced/unvoiced transition cost was 0.14. The fixed Burg ceiling was 5,500 Hz with a 25 ms window. Both tools used 12 MFCCs.
 3. We matched unique rows by filename stem, phone label and both boundaries rounded to 0.0001 s, the precision of Vargo’s output. We checked word and neighboring labels separately. We matched all 679 acoustic columns by name, mapping `cogSD_` to `cog_sd_`. No normalization, outlier rejection or manual replacement of values was applied.
 4. We grouped the columns into 99 measures per dataset by removing the final percentage suffix. Pitch and formants have nine positions per phone, intensity and spectral moments have ten bins, and crossing counts cover whole phones. In the downloads, `lab_only` and `pma_only` count values present in just one export.
 
-AcousticsLab estimates pitch in local windows. Vargo’s script queries a Praat Pitch object for the whole recording. The intensity averaging, pulse detection and spectral windows also differ. Shared column names alone cannot establish interchangeable measurements. This small test does not evaluate forced alignment, FastTrack, normalization, speaker generalization or clinical accuracy.
+These results apply to the **Praat compatibility** profile. [FastTrack and newFAVE-style extraction]({lab.docs}measurements/pitch-and-formants/) use their own ceiling selection methods. This test does not evaluate forced alignment, normalization or clinical accuracy.
 
 ## Download and reproduce
 

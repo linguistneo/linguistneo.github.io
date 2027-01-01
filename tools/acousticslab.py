@@ -1,4 +1,4 @@
-"""Acoustics Laboratory 0.6.0. Lessons use the same WAV and TextGrid as validation."""
+"""AcousticsLab with measurement profiles. Lessons use the same WAV and TextGrid as validation."""
 
 import validation
 from chapters import chapter, download, guide, section
@@ -38,6 +38,8 @@ wrangling = section(
     "Data wrangling",
     "filter",
     "Repair labels, normalize formants, filter contexts and reshape trajectories.",
+    f"""For advanced graphing and visualization, open [LingSheets](/lingsheets/).
+    Its [graphing guide]({graph}) covers vowel plots, trajectories and other ways to explore your exported table.""",
 )
 cli = section(
     lab,
@@ -52,10 +54,10 @@ midpoints = download("acousticslab/midpoints.csv", "Download the 12 midpoint row
 chapter(
     basics,
     "Install AcousticsLab",
-    "Look for Acoustics Laboratory 0.6.0 in the desktop or terminal.",
+    "Choose the build for your system and check the measurement profile.",
     f"""## Choose a build
 
-Check [public releases]({git}) for availability of Acoustics Laboratory 0.6.0. Choose one installer or one portable build. Check your processor in Windows **Settings → System → About**, **About This Mac** or the output of `uname -m` on Linux.
+Check [public releases]({git}) for AcousticsLab. Choose one installer or one portable build. Check your processor in Windows **Settings → System → About**, **About This Mac** or the output of `uname -m` on Linux.
 
 | System | Processor | Installer or portable build | Desktop requirements |
 | --- | --- | --- | --- |
@@ -68,6 +70,8 @@ Compare the package’s SHA-256 with the release checksum list. Windows builds a
 ## Check your work
 
 Launch the app. You should see **Forced alignment**, **Mass analysis** and **Data wrangling**. Processing runs locally. The compiled analyzer works without a separate Praat, MFA, Python or Rust installation. Only the alignment stage needs a dictionary and model.
+
+For the [validated measurements]({lab.extra}), open **Mass analysis → Measurements** and look for **Measurement profile → Praat compatibility**. The current source build and the earlier installer both display 0.6.0. The profile menu identifies the build used in this guide.
 
 In a terminal, try `acoustics-lab --version` and `acoustics-lab --diagnose`. See [command paths]({cli}sample/) for installed and portable builds.""",
     "install",
@@ -85,14 +89,14 @@ sample = chapter(
 
 1. Extract the archive. Open the `sample` folder and confirm that `vowels.wav` and `vowels.TextGrid` sit together. The grid has four repetitions of *aiu*, each with three 250 ms phones.
 2. Choose **Mass analysis → Files & output**. Use `sample` for both input folders. Set **Export format** to **Parquet** and choose a new `measurements.parquet` in the sample folder.
-3. Set word tier **1**, phone tier **2** and one CPU core. Under **Analysis settings**, use channel **1**. Keep the default measurements, with FastTrack off.
+3. Set word tier **1**, phone tier **2** and one CPU core. Under **Analysis settings**, use channel **1**. Under **Measurements**, keep **Praat compatibility** and the default measurement groups.
 4. Click **Run analysis**. Check for **12 rows**. If you see 300, the app sampled the recording without its grid.
 
 ## In Data wrangling
 
 1. Open **Data wrangling**. Confirm the Parquet path and click **Inspect file**. With the defaults, expect 748 columns and three phone labels.
 2. Under **Vowel spacing** choose **Yes** for `a`, `i` and `u`. Keep four formants. Leave row filters and outlier variables blank.
-3. Choose **Export** and check the new filename. Click **Save processed file**. The demonstration keeps Parquet. Choose CSV for a text table.
+3. Choose **Export** and check the new filename. Click **Save processed file**. The demonstration uses CSV for the processed table. You can also keep Parquet.
 
 ## Check your work
 
@@ -100,9 +104,9 @@ Both tables have 12 rows, four word IDs and twelve phone IDs. Each row has nine 
 
 | Phone ID | Label | Start (s) | End (s) | F1 (Hz) | F2 (Hz) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| vowels_1 | a | 0.00 | 0.25 | 884.44 | 1269.30 |
-| vowels_2 | i | 0.25 | 0.50 | 294.23 | 2152.68 |
-| vowels_3 | u | 0.50 | 0.75 | 839.66 | 846.47 |
+| vowels_1 | a | 0.00 | 0.25 | 887.26 | 1269.76 |
+| vowels_2 | i | 0.25 | 0.50 | 345.79 | 2151.68 |
+| vowels_3 | u | 0.50 | 0.75 | 828.01 | 847.38 |
 
 {midpoints}
 
@@ -263,7 +267,7 @@ $$t_p=s+(e-s)p/100.$$
 
 | Column | Interpretation | In this row |
 | --- | --- | --- |
-| `f1_50` | F1 at the midpoint | 0.375 s, about 294.23 Hz |
+| `f1_50` | F1 at the midpoint | 0.375 s, about 345.79 Hz |
 | `f0_90` | Pitch at 90% | 0.475 s |
 | `intensity_50` | Mean intensity for the fifth tenth | 0.350–0.375 s |
 | `rms_100` | RMS amplitude in the final tenth | 0.475–0.500 s |
@@ -281,11 +285,21 @@ pitch = chapter(
     measures,
     "Pitch and formants",
     "Choose a pitch range and a formant ceiling before comparing speakers.",
-    f"""{capture("al-sample-1", "Measurements controls the output families. FastTrack is optional.")}
+    f"""{capture("al-sample-1", "In Measurements, select the Praat compatibility profile for a fixed ceiling.")}
 
 ## Inputs
 
 Select **Pitch** and **Formants**. In **Analysis settings**, the defaults are a 50–500 Hz pitch range, a 5,500 Hz formant ceiling and a 0.025 s formant window. The pitch ceiling limits the search for the fundamental. The formant ceiling sets the upper limit for the resonance analysis.
+
+## Choose a measurement profile
+
+Under **Measurements → Measurement profile**, choose the method for your study. Save the profile with your results.
+
+- **Praat compatibility** uses a fixed ceiling, resamples the recording to twice that frequency and centers the Burg frames on Praat’s time grid. Use this default for the [numerical comparison]({lab.extra}).
+- **FastTrack** searches for a ceiling for each interval and samples the winning formant track. See [FastTrack settings]({measures}fasttrack/) for the search range and fit checks.
+- **newFAVE-style** searches 40 ceilings and samples fitted F1–F3 curves. With a TextGrid it keeps recognized vowels longer than 50 ms. It implements the initial per-vowel search and omits corpus-level speaker optimization.
+
+All three use the same main pitch track. AcousticsLab evaluates candidates at regular intervals over the whole recording. Dynamic programming penalizes large frequency jumps and applies the same cost to entering and leaving a voiced stretch.
 
 ## Output
 
@@ -297,7 +311,7 @@ Select **Pitch** and **Formants**. In **Analysis settings**, the defaults are a 
 
 ## Check a track
 
-Take a long vowel. Compare its 40%, 50% and 60% columns with the surrounding signal and spectrogram. A blank pitch can indicate that no voiced candidate was accepted. Record the chosen settings before rerunning. See [numerical validation]({lab.extra}) for examples of octave differences and formant disagreements.""",
+Take a long vowel. Compare its 40%, 50% and 60% columns with the surrounding signal and spectrogram. A blank pitch can indicate that no voiced candidate was accepted. Record the chosen settings before rerunning. Compare a phone with the [interactive Praat tracks]({lab.extra}) at each of the nine positions.""",
     "pitch-and-formants",
     "Burg LPC F0 F1 F2 F3 F4 F5 bandwidth",
 )
@@ -306,11 +320,11 @@ chapter(
     measures,
     "Try a FastTrack ceiling search",
     "Compare a fixed Burg ceiling with a ceiling selected from fitted trajectories.",
-    f"""{capture("al-sample-2", "FastTrack settings lists the candidate range and trajectory controls. Enable the search on Measurements.")}
+    f"""{capture("al-fasttrack", "FastTrack settings show the candidate range and trajectory controls. Choose the profile under Measurements.")}
 
 ## In Mass analysis
 
-1. Save a fixed-ceiling run first. Choose **Measurements → Use FastTrack** and give the second export a different name.
+1. Save a fixed-ceiling run first. Choose **Measurements → Measurement profile → FastTrack** and give the second export a different name.
 2. Open **FastTrack settings**. The default search spans 4,700–7,550 Hz over 20 candidates. Candidates above half the sampling rate are skipped.
 3. Start with three formants, five coefficients and a 0.002 s step. The search compares fitted trajectories and applies the enabled heuristics. Keep a record of the frequency and bandwidth checks you change.
 
@@ -342,7 +356,7 @@ chapter(
 
 ## Check your work
 
-Under **Voice settings** review the voicing and silence thresholds. Very short or aperiodic regions may contain too few usable pulses for jitter or shimmer. Report how many observations remain. The [comparison with Praat Mass Analyzer]({lab.extra}) shows substantial differences in harmonicity and crossing counts.""",
+Under **Voice settings** review the voicing and silence thresholds. Very short or aperiodic regions may contain too few usable pulses for jitter or shimmer. Report how many observations remain. Jitter and shimmer use waveform pulses tracked across the recording. AcousticsLab marks silent harmonicity frames as missing before interpolation and counts zero crossings in both directions. See the [Praat comparison]({lab.extra}) for the definitions and results.""",
     "voice",
 )
 
@@ -392,6 +406,8 @@ chapter(
 3. Review the cleaning options. Removing digits collapses `AY1` and `AY0` to `AY`. Removing the dental diacritic changes `t̪` to `t`. Turn off any change that discards a contrast you study.
 4. Choose **Review output** and inspect the new path. Use **Save processed file** to write a separate table.
 
+For advanced graphing and visualization, choose **Advanced graphing in LingSheets**. This opens the [LingSheets website](/lingsheets/) in your browser. Your data stays on your computer. Open the exported table in LingSheets and follow the [graphing guide]({graph}).
+
 ## Check your work
 
 Compare a few labels and IDs in the original and processed files. Keep genuine numeric zeros, especially time 0. If a source uses 99999 or −99999 as a missing code, select the corresponding option. Use [the vowel sample]({
@@ -421,11 +437,11 @@ By default each `file_name` defines a group. Only pool language suffixes when th
 
 ## Check your work
 
-The twelve complete sample tokens give `delta_f` of about 1,066.18 Hz. For the first *a*, dividing 884.44 Hz by 1,066.18 Hz gives `delta_f_f1_50` of about **0.8295**. The ratio is dimensionless. Keep the raw Hz columns for comparison.
+The twelve complete sample tokens give `delta_f` of about 1,067.51 Hz. For the first *a*, dividing 887.26 Hz by 1,067.51 Hz gives `delta_f_f1_50` of about **0.8312**. The ratio is dimensionless. Keep the raw Hz columns for comparison.
 
 {midpoints}
 
-In [LingSheets]({graph}vowels/) use `phoneme` to group points. Use either two raw formants or two ratios and label the axes accordingly.""",
+In [LingSheets](/lingsheets/), create a [vowel plot]({graph}vowels/) and group points by `phoneme`. Use either two raw formants or two ratios and label the axes accordingly.""",
     "vowel-spacing",
     "normalization delta f vocal tract length",
 )
@@ -564,7 +580,7 @@ Open the file ending in `.run.json` beside the measurement table. Check **errors
 
 ## Long recordings
 
-Workers process files concurrently. Space is also needed near the destination. For unusually long bins, spectral estimates use at most the central second and pulse statistics use up to two central seconds. FastTrack fits at most 4,096 frames per candidate.
+Workers process files concurrently. Space is also needed near the destination. For unusually long bins, spectral estimates use at most the central second. The voice report uses up to two central seconds. Pitch tracking and pulse detection for jitter and shimmer span the recording. FastTrack fits at most 4,096 frames per candidate.
 
 ## Stop or repeat
 
@@ -575,7 +591,7 @@ Click **Cancel** or press **Ctrl+C**. Check the destination for completed files 
 
 guide(
     lab,
-    "Go from a speech recording to a table of phonetic measurements in Acoustics Laboratory 0.6.0.",
+    "Go from a speech recording to a table of phonetic measurements. Use the Praat compatibility profile to reproduce the validation results.",
     "Measure twelve vowels",
     "Use a paired WAV and TextGrid, then normalize the formants in a second table.",
     sample,
@@ -610,15 +626,15 @@ def overview():
             (
                 "Data wrangling",
                 "Compare vowels across files.",
-                "Choose the reference vowels for each recording, calculate formant spacing and keep the original frequencies beside their normalized values.",
+                'Choose the reference vowels for each recording, calculate formant spacing and keep the original frequencies beside their normalized values. For advanced graphing and visualization, open <a href="/lingsheets/">LingSheets</a>.',
                 spacing,
                 "Normalize formants",
                 capture("al-sample-5", "All three labels contribute to the sample’s average spacing."),
             ),
             (
                 "Validation",
-                "How close are the measurements to Praat?",
-                "Compare the same 30 phone intervals with Julian Vargo’s Praat Mass Analyzer. Pitch agreement differs sharply between recorded speech and synthetic vowels.",
+                "Numerical accuracy on 30 phone intervals.",
+                "The Praat compatibility profile matched Julian Vargo’s Praat Mass Analyzer on every voicing decision. Paired pitch and F1–F3 estimates agreed within 0.01 Hz across the recorded speech and synthetic vowels.",
                 lab.extra,
                 "Read the comparison",
                 validation.preview(),

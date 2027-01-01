@@ -35,7 +35,7 @@ class Product:
 
 sheets = Product("LingSheets", "1.21.0", "Performance", "gauge")
 write = Product("LingWrite", "2.0.1 preview", "Shortcuts", "type")
-lab = Product("AcousticsLab", "0.6.0", "Validation", "chart-spline")
+lab = Product("AcousticsLab", "0.6.0 · source build", "Validation", "chart-spline")
 products = (sheets, write, lab)
 
 
@@ -112,11 +112,12 @@ def emit(path, title, summary, body):
     dest = root / path.strip("/")
     dest.mkdir(parents=True, exist_ok=True)
     app = product_for(path)
+    theme = "#eda911" if path == lab.url else "#0a473a"
     favicon = "site" if path == "/" else app.name
     ico_path = favicon + (".svg" if favicon == "site" else ".png")
     (dest / "index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · {site}</title><meta name="description" content="{esc(summary)}"><meta name="theme-color" content="#0a473a">
+<title>{esc(title)} · {site}</title><meta name="description" content="{esc(summary)}"><meta name="theme-color" content="{theme}">
 <link rel="icon" href="/assets/icons/{ico_path}"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>{header(path)}<main id="main">{body}</main>
@@ -145,7 +146,8 @@ def home():
 def product_overview(app, lead, image, alt, features):
     name, width, height = image
     hero = f'<img class="appwindow" fetchpriority="high" src="/assets/interface/{name}.webp" width="{width}" height="{height}" alt="{esc(alt)}">'
-    body = f"""<div class="wrap overview"><section class="feature"><div class="feature-copy">{icon(app.name)}
+    product_class = " acoustics" if app == lab else ""
+    body = f"""<div class="wrap overview{product_class}"><section class="feature"><div class="feature-copy">{icon(app.name)}
     <h1>{app.name}</h1><p>{esc(lead)}</p><div class="actions">{btn(app.docs, "Read the docs", "book-open", "mint")}<a class="lightlink" href="{git}">{ico("download")}Releases</a></div></div>{hero}</section>"""
     for tag, title, text, url, label, media in features:
         body += f'<section class="showcase"><div><div class="eyebrow">{tag}</div><h2>{title}</h2><p>{text}</p>{btn(url, label, "arrow-right", "text")}</div>{media}</section>'
