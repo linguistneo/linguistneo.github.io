@@ -1807,42 +1807,90 @@
   ]
  ],
  "lw-gloss": [
-  1120,
-  760,
+  2460,
+  1640,
   [
    [
-    "Place the caret on a new line.",
+    "The form and gloss occupy separate lines.",
     "start",
-    259,
-    303,
+    530,
+    695,
     0
    ],
    [
-    "Open Insert.",
+    "The selection contains both tiers.",
+    "release",
+    1000,
+    774,
+    0
+   ],
+   [
+    "The Linguistics menu includes Interlinear gloss.",
     "click",
-    164,
-    48,
+    838,
+    98,
     0
    ],
    [
-    "Choose Gloss.",
+    "The boundary check compares the first two tiers.",
     "click",
-    178,
-    312,
+    902,
+    160,
     0
    ],
    [
-    "Paste the form, gloss and translation on separate lines.",
-    "type",
-    480,
-    381,
-    0
-   ],
-   [
-    "Choose Apply to format all three lines.",
+    "The aligned words remain editable.",
     "click",
-    732,
-    453,
+    772,
+    1028,
+    0
+   ]
+  ]
+ ],
+ "lw-rank": [
+  2460,
+  1640,
+  [
+   [
+    "Each candidate has a row handle.",
+    "start",
+    188,
+    762,
+    0
+   ],
+   [
+    "The blue line marks the new row position.",
+    "hold",
+    188,
+    618,
+    0
+   ],
+   [
+    "The winner and its violations move together.",
+    "release",
+    188,
+    618,
+    0
+   ],
+   [
+    "Constraint handles sit beside column names.",
+    "hold",
+    880,
+    552,
+    0
+   ],
+   [
+    "A column handle moves the entire constraint.",
+    "hold",
+    616,
+    550,
+    0
+   ],
+   [
+    "Each mark stays with its constraint.",
+    "release",
+    616,
+    550,
     0
    ]
   ]

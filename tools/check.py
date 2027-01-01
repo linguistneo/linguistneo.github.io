@@ -144,6 +144,12 @@ for dataset, key, n, pairs, limit in [
     if dataset == "recorded" and not float(row["mean_absolute"]) < 0.0002:
         problems.append(("AcousticsLab", dataset, key, "review mean absolute difference"))
 
+# A lossy encode at this resolution still makes thin IPA marks hard to read.
+for shot in (root / "assets/interface").glob("lw-*.webp"):
+    with shot.open("rb") as stream:
+        if stream.read(16)[8:] != b"WEBPVP8L":
+            problems.append((shot.name, "expected lossless LingWrite window capture"))
+
 for video in (root / "assets/media").glob("*.mp4"):
     streams = subprocess.check_output(
         ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", str(video)]

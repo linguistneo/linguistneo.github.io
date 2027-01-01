@@ -34,7 +34,7 @@ class Product:
 
 
 sheets = Product("LingSheets", "1.21.0", "Performance", "gauge")
-write = Product("LingWrite", "2.0.1 preview", "Shortcuts", "type")
+write = Product("LingWrite", "2.7 · source build", "Shortcuts", "type")
 lab = Product("AcousticsLab", "0.6.0 · source build", "Validation", "chart-spline")
 products = (sheets, write, lab)
 
@@ -112,7 +112,7 @@ def emit(path, title, summary, body):
     dest = root / path.strip("/")
     dest.mkdir(parents=True, exist_ok=True)
     app = product_for(path)
-    theme = "#eda911" if path == lab.url else "#0a473a"
+    theme = {lab.url: "#eda911", write.url: "#003eb8"}.get(path, "#0a473a")
     favicon = "site" if path == "/" else app.name
     ico_path = favicon + (".svg" if favicon == "site" else ".png")
     (dest / "index.html").write_text(f'''<!doctype html>
@@ -146,11 +146,12 @@ def home():
 def product_overview(app, lead, image, alt, features):
     name, width, height = image
     hero = f'<img class="appwindow" fetchpriority="high" src="/assets/interface/{name}.webp" width="{width}" height="{height}" alt="{esc(alt)}">'
-    product_class = " acoustics" if app == lab else ""
+    product_class = {lab: " acoustics", write: " writing"}.get(app, "")
     body = f"""<div class="wrap overview{product_class}"><section class="feature"><div class="feature-copy">{icon(app.name)}
     <h1>{app.name}</h1><p>{esc(lead)}</p><div class="actions">{btn(app.docs, "Read the docs", "book-open", "mint")}<a class="lightlink" href="{git}">{ico("download")}Releases</a></div></div>{hero}</section>"""
     for tag, title, text, url, label, media in features:
-        body += f'<section class="showcase"><div><div class="eyebrow">{tag}</div><h2>{title}</h2><p>{text}</p>{btn(url, label, "arrow-right", "text")}</div>{media}</section>'
+        description = f"<p>{text}</p>" if text else ""
+        body += f'<section class="showcase"><div><div class="eyebrow">{tag}</div><h2>{title}</h2>{description}{btn(url, label, "arrow-right", "text")}</div>{media}</section>'
     emit(app.url, app.name, lead, body + "</div>")
 
 
@@ -166,7 +167,8 @@ def controls():
 
 
 def capture(key, description):
-    return f'<figure class="capture"><div class="screen"><img src="/assets/interface/{key}.webp" alt="{esc(description)}" loading="lazy"></div><figcaption><span>{esc(description)}</span>{controls()}</figcaption></figure>'
+    size = ' width="2460" height="1640"' if key.startswith("lw-") else ""
+    return f'<figure class="capture"><div class="screen"><img src="/assets/interface/{key}.webp"{size} alt="{esc(description)}" loading="lazy"></div><figcaption><span>{esc(description)}</span>{controls()}</figcaption></figure>'
 
 
 def gallery_view(items):

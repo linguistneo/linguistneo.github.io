@@ -367,6 +367,63 @@ footer .brand svg {
 .lightlink:hover {
   color: var(--mint);
 }
+/* LingWrite's folded page is blue (#0045cb). */
+.overview.writing .feature {
+  background: #003eb8;
+}
+.writing .feature-copy p {
+  color: #edf4ff;
+}
+.writing .feature .appicon {
+  filter: drop-shadow(0 2px 3px #00165080);
+}
+.writing .feature .appwindow {
+  border-color: #adcaff;
+  box-shadow: 0 18px 40px #00144359, 0 0 0 6px #afccff42;
+}
+.writing .feature .button {
+  background: white;
+  color: #00368d;
+}
+.writing .feature .button:hover {
+  background: #e2edff;
+}
+.writing .lightlink,
+.writing .lightlink:hover {
+  color: white;
+}
+.writing .lightlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.writing .feature a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+.writing .showcase h2 + .button {
+  margin-top: 16px;
+}
+.writing .eyebrow,
+.writing .showcase .button {
+  color: #003eb8;
+}
+/* Keep the pointer clear of small labels when a 2× screenshot fits a phone. */
+.demo[data-demo^="lw-"] .pointer {
+  width: clamp(12px, 2.3cqw, 26px);
+}
+.demo[data-demo^="lw-"] .pointer::before,
+.demo[data-demo^="lw-"] .pointer::after {
+  font-size: clamp(10px, 2.2cqw, 20px);
+}
+.demo[data-demo^="lw-"] .demobar {
+  background: #092d79;
+}
+.demo[data-demo^="lw-"] .demobar small {
+  color: #d8e7ff;
+}
+.demo[data-demo^="lw-"] .demobar :is([data-play], button:hover) {
+  background: #174ba9;
+}
 /* The AcousticsLab sheet ranges from #ffcb3a to #fdb515. */
 .overview.acoustics .feature,
 .acoustics .report {

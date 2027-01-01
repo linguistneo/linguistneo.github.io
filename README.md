@@ -18,7 +18,7 @@ The generator reads menu names, graph help, toy data, reference chapters and ben
 
 - Edit the home page, shared product navigation and demonstration markup in `tools/ui.py`. The site builder in `tools/build.py` writes one search index per product.
 - Edit the chapter helpers, LingSheets lessons, performance commentary and worked analyses in `tools/chapters.py`. Additional statistical derivations live in `tools/table-notes.md`.
-- Edit the [LingWrite Native 2.0.1 preview guide](lingwrite/documentation/) and [shortcut reference](lingwrite/shortcuts/) in `tools/lingwrite.py`. The editable tree, tableau and BibTeX example live in `assets/data/lingwrite/`.
+- Edit the [LingWrite 2.7 feature reference](lingwrite/documentation/) and [keyboard shortcuts](lingwrite/shortcuts/) in `tools/lingwrite.py`. Keep titles and descriptions about the features. Specific examples belong in native captures and interactive demonstrations.
 - Edit the [AcousticsLab guide](acousticslab/documentation/) in `tools/acousticslab.py`. Its `sample.zip` is the release sample. The practice table `midpoints.csv` keeps 15 columns from the 12 rows of `measurements_processed.csv` produced by the [command-line lesson](acousticslab/documentation/command-line/sample/).
 - Update tutorials by numeric ID in `tools/graphs.txt`, `tools/layers.txt` and `tools/statistics.txt`. Fields use a vertical bar as the separator. The last field can contain a TeX formula.
 - Update the site styles and browser behavior in `assets/site.css` and `assets/site.js`. The graph setup instructions use `tools/plots.json` generated from `tools/charts.py`.
@@ -73,7 +73,25 @@ For a browser check, keep the local server running, install `playwright` and Chr
 
 ## Refresh the interface captures
 
-The checked-in WebP files and `tools/capture/motion.json` are enough to build the site. The LingWrite frames under `assets/interface/lw-*` use the 2.0.1 native editor rendered offscreen at 1120 × 760. The AcousticsLab frames under `assets/interface/al-*` use the desktop app’s rendered pages with its bundled styles at 1200 × 800. Run the sample in the Praat compatibility profile, then export the processed file as CSV. Keep the frame dimensions, captions and pointer positions in sync with the images.
+The checked-in WebP files and `tools/capture/motion.json` are enough to build the site.
+
+### LingWrite
+
+The `assets/interface/lw-*` images show the unmodified native Linux application at LingWrite commit `5939aff` (2.7.0-dev). Each is a full 2460 × 1640 client area captured on X11 at 2× scale. XTest supplied normal pointer and keyboard input to the running editor. The only overlay is the website’s playback pointer. Demo coordinates in `motion.json` use physical pixels.
+
+For new images, use a disposable profile, a dedicated X display without a window manager and sample documents without private information. The optional capture utility requires Pillow with XCB and WebP support and python-xlib. Build the editor with `cargo build --locked --bin lingwrite` in the LingWrite checkout. Start it on the dedicated display with `WINIT_X11_SCALE_FACTOR=2` and a screen at least 2460 × 1640. With the app visible and the requested state settled, run the capture utility on that same display.
+
+```sh
+python3 tools/capture/lingwrite_window.py lw-ipa --originals /tmp/lingwrite-originals
+```
+
+The capture utility saves a lossless WebP after checking every decoded RGB pixel against the window capture. Keep the raw PNGs outside the site. Run the site, browser and demo checks after replacing images or changing the timeline.
+
+### AcousticsLab
+
+The AcousticsLab frames under `assets/interface/al-*` use the desktop app’s rendered pages with its bundled styles at 1200 × 800. Run the sample in the Praat compatibility profile, then export the processed file as CSV. Keep the frame dimensions, captions and pointer positions in sync with the images.
+
+### LingSheets
 
 The following LingSheets capture step needs the matching app checkout, Cargo and Pillow. Run it from the site root in a disposable directory outside the app. The script copies the application and instruments that copy to run its own UI and README renderer without opening a desktop window. Never run the instrumented executable on personal workbooks.
 

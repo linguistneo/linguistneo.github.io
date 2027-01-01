@@ -76,6 +76,26 @@ const width = Number(process.argv[2] || 320);
       path = queue.shift();
       try {
         await p.goto(url + path, { waitUntil: "load" });
+        if (path === "/lingwrite/") {
+          const panel = p.locator(".writing .feature");
+          assert.equal(await panel.evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(0, 62, 184)");
+          assert.deepEqual((await p.locator(".showcase h2").allTextContents()).slice(0, 3), [
+            "Write interlinear glosses with ease.",
+            "Draw professional syntax trees",
+            "Which candidate wins?",
+          ]);
+          assert.equal(await p.locator('[data-demo="lw-rank"]').count(), 1);
+        }
+        if (path.startsWith("/lingwrite/")) {
+          const sizes = await p.locator('img[src^="/assets/interface/lw-"]').evaluateAll((images) =>
+            Promise.all(images.map(async (image) => {
+              image.loading = "eager";
+              await image.decode();
+              return [image.naturalWidth, image.naturalHeight];
+            })),
+          );
+          for (const dimensions of sizes) assert.deepEqual(dimensions, [2460, 1640]);
+        }
         if (path === "/lingwrite/documentation/") {
           await checkGuide(p, "lingwrite", "gloss", path + "linguistic-notation/glosses/");
           await p.goBack();
