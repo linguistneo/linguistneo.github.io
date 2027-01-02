@@ -1,5 +1,6 @@
 """AcousticsLab with measurement profiles. Lessons use the same WAV and TextGrid as validation."""
 
+import lab_performance
 import validation
 from chapters import chapter, download, guide, section
 from ui import capture, demo, gallery_view, git, graph, lab, product_overview
@@ -640,4 +641,5 @@ def overview():
                 validation.preview(),
             ),
         ],
+        after_features=lab_performance.overview(),
     )

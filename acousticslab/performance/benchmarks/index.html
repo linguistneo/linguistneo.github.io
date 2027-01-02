@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark methods and trials · AcousticsLab · Neolinguistics</title><meta name="description" content="Reproduce the three batches, check the CSV exports and inspect each timing and memory reading."><meta name="theme-color" content="#0a473a">
+<link rel="icon" href="/assets/icons/AcousticsLab.png"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap mainnav"><a class="brand" href="/"><svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><title>𒅴</title><rect width="44" height="44" rx="11" fill="#087953"/><path transform="translate(2.3646 28.6626) scale(0.0213545 -0.0213545)" fill="#fff" d="M728 -112V-71Q643 -30 544.0 12.0Q445 54 355 89L349 -15H330Q330 5 329.0 35.0Q328 65 326 100Q240 134 178.0 156.0Q116 178 100 179Q122 205 139.5 241.0Q157 277 169 308Q157 340 139.5 376.0Q122 412 100 437Q112 438 150.5 451.0Q189 464 246.5 485.5Q304 507 372.5 534.0Q441 561 513.0 592.0Q585 623 653 654Q648 676 643.0 696.5Q638 717 633 736Q684 724 738 724Q792 724 849 736Q841 707 833.0 673.0Q825 639 817 601Q842 594 910.0 584.0Q978 574 1078.5 564.0Q1179 554 1304.0 546.5Q1429 539 1567 537Q1557 596 1545.5 645.5Q1534 695 1523 736Q1574 724 1628 724Q1682 724 1739 736Q1716 653 1694.0 533.5Q1672 414 1658.0 254.0Q1644 94 1644 -112H1618Q1618 -53 1616.5 2.5Q1615 58 1613 110Q1491 109 1383.0 105.0Q1275 101 1185 94L1182 13H1165L1159 92Q1012 80 921.0 65.5Q830 51 809 43Q812 62 814.5 84.0Q817 106 817 129Q817 167 809 202Q822 197 868.5 188.5Q915 180 988.0 171.5Q1061 163 1154 155Q1149 220 1142.5 282.0Q1136 344 1126.5 396.0Q1117 448 1103 483Q1123 480 1138.0 478.0Q1153 476 1168 476Q1193 476 1232 483Q1225 465 1218.5 438.0Q1212 411 1207 379Q1253 360 1322.5 342.5Q1392 325 1485 320V307Q1388 297 1324.0 278.5Q1260 260 1205 238Q1210 268 1210 306Q1210 322 1209.0 338.0Q1208 354 1206 369Q1200 322 1195.5 266.0Q1191 210 1188 152Q1281 145 1388.5 140.5Q1496 136 1611 135Q1605 246 1595.0 339.5Q1585 433 1572 511Q1412 510 1279.0 502.0Q1146 494 1046.5 483.5Q947 473 886.5 462.5Q826 452 809 445Q812 464 814.5 486.0Q817 508 817 531Q817 545 816.0 557.5Q815 570 813 583Q790 467 773.0 310.0Q756 153 754 -53Q773 -63 790.0 -72.5Q807 -82 822 -90L810 -111Q797 -104 783.0 -97.0Q769 -90 754 -83V-112ZM364 203Q378 220 388.5 237.5Q399 255 409 280H408Q427 300 439.0 319.5Q451 339 464 367Q463 367 462.5 367.5Q462 368 461 368Q481 389 493.0 408.5Q505 428 518 458Q533 437 565.0 408.0Q597 379 636.5 349.0Q676 319 710 293L699 393Q655 416 608.5 433.5Q562 451 519 458Q539 479 551.0 498.5Q563 518 576 548Q593 523 626.0 493.0Q659 463 693 434Q686 486 678.0 532.5Q670 579 661 619Q601 583 535.0 542.0Q469 501 406.5 460.5Q344 420 294 386Q314 382 335 382Q359 382 392 388Q383 366 376.0 314.5Q369 263 364 203ZM317 215Q312 267 305.0 312.0Q298 357 288 382Q252 358 225.0 338.5Q198 319 184 308Q201 294 236.0 270.0Q271 246 317 215ZM720 159Q719 185 717.0 210.5Q715 236 713 261Q676 283 631.5 305.0Q587 327 544.0 344.0Q501 361 467 367Q481 349 511.5 322.0Q542 295 579.5 265.0Q617 235 654.5 207.0Q692 179 720 159ZM726 31Q725 57 724.0 82.5Q723 108 721 132Q691 150 649.5 173.5Q608 197 563.0 219.5Q518 242 477.5 258.5Q437 275 410 280Q421 264 448.5 239.5Q476 215 513.5 186.0Q551 157 591.0 127.5Q631 98 667.0 73.0Q703 48 726 31ZM727 -38Q727 -27 727.0 -15.5Q727 -4 726 6Q704 20 668.5 40.5Q633 61 590.5 84.0Q548 107 505.0 128.0Q462 149 424.5 165.0Q387 181 362 187V185Q419 149 482.5 109.0Q546 69 609.0 31.5Q672 -6 727 -38Z"/></svg>Neolinguistics</a><nav id="primary" aria-label="Main"><a href="/">Home</a><a href="/lingsheets/">LingSheets</a><a href="/lingwrite/">LingWrite</a><a href="/acousticslab/" aria-current="page">AcousticsLab</a></nav><a class="github" href="https://github.com/linguistneo/releases"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a><button aria-label="Menu" aria-expanded="false" aria-controls="primary" class="nav-trigger"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#menu"/></svg></button></div></header><div class="sub"><div class="wrap"><a href="/acousticslab/" class="product"><img class="appicon" alt="" width="56" height="56" src="/assets/icons/AcousticsLab.png">AcousticsLab</a><nav aria-label="AcousticsLab"><a href="/acousticslab/">Overview</a><a href="/acousticslab/documentation/">Documentation</a><a href="/acousticslab/performance/" aria-current="page">Performance</a><a href="/acousticslab/validation/">Validation</a></nav><button class="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><span>Search docs</span><kbd>/</kbd></button></div></div><dialog id="searchbox" data-index="/assets/acousticslab-search.json"><form method="dialog"><label><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#search"/></svg><input type="search" autofocus autocomplete="off" aria-label="Search AcousticsLab" placeholder="Search AcousticsLab…"></label><button aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#x"/></svg></button></form><div id="matches"></div></dialog><main id="main"><div class="docs-layout"><button class="show-nav" aria-controls="chapters" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#panel-left"/></svg> Browse chapters <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></button><aside id="chapters"><nav aria-label="Chapters"><a href="/acousticslab/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>AcousticsLab overview</a><div class="navheading">Documentation</div><a href="/acousticslab/documentation/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#book-open"/></svg>Documentation</a><details ><summary><a  href="/acousticslab/documentation/getting-started/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#folder-open"/></svg>Getting started</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/acousticslab/documentation/getting-started/install/">Install AcousticsLab</a><a  href="/acousticslab/documentation/getting-started/sample/">Measure twelve vowels</a><a  href="/acousticslab/documentation/getting-started/workflow/">Choose a starting point</a></div></details><details ><summary><a  href="/acousticslab/documentation/forced-alignment/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#audio-lines"/></svg>Forced alignment</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/acousticslab/documentation/forced-alignment/prepare/">Pair audio and transcripts</a><a  href="/acousticslab/documentation/forced-alignment/model-and-dictionary/">Inspect a model and vocabulary</a><a  href="/acousticslab/documentation/forced-alignment/run/">Align and inspect a recording</a></div></details><details ><summary><a  href="/acousticslab/documentation/mass-analysis/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chart-spline"/></svg>Mass analysis</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/acousticslab/documentation/mass-analysis/textgrids/">Read a WAV and TextGrid</a><a  href="/acousticslab/documentation/mass-analysis/time-steps/">Sample a WAV without a grid</a><a  href="/acousticslab/documentation/mass-analysis/columns/">Read a measurement row</a></div></details><details ><summary><a  href="/acousticslab/documentation/measurements/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#table-2"/></svg>Measurement reference</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/acousticslab/documentation/measurements/pitch-and-formants/">Pitch and formants</a><a  href="/acousticslab/documentation/measurements/fasttrack/">Try a FastTrack ceiling search</a><a  href="/acousticslab/documentation/measurements/voice/">Intensity, harmonicity and voice</a><a  href="/acousticslab/documentation/measurements/spectra/">Spectra and cepstral coefficients</a></div></details><details ><summary><a  href="/acousticslab/documentation/data-wrangling/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#filter"/></svg>Data wrangling</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/acousticslab/documentation/data-wrangling/inspect/">Inspect a table and clean labels</a><a  href="/acousticslab/documentation/data-wrangling/vowel-spacing/">Normalize vowel formants</a><a  href="/acousticslab/documentation/data-wrangling/filters/">Filter phones and contexts</a><a  href="/acousticslab/documentation/data-wrangling/trajectories-and-outliers/">Reshape trajectories and check outliers</a></div></details><details ><summary><a  href="/acousticslab/documentation/command-line/"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#file-code"/></svg>Command line</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-down"/></svg></summary><div><a  href="/acousticslab/documentation/command-line/sample/">Run the sample in a terminal</a><a  href="/acousticslab/documentation/command-line/settings/">Repeat a batch with JSON settings</a><a  href="/acousticslab/documentation/command-line/reports/">Check a run report</a></div></details><div class="navheading">Reference</div><a href="/acousticslab/performance/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#gauge"/></svg>Performance</a><a class="indent" href="/acousticslab/performance/benchmarks/" aria-current="page">Benchmark methods and trials</a><a href="/acousticslab/validation/" ><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chart-spline"/></svg>Numerical validation</a><div class="version">AcousticsLab 0.6.0 · source build</div></nav></aside><article><div class="crumbs"><a href="/acousticslab/">AcousticsLab</a><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#chevron-right"/></svg><a class="" href="/acousticslab/performance/">Performance</a></div><h1>Benchmark methods and trials</h1><p class="lede">Reproduce the three batches, check the CSV exports and inspect each timing and memory reading.</p><details class="toc"><summary>On this page</summary><a href="#software-and-machine">Software and machine</a><a href="#build-the-inputs">Build the inputs</a><a href="#match-the-settings">Match the settings</a><a href="#measure-time-and-memory">Measure time and memory</a><a href="#individual-trials">Individual trials</a><a href="#check-the-exports">Check the exports</a><a href="#repeat-the-benchmark">Repeat the benchmark</a></details><div class="prose"><h2 id="software-and-machine">Software and machine</h2>
+<ul>
+<li><strong>AcousticsLab</strong> used the optimized Linux x86-64 build of 0.6.0 with measurement profiles, source revision <code>7d646e173fdc</code>. The selected profile was <strong>Praat compatibility</strong>.</li>
+<li><strong><a href="https://github.com/julian-vargo/Praat-Mass-Analyzer/blob/c802863ac480683e13036fe24ce0344739cb04d0/mass_analyzer.praat">Praat Mass Analyzer</a></strong> used revision <code>c802863ac480</code> and <a href="https://github.com/praat/praat/releases/tag/v6.4.48">Praat 6.4.48</a> in its headless Linux build. The driver sets command-line variables above the main script and leaves Vargo’s analysis code unchanged.</li>
+<li><strong>Host</strong> was a Linux x86-64 virtual machine on an AMD EPYC 9V74 with a 16 GiB memory limit. Both processes had the same four logical CPUs available. Each used one file worker. Praat could use additional threads within a file. The two analyzers ran sequentially.</li>
+</ul>
+<h2 id="build-the-inputs">Build the inputs</h2>
+<p>We used <code>audio1</code>, <code>audio2</code> and <code>caught</code> from <a href="https://github.com/julian-vargo/Praat-Mass-Analyzer/tree/c802863ac480683e13036fe24ce0344739cb04d0/developer_tools/test_dataset/input_folder">Vargo’s test folder</a>. These are mono 16-bit WAV files at 44.1 kHz. The driver checks the source files against their SHA-256 hashes and excludes <code>caught2</code>, which duplicates <code>caught</code> and its TextGrid. One set contains 309,888 audio samples and 18 labeled phones.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Batch</th>
+<th style="text-align: right;">Source sets</th>
+<th style="text-align: right;">WAV files</th>
+<th style="text-align: right;">Audio duration</th>
+<th style="text-align: right;">Phone rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Short files</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">1,680</td>
+<td style="text-align: right;">65 min 35 s</td>
+<td style="text-align: right;">10,080</td>
+</tr>
+<tr class="even">
+<td>Joined files</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">65 min 35 s</td>
+<td style="text-align: right;">10,080</td>
+</tr>
+<tr class="odd">
+<td>All groups</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">6 min 34 s</td>
+<td style="text-align: right;">1,008</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the joined batch, we concatenated 40 sets per WAV in the order listed above. We shifted word and phone boundaries by the cumulative sample count, preserving pauses and adding no padding. The two large batches each contain 173,537,280 samples. Joining files changes the context at recording boundaries, so we compare measurements between tools <strong>within</strong> each batch.</p>
+<h2 id="match-the-settings">Match the settings</h2>
+<p>Both tools read channel 1, word tier 1 and phone tier 2. We kept the phone filter empty and enabled whitespace cleanup. Pitch bounds were 50–500 Hz. Burg analysis used five formants, a fixed 5,500 Hz ceiling and a 25 ms effective window. FastTrack and newFAVE-style extraction were off.</p>
+<p>The two large batches exported pitch, F1–F5 and their five bandwidths at 10% through 90% of each phone. That gives 99 shared fields per row, or <strong>997,920 requested acoustic values</strong> per batch, including blanks. The all-groups batch enabled every measurement switch in Vargo’s command-line block and the corresponding AcousticsLab settings. It requested <strong>684,432 shared values</strong> across 679 columns.</p>
+<h2 id="measure-time-and-memory">Measure time and memory</h2>
+<p>The driver reads every input before each launch to warm the filesystem cache. It starts a new process for each run. AcousticsLab ran first in trials 1 and 3. Praat Mass Analyzer ran first in trial 2. Each trial wrote new CSV files. Both tools were tested on the same local storage.</p>
+<ul>
+<li><strong>Elapsed time</strong> uses the Linux monotonic clock from just before process creation through exit. It includes startup, reading WAV and TextGrid files, extraction, CSV output, and AcousticsLab’s run report. File generation, cache warming, post-run checks and the desktop interface are outside the timer.</li>
+<li><strong>Peak RSS</strong> uses the maximum resident set size returned by <code>wait4</code> for that process, divided by 1,024 to convert KiB to MiB. The small C launcher isolates each reading from the Python driver. The measurement includes the loaded application and libraries. We did not subtract a baseline.</li>
+<li><strong>CPU time</strong> sums the process’s user and system seconds for each run. Phones per second is the verified row count divided by median elapsed time. For each workload we compare independent medians across the three runs, with Praat Mass Analyzer as the percentage baseline.</li>
+</ul>
+<h2 id="individual-trials">Individual trials</h2>
+<h3 id="short-files">Short files</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Trial</th>
+<th style="text-align: right;">Order</th>
+<th>Tool</th>
+<th style="text-align: right;">Elapsed (s)</th>
+<th style="text-align: right;">CPU (s)</th>
+<th style="text-align: right;">Peak RSS (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">49.222</td>
+<td style="text-align: right;">49.167</td>
+<td style="text-align: right;">11.74</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">79.660</td>
+<td style="text-align: right;">107.171</td>
+<td style="text-align: right;">85.48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">78.316</td>
+<td style="text-align: right;">104.845</td>
+<td style="text-align: right;">85.44</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">46.961</td>
+<td style="text-align: right;">46.919</td>
+<td style="text-align: right;">11.78</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">47.282</td>
+<td style="text-align: right;">47.226</td>
+<td style="text-align: right;">11.83</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">80.108</td>
+<td style="text-align: right;">108.332</td>
+<td style="text-align: right;">85.54</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="joined-files">Joined files</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Trial</th>
+<th style="text-align: right;">Order</th>
+<th>Tool</th>
+<th style="text-align: right;">Elapsed (s)</th>
+<th style="text-align: right;">CPU (s)</th>
+<th style="text-align: right;">Peak RSS (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">59.081</td>
+<td style="text-align: right;">58.872</td>
+<td style="text-align: right;">10.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">74.288</td>
+<td style="text-align: right;">124.096</td>
+<td style="text-align: right;">587.43</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">95.692</td>
+<td style="text-align: right;">165.283</td>
+<td style="text-align: right;">587.52</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">61.055</td>
+<td style="text-align: right;">60.690</td>
+<td style="text-align: right;">10.20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">56.387</td>
+<td style="text-align: right;">56.218</td>
+<td style="text-align: right;">10.05</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">78.419</td>
+<td style="text-align: right;">128.376</td>
+<td style="text-align: right;">587.54</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="all-shared-measurement-groups">All shared measurement groups</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Trial</th>
+<th style="text-align: right;">Order</th>
+<th>Tool</th>
+<th style="text-align: right;">Elapsed (s)</th>
+<th style="text-align: right;">CPU (s)</th>
+<th style="text-align: right;">Peak RSS (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">13.151</td>
+<td style="text-align: right;">13.096</td>
+<td style="text-align: right;">11.45</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">195.264</td>
+<td style="text-align: right;">512.469</td>
+<td style="text-align: right;">87.27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">200.026</td>
+<td style="text-align: right;">527.712</td>
+<td style="text-align: right;">87.21</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">15.209</td>
+<td style="text-align: right;">15.142</td>
+<td style="text-align: right;">11.73</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>AcousticsLab</td>
+<td style="text-align: right;">14.609</td>
+<td style="text-align: right;">14.552</td>
+<td style="text-align: right;">11.65</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>Praat Mass Analyzer</td>
+<td style="text-align: right;">209.000</td>
+<td style="text-align: right;">545.453</td>
+<td style="text-align: right;">87.21</td>
+</tr>
+</tbody>
+</table></div>
+<a class="download" download href="/assets/data/acousticslab/performance.csv"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#download"/></svg>Download all 18 trials (CSV)</a>
+<h2 id="check-the-exports">Check the exports</h2>
+<p>Every pair matched on recording name, phone label, word, neighboring phones and interval boundaries at the precision of Vargo’s CSV. The table gives paired finite values <strong>per trial</strong> and the largest absolute difference over all three trials. An unpaired pitch position has a value from just one tool. Positions that both tools left blank contribute to neither count.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Batch</th>
+<th style="text-align: right;">F0 pairs</th>
+<th style="text-align: right;">Unpaired F0</th>
+<th style="text-align: right;">Max. F0 gap (Hz)</th>
+<th style="text-align: right;">F1–F3 pairs</th>
+<th style="text-align: right;">Max. formant gap (Hz)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1,680 short recordings</td>
+<td style="text-align: right;">45,360</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.002587</td>
+<td style="text-align: right;">272,160</td>
+<td style="text-align: right;">0.008326</td>
+</tr>
+<tr class="even">
+<td>14 longer recordings</td>
+<td style="text-align: right;">45,822</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0.768665</td>
+<td style="text-align: right;">272,160</td>
+<td style="text-align: right;">0.003345</td>
+</tr>
+<tr class="odd">
+<td>All shared measurement groups</td>
+<td style="text-align: right;">4,536</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.002587</td>
+<td style="text-align: right;">27,216</td>
+<td style="text-align: right;">0.008326</td>
+</tr>
+</tbody>
+</table></div>
+<p>In each joined recording, AcousticsLab returned pitch for <strong>30%, 40% and 50% of one D interval</strong> near 262.84 s where Praat Mass Analyzer returned blanks. Repeating the recording 14 times produced 42 such positions per trial. The ZIP lists them in <code>joined/unpaired.csv</code>. Both tools had the same pitch coverage on the short recordings and the same F1–F3 coverage in every workload.</p>
+<p>The checks above cover pitch and the first three formants. The <a href="/acousticslab/validation/">numerical validation report</a> covers other measurements and explains the different conventions for harmonicity and zero crossings.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Batch</th>
+<th style="text-align: right;">Shared acoustic columns</th>
+<th style="text-align: right;">AcousticsLab CSV</th>
+<th style="text-align: right;">Praat Mass Analyzer CSV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1,680 short recordings</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">128 columns, 20.09 MiB</td>
+<td style="text-align: right;">106 columns, 8.34 MiB</td>
+</tr>
+<tr class="even">
+<td>14 longer recordings</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">128 columns, 20.14 MiB</td>
+<td style="text-align: right;">106 columns, 8.38 MiB</td>
+</tr>
+<tr class="odd">
+<td>All shared measurement groups</td>
+<td style="text-align: right;">679</td>
+<td style="text-align: right;">748 columns, 9.51 MiB</td>
+<td style="text-align: right;">686 columns, 6.63 MiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file sizes are medians. Each tool wrote its native CSV at its usual precision. AcousticsLab included word and phone IDs and 20 channel fields in all three workloads. Its all-groups export also included ten bins each for <code>cpp</code>, <code>soe</code>, <code>nPeaks40dB</code> and <code>snr</code>. The timings include this extra work. The trial CSV gives the exact byte counts and output hashes.</p>
+<h2 id="repeat-the-benchmark">Repeat the benchmark</h2>
+<a class="download" download href="/assets/data/acousticslab/benchmark.zip"><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#download"/></svg>Download scripts, settings and output checks (ZIP)</a>
+<p>Extract the ZIP in a new directory on Linux. It contains the input generator, C timer, per-run measurements, settings, checks, and binary hashes. Obtain the two builds listed above. The commands use Python 3.12 with the standard library, Git and a C compiler called <code>cc</code>. Use a new output directory for each benchmark.</p>
+<pre class="sh"><code>git clone https://github.com/julian-vargo/Praat-Mass-Analyzer.git
+git -C Praat-Mass-Analyzer checkout c802863ac480683e13036fe24ce0344739cb04d0
+python3 benchmark_acousticslab.py --pma Praat-Mass-Analyzer --lab ./acoustics-lab --praat ./praat_barren --out results</code></pre>
+<p>Use <code>--case short</code>, <code>--case joined</code> or <code>--case full</code> to run one workload. Add <code>--smoke</code> for a small installation check. The driver keeps inputs, exports and logs in each workload’s <code>work</code> directory. Compare <code>trials.csv</code> and <code>check-1.json</code> through <code>check-3.json</code> with the archived files. Local CPU scheduling, storage, free memory and recording characteristics affect the results.</p>
+</div><nav class="neighbors"><a href="/acousticslab/performance/"><small>Previous</small><svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-left"/></svg> Performance</a><a href="/acousticslab/performance/"><small>Back to</small>Performance <svg class="ico" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-right"/></svg></a></nav></article></div></main>
+<footer><div class="wrap"><a class="brand" href="/"><svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><title>𒅴</title><rect width="44" height="44" rx="11" fill="#087953"/><path transform="translate(2.3646 28.6626) scale(0.0213545 -0.0213545)" fill="#fff" d="M728 -112V-71Q643 -30 544.0 12.0Q445 54 355 89L349 -15H330Q330 5 329.0 35.0Q328 65 326 100Q240 134 178.0 156.0Q116 178 100 179Q122 205 139.5 241.0Q157 277 169 308Q157 340 139.5 376.0Q122 412 100 437Q112 438 150.5 451.0Q189 464 246.5 485.5Q304 507 372.5 534.0Q441 561 513.0 592.0Q585 623 653 654Q648 676 643.0 696.5Q638 717 633 736Q684 724 738 724Q792 724 849 736Q841 707 833.0 673.0Q825 639 817 601Q842 594 910.0 584.0Q978 574 1078.5 564.0Q1179 554 1304.0 546.5Q1429 539 1567 537Q1557 596 1545.5 645.5Q1534 695 1523 736Q1574 724 1628 724Q1682 724 1739 736Q1716 653 1694.0 533.5Q1672 414 1658.0 254.0Q1644 94 1644 -112H1618Q1618 -53 1616.5 2.5Q1615 58 1613 110Q1491 109 1383.0 105.0Q1275 101 1185 94L1182 13H1165L1159 92Q1012 80 921.0 65.5Q830 51 809 43Q812 62 814.5 84.0Q817 106 817 129Q817 167 809 202Q822 197 868.5 188.5Q915 180 988.0 171.5Q1061 163 1154 155Q1149 220 1142.5 282.0Q1136 344 1126.5 396.0Q1117 448 1103 483Q1123 480 1138.0 478.0Q1153 476 1168 476Q1193 476 1232 483Q1225 465 1218.5 438.0Q1212 411 1207 379Q1253 360 1322.5 342.5Q1392 325 1485 320V307Q1388 297 1324.0 278.5Q1260 260 1205 238Q1210 268 1210 306Q1210 322 1209.0 338.0Q1208 354 1206 369Q1200 322 1195.5 266.0Q1191 210 1188 152Q1281 145 1388.5 140.5Q1496 136 1611 135Q1605 246 1595.0 339.5Q1585 433 1572 511Q1412 510 1279.0 502.0Q1146 494 1046.5 483.5Q947 473 886.5 462.5Q826 452 809 445Q812 464 814.5 486.0Q817 508 817 531Q817 545 816.0 557.5Q815 570 813 583Q790 467 773.0 310.0Q756 153 754 -53Q773 -63 790.0 -72.5Q807 -82 822 -90L810 -111Q797 -104 783.0 -97.0Q769 -90 754 -83V-112ZM364 203Q378 220 388.5 237.5Q399 255 409 280H408Q427 300 439.0 319.5Q451 339 464 367Q463 367 462.5 367.5Q462 368 461 368Q481 389 493.0 408.5Q505 428 518 458Q533 437 565.0 408.0Q597 379 636.5 349.0Q676 319 710 293L699 393Q655 416 608.5 433.5Q562 451 519 458Q539 479 551.0 498.5Q563 518 576 548Q593 523 626.0 493.0Q659 463 693 434Q686 486 678.0 532.5Q670 579 661 619Q601 583 535.0 542.0Q469 501 406.5 460.5Q344 420 294 386Q314 382 335 382Q359 382 392 388Q383 366 376.0 314.5Q369 263 364 203ZM317 215Q312 267 305.0 312.0Q298 357 288 382Q252 358 225.0 338.5Q198 319 184 308Q201 294 236.0 270.0Q271 246 317 215ZM720 159Q719 185 717.0 210.5Q715 236 713 261Q676 283 631.5 305.0Q587 327 544.0 344.0Q501 361 467 367Q481 349 511.5 322.0Q542 295 579.5 265.0Q617 235 654.5 207.0Q692 179 720 159ZM726 31Q725 57 724.0 82.5Q723 108 721 132Q691 150 649.5 173.5Q608 197 563.0 219.5Q518 242 477.5 258.5Q437 275 410 280Q421 264 448.5 239.5Q476 215 513.5 186.0Q551 157 591.0 127.5Q631 98 667.0 73.0Q703 48 726 31ZM727 -38Q727 -27 727.0 -15.5Q727 -4 726 6Q704 20 668.5 40.5Q633 61 590.5 84.0Q548 107 505.0 128.0Q462 149 424.5 165.0Q387 181 362 187V185Q419 149 482.5 109.0Q546 69 609.0 31.5Q672 -6 727 -38Z"/></svg>Neolinguistics</a><a href="/acousticslab/documentation/">Documentation</a><a href="/acousticslab/performance/">Performance</a><a href="/acousticslab/validation/">Validation</a><a href="https://github.com/linguistneo/releases"><svg viewBox="0 0 24 24" class="gh" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.3.7.8.6A11.6 11.6 0 0 0 12 .6Z"/></svg> GitHub</a></div></footer></body></html>

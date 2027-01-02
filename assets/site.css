@@ -1097,6 +1097,16 @@ body:has(.enlarged[open]) {
 .tablewrap td p {
   margin: 0;
 }
+.lab-timing {
+  overflow-wrap: normal;
+}
+.lab-timing :is(th, td):not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.lab-timing td:not(:first-child) {
+  white-space: nowrap;
+}
 
 /* Documentation and reference */
 .docs-layout {
@@ -2185,6 +2195,23 @@ math[display="block"] {
   .sub nav {
     gap: 9px;
     font-size: 12px;
+  }
+}
+@media (max-width: 490px) {
+  .sub nav[aria-label="AcousticsLab"] {
+    flex: 1;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(11px, 3.35vw, 13px);
+    letter-spacing: -0.02em;
+  }
+  .sub nav[aria-label="AcousticsLab"] + .search {
+    padding-inline: 4px;
+  }
+  .lab-timing :is(td, th) {
+    min-width: 0;
+    padding: 9px 6px;
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

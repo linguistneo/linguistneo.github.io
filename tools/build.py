@@ -21,11 +21,13 @@ from ui import (
     graph,
     home,
     ico,
+    lab_perf,
     ls,
     overview,
     perf,
     product_for,
     products,
+    references,
     sheets,
     statistics,
 )
@@ -113,9 +115,11 @@ def navlinks(path):
         for c in [] if p == statistics and path in sequence[statistics] else nav[p]:
             b += f'<a {active(c)} href="{c}">{esc(name(c))}</a>'
         b += "</div></details>"
-    b += f'<div class="navheading">{app.reference if app == sheets else "Reference"}</div>' + row(app.extra, app.reference_icon)
-    for p in nav.get(app.extra, []):
-        b += f'<a class="indent" href="{p}" {active(p)}>{esc(name(p))}</a>'
+    b += f'<div class="navheading">{app.reference if app == sheets else "Reference"}</div>'
+    for url, _, icon in references(app):
+        b += row(url, icon)
+        for p in nav.get(url, []):
+            b += f'<a class="indent" href="{p}" {active(p)}>{esc(name(p))}</a>'
     b += f'<div class="version">{app.name} {app.version}</div></nav></aside>'
     return b
 
@@ -170,7 +174,7 @@ def hub(p):
         )
         out += '<p>Each example includes the graph editor, an interactive plot and a downloadable CSV. Jump to <a href="#statistical-layers">statistical layers</a> or <a href="#marks-guides">marks and guides</a>.</p>'
         return out + entries(p) + '<h2 id="guides">All guides</h2>' + guide_list(p)
-    return ("<h2>More on performance</h2>" if p == perf else "") + guide_list(p)
+    return ("<h2>More on performance</h2>" if p in (perf, lab_perf) else "") + guide_list(p)
 
 
 def guide_list(p):
@@ -198,7 +202,8 @@ def layout(path, info, body):
     family = info.get("family")
     app = product_for(path)
     crumbs = f'<a href="{app.url}">{app.name}</a>'
-    if g == app.docs or (path not in (app.docs, app.extra) and g != app.extra):
+    reference_urls = {url for url, _, _ in references(app)}
+    if g == app.docs or (path != app.docs and path not in reference_urls and g not in reference_urls):
         crumbs += ico("chevron-right") + link(app.docs)
     if g and g != app.docs:
         crumbs += ico("chevron-right") + link(g)

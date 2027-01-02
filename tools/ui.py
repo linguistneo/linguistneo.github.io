@@ -46,6 +46,7 @@ def product_for(path):
 ls = sheets.url
 docs = sheets.docs
 perf = sheets.extra
+lab_perf = lab.url + "performance/"
 git = "https://github.com/linguistneo/releases"
 graph = docs + "graphing/"
 statistics = docs + "statistics/"
@@ -91,6 +92,12 @@ def btn(url, txt, ic="arrow-right", style="solid"):
     return f'<a href="{url}" class="button {style}">{txt}{ico(ic)}</a>'
 
 
+def references(app):
+    if app == lab:
+        yield lab_perf, "Performance", "gauge"
+    yield app.extra, app.reference, app.reference_icon
+
+
 def header(path):
     app = product_for(path)
     out = '<header><div class="wrap mainnav">' + brand + '<nav id="primary" aria-label="Main">'
@@ -102,7 +109,7 @@ def header(path):
         out += f'<div class="sub"><div class="wrap"><a href="{app.url}" class="product">{icon(app.name)}{app.name}</a><nav aria-label="{app.name}">'
         tabs = [("Overview", app.url), ("Documentation", app.docs)]
         if app != write:
-            tabs.append((app.reference, app.extra))
+            tabs.extend((title, url) for url, title, _ in references(app))
         # LingWrite keeps its original shortcuts URL within Documentation.
         current = app.docs if path == write.extra else path
         for label, url in tabs:
@@ -119,6 +126,7 @@ def emit(path, title, summary, body):
     app = product_for(path)
     theme = {lab.url: "#eda911", write.url: "#003eb8"}.get(path, "#0a473a")
     favicon = "site" if path == "/" else app.name
+    reference_links = "".join(f'<a href="{url}">{title}</a>' for url, title, _ in references(app))
     ico_path = favicon + (".svg" if favicon == "site" else ".png")
     (dest / "index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -126,7 +134,7 @@ def emit(path, title, summary, body):
 <link rel="icon" href="/assets/icons/{ico_path}"><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>{header(path)}<main id="main">{body}</main>
-<footer><div class="wrap">{brand}<a href="{app.docs}">Documentation</a><a href="{app.extra}">{app.reference}</a><a href="{git}">{github} GitHub</a></div></footer></body></html>''')
+<footer><div class="wrap">{brand}<a href="{app.docs}">Documentation</a>{reference_links}<a href="{git}">{github} GitHub</a></div></footer></body></html>''')
 
 
 def window():
@@ -148,7 +156,7 @@ def home():
     )
 
 
-def product_overview(app, lead, image, alt, features):
+def product_overview(app, lead, image, alt, features, *, after_features=""):
     name, width, height = image
     hero = f'<img class="appwindow" fetchpriority="high" src="/assets/interface/{name}.webp" width="{width}" height="{height}" alt="{esc(alt)}">'
     product_class = {lab: " acoustics", write: " writing"}.get(app, "")
@@ -157,7 +165,7 @@ def product_overview(app, lead, image, alt, features):
     for tag, title, text, url, label, media in features:
         description = f"<p>{text}</p>" if text else ""
         body += f'<section class="showcase"><div><div class="eyebrow">{tag}</div><h2>{title}</h2>{description}{btn(url, label, "arrow-right", "text")}</div>{media}</section>'
-    emit(app.url, app.name, lead, body + "</div>")
+    emit(app.url, app.name, lead, body + after_features + "</div>")
 
 
 def little(name, copy, art):

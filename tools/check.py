@@ -122,6 +122,7 @@ for key in charts:
 if not gzip.decompress((root / "assets/charts/viewer.gz").read_bytes()).startswith(b"\0asm"):
     problems.append(("bad viewer",))
 subprocess.run([sys.executable, root / "tools/validate_acousticslab.py", "--check"], check=True)
+subprocess.run([sys.executable, root / "tools/benchmark_data.py"], check=True)
 
 # Keep the accuracy statements tied to the archived finite pairs, including
 # shared unvoiced positions. A reproducible archive can still be the wrong build.

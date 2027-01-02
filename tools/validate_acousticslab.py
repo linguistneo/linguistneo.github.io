@@ -35,7 +35,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def inputs(repo, sample):
+def speech_inputs(repo):
     script = (repo / "mass_analyzer.praat").read_text(encoding="utf-8")
     require(hashlib.sha256(script.encode()).hexdigest() == SCRIPT_SHA, f"Use PMA revision {PMA}")
     folder = repo / "developer_tools/test_dataset/input_folder"
@@ -47,6 +47,11 @@ def inputs(repo, sample):
     require(hashlib.sha256(b"".join(files.values())).hexdigest() == INPUT_SHA, "PMA inputs changed")
     for suffix in (".TextGrid", ".wav"):
         require(files.pop("caught2" + suffix) == files["caught" + suffix], "Duplicate changed")
+    return script, files
+
+
+def inputs(repo, sample):
+    script, files = speech_inputs(repo)
     require(hashlib.sha256(sample.read_bytes()).hexdigest() == SAMPLE_SHA, "Sample archive changed")
     with ZipFile(sample) as z:
         for name in ("vowels.TextGrid", "vowels.wav"):

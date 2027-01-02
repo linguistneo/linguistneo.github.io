@@ -58,6 +58,23 @@ diff -u assets/data/acousticslab/comparison.csv "$run/comparison.csv"
 
 The [summary CSV](assets/data/acousticslab/comparison.csv) separates recorded and synthetic inputs. The [archive](assets/data/acousticslab/validation.zip) contains both exports, the settings, executable and input hashes, and detailed tables. Keep both files together when updating `tools/validation.py` and `assets/comparison.js`. Review the quoted values and the selected interval against each new run.
 
+## Benchmark AcousticsLab
+
+The [Performance page](acousticslab/performance/) and overview use the same [18 trials](assets/data/acousticslab/performance.csv). The [methods page](acousticslab/performance/benchmarks/) explains how the driver repeats Vargo’s three distinct recordings, joins clips without dropping pauses and verifies the exported intervals. The [reproduction ZIP](assets/data/acousticslab/benchmark.zip) includes the C timer, Python driver, settings and per-trial checks. Both analyzers used the same executables as the numerical validation.
+
+Run the following on Linux x86-64 with Python 3.12, a C compiler and four available logical CPUs. Use the Praat Mass Analyzer checkout above. The driver retains all generated inputs and raw exports under the chosen output directory. Use a separate directory with `--smoke` for a small functional test. Keep the machine free of other CPU-intensive work during timing.
+
+```sh
+run=$(mktemp -d)
+python3 tools/benchmark_acousticslab.py --pma ../Praat-Mass-Analyzer \
+  --lab /path/to/acoustics-lab --praat /path/to/praat_barren --out "$run"
+python3 tools/benchmark_data.py --collect "$run"
+python3 tools/build.py
+python3 tools/check.py
+```
+
+The collection step reopens and checks all 18 CSVs before writing the public summary and ZIP. Running `python3 tools/benchmark_data.py` without arguments checks the archived trials offline. Keep the test audio and generated working directories outside the repository. Review the methods in `tools/lab_performance.py` when changing the machine, executables or workloads.
+
 ## Refresh the charts
 
 This step is only necessary for changes to the data, plots or viewer. Use Node.js 22 or later with `sharp`. The script builds the plot snapshots and renders the thumbnails with the viewer shipped by LingSheets.

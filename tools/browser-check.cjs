@@ -112,6 +112,13 @@ const width = Number(process.argv[2] || 320);
           await checkGuide(p, "lingwrite", "gloss", path + "linguistic-notation/glosses/");
           await p.goBack();
         }
+        if (path.startsWith("/acousticslab/")) {
+          const tabs = p.locator('nav[aria-label="AcousticsLab"]');
+          assert.deepEqual(await tabs.locator("a").allTextContents(), [
+            "Overview", "Documentation", "Performance", "Validation",
+          ]);
+          assert(await tabs.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+        }
         if (path === "/acousticslab/") {
           const panel = p.locator(".acoustics .feature");
           assert.equal(await panel.evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(237, 169, 17)");
@@ -124,6 +131,20 @@ const width = Number(process.argv[2] || 320);
           ]);
           assert.equal(await p.locator(".showcase h2 + p").count(), 3);
           assert.equal(await p.locator(".showcase h2 + a").getAttribute("href"), "/acousticslab/validation/");
+          assert.equal(await p.locator(".widecopy .lab-timing tbody tr").count(), 2);
+          assert(await p.locator(".widecopy .lab-timing").evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+          assert.equal(await p.locator(".widecopy .button").getAttribute("href"), "/acousticslab/performance/");
+        }
+        if (path.startsWith("/acousticslab/performance/")) {
+          assert.equal(await p.locator('.sub nav a[aria-current="page"]').innerText(), "Performance");
+          assert.equal(await p.locator('#chapters a[aria-current="page"]').getAttribute("href"), path);
+          assert.equal(await p.locator('article a[download]').count(), 2);
+          if (path.endsWith("/benchmarks/")) {
+            assert.equal(await p.locator("article .tablewrap").count(), 6);
+          } else {
+            assert.equal(await p.locator("article .lab-timing tbody tr").count(), 6);
+            assert.equal(await p.locator(".lessons a").getAttribute("href"), path + "benchmarks/");
+          }
         }
         if (path === "/acousticslab/documentation/data-wrangling/") {
           assert.equal(await p.locator('.prose a[href="/lingsheets/"]').count(), 1);
