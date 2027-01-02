@@ -35,7 +35,7 @@ The offline check also works without the app checkout. It checks page destinatio
 
 ## Reproduce the AcousticsLab comparison
 
-The [validation page](acousticslab/validation/) compares the Praat compatibility profile of AcousticsLab (0.6.0 source revision `4edd081a2b20de53e48a07ba0c2f529139572931d2e1008ffd6da8c557ebaadd`) with Julian Vargo’s [Praat Mass Analyzer](https://github.com/julian-vargo/Praat-Mass-Analyzer) on Praat 6.4.48. The script uses three distinct recordings from Vargo’s test set and the synthetic vowel sample. It verifies that `caught2` duplicates `caught`, then drops the duplicate pair. It sets the script’s command-line variables and leaves the acoustic measurements unchanged.
+The [validation page](acousticslab/validation/) compares the Praat compatibility profile of AcousticsLab (0.6.0 source revision `7d646e173fdcbe094c5e4f3a51424940c2ebf58bc38490d7d6df96d075bc69c6`) with Julian Vargo’s [Praat Mass Analyzer](https://github.com/julian-vargo/Praat-Mass-Analyzer) on Praat 6.4.48. The script uses three distinct recordings from Vargo’s test set and the synthetic vowel sample. It verifies that `caught2` duplicates `caught`, then drops the duplicate pair. It sets the script’s command-line variables and leaves the acoustic measurements unchanged.
 
 Run the offline check with Python 3.12 and the standard library. It matches each phone by file, label and boundaries, checks context labels, then recomputes the per-measure, per-column and recorded vowel midpoint tables from both raw exports.
 
